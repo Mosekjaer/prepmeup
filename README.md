@@ -1,63 +1,68 @@
 # PrepMeUp
 
-PrepMeUp is an emergency preparedness subscription. A customer creates an account and signs up with a first order, where the customer chooses a number of packages for adults and children. When the administrator marks an order as sent, it gets an expiry date one year later. 14 days before that date the system plans the next order with the same contents.
+PrepMeUp is a subscription for emergency supplies. A customer signs up and orders packages for the adults and children at home. The supplies last one year. Before they expire, we plan a new order with the same packages, so the customer always has fresh supplies.
 
-The project is made by group 3 in SW4PRJ4, 4th semester Software Technology at Aarhus University.
+We are group 3 in SW4PRJ4, 4th semester Software Technology at Aarhus University.
 
-## Parts
+## What is in here
 
-| Part | Technology | Folder |
-|---|---|---|
-| Customer app | Expo (React Native, TypeScript) | `clients/apps/mobile` |
-| Admin panel | React and Vite (TypeScript) | `clients/apps/admin` |
-| API | ASP.NET Core Web API on .NET 10 with EF Core | `src` |
-| Database | SQL Server in Docker | `docker-compose.yml` |
-| Login | Keycloak in Docker | `infra/keycloak` |
-| Report and appendices | LaTeX | `docs` |
+- `clients/apps/mobile` is the customer app. It is an Android app made with Expo.
+- `clients/apps/admin` is the admin panel. It is a website made with React.
+- `src` is the API. It is made with ASP.NET Core.
+- `docs` is our report and the appendices.
+- `tests` is our tests.
 
-## The deployed system
+The database is SQL Server and the login is Keycloak. Both run in Docker.
 
-| Part | Address |
-|---|---|
-| API | https://prepmeup-api.mosekjaer.com |
-| Admin panel | https://prepmeup-admin.mosekjaer.com |
-| Keycloak | https://keycloak.mosekjaer.com |
+## Try it
 
-The customer app is not on a server. It is built with EAS and installed on an Android phone from a link. Appendix 7.3 describes how the system is deployed.
+The system runs on our own server:
 
-## Run it locally
+- Admin panel: https://prepmeup-admin.mosekjaer.com
+- API: https://prepmeup-api.mosekjaer.com
+- Login: https://keycloak.mosekjaer.com
 
-You need Docker, the .NET 10 SDK and Node.js.
+The customer app is installed on an Android phone from a link that we send.
 
-1. Create a file called `.env` in the root with two passwords you choose yourself:
+## Run it on your own computer
 
-   ```
-   MSSQL_SA_PASSWORD=<a strong password>
-   KEYCLOAK_ADMIN_PASSWORD=<another password>
-   ```
+You need Docker, .NET 10 and Node.js.
 
-2. Start the API, the database and Keycloak:
+First make a file called `.env` in this folder. Put two passwords in it. You choose them yourself:
 
-   ```
-   make up
-   ```
+```
+MSSQL_SA_PASSWORD=<a strong password>
+KEYCLOAK_ADMIN_PASSWORD=<another password>
+```
 
-   The API answers on http://localhost:5001 and Keycloak on http://localhost:8082.
+Then start the system:
 
-3. Start the admin panel on http://localhost:5173:
+```
+make up
+```
 
-   ```
-   make admin
-   ```
+Now the API runs on http://localhost:5001 and the login on http://localhost:8082.
 
-4. Start the customer app on an Android emulator:
+To open the admin panel on http://localhost:5173:
 
-   ```
-   make android
-   make mobile
-   ```
+```
+make admin
+```
 
-`make help` lists all the commands. `make down` stops the system and keeps the data.
+To open the customer app on an Android emulator:
+
+```
+make android
+make mobile
+```
+
+To stop everything again:
+
+```
+make down
+```
+
+`make help` shows all the commands.
 
 ## Run the tests
 
@@ -65,8 +70,8 @@ You need Docker, the .NET 10 SDK and Node.js.
 make check
 ```
 
-This runs the same steps as CI: it builds the backend, runs the unit and integration tests, and typechecks and tests the clients. The acceptance tests are described in `tests/acceptance/README.md` and the load test in `tests/load/README.md`.
+This builds the code and runs all our tests. It is the same check that runs on GitHub before we merge.
 
-## The report
+## Read the report
 
-The report and the appendices are in `docs`. `docs/README.md` describes how to build them.
+The report is in the `docs` folder. `docs/README.md` explains how to build it as a PDF.

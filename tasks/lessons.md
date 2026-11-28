@@ -75,3 +75,9 @@
 **Pattern:** I deployment-local lå labels oven på forbindelseslinjerne med hvid baggrund, så stregerne ikke kunne ses.
 **Rule:** Placér edge-labels ved siden af stregen (offset eller på et vandret stykke med plads), ikke centreret over korte segmenter. Tjek i renderet PNG, at hver streg er synlig fra ende til ende.
 **Context:** `docs/assets/drawio/deployment-local.drawio`.
+
+## 2026-11-29 — README skrives også i studenterstemme
+
+**Pattern:** Skrev `README.md` i roden (PMU-166) som en typisk open source-README med tabeller over teknologier og tætte sætninger. Frederik: "readme skal være skrevet som en studerende med student voice. virkelig nem at læse og slet ikke kompliceret som ser ude i virkeligheden."
+**Rule:** Skriv README-filer efter reglerne i `student-voice`: "we", korte sætninger, almindelige ord, én ting ad gangen. Brug punktlister og kodeblokke med én kommando frem for tabeller. Forklar hver kommando med én sætning i hverdagssprog.
+**Context:** `README.md` i roden, PR #133. Gælder alle markdown-filer, censor og vejleder læser, ikke kun `.tex` i `docs/`.

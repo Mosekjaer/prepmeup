@@ -32,7 +32,7 @@ export default function ProfileScreen() {
   if (state.kind === 'error') {
     return (
       <View style={styles.container}>
-        <Text>Could not load your profile.</Text>
+        <Text>We could not load your profile. Check your internet connection and try again.</Text>
         <Button title="Try again" onPress={load} />
       </View>
     );

@@ -14,6 +14,13 @@ decided that sprint 5 only plans must-have requirements, so the should and could
 requirements would be the first to go. The must-have requirements were built in
 sprint 5, so the decision held.
 
+Keycloak took more time than we had planned. The goal for sprint 3 was the whole
+Keycloak flow with claims, roles and admin login (Appendix 7.2), and two of the
+Keycloak tasks moved on to sprint 4 (Appendix 2.3). Keycloak was new to us, and much
+of the time went to understanding how realms, clients and redirect addresses fit
+together. Looking back, we should have tried Keycloak in a small test before we made
+it a sprint goal. Then the estimate would have been built on something we had tried.
+
 The rules for AI also changed along the way. We changed what AI may do on the board
 three times (Appendix 7.2). We also learned that text written by AI tends to be too
 dense and too technical, and we rewrote the appendices in plain language for that
@@ -80,6 +87,16 @@ already in its database \cite{keycloak-import-export}, so we deleted the Keycloa
 volume before the new image was deployed. That did not cost anything at this stage,
 but with real users in the system it would have deleted their data. That is why we
 treat the realm file as the source of truth, and not the running database.
+
+The same rule came back when the admin panel was deployed. We changed the panel's
+address in Coolify, but the admin client in Keycloak kept its old addresses, because
+the realm file was not imported again. For a while the panel had one address in
+Coolify and another in the API's list of allowed origins, and Keycloak accepted
+neither of them. Nothing failed until an administrator tried to log in. We did not
+want to delete the volume again, since it now holds the registered users, so we
+changed the client by hand in Keycloak's admin console. The realm file is therefore
+only the source of truth for a new installation. After that, a change must be made
+both in the file and in the running Keycloak.
 
 We take two lessons from this. The first is that the deployment platform is part of
 what we have to test. A setup that works with docker compose on a developer machine

@@ -113,7 +113,7 @@ it('shows an error that can be retried when loading fails', async () => {
   mocks.getSubscription.mockRejectedValueOnce({ status: 500 });
   mocks.getSubscription.mockResolvedValueOnce({ status: 'Active', startedAt, orders: [plannedOrder] });
   render(<OrdersScreen />);
-  expect(await screen.findByText('Could not load your orders.')).toBeTruthy();
+  expect(await screen.findByText('We could not load your orders. Check your internet connection and try again.')).toBeTruthy();
 
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 

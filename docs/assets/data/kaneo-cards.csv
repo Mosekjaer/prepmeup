@@ -55,13 +55,13 @@ number,title,points,sprints,type,owner,status,created
 107,Flowdiagram over sprint-forløbet,1,4,Rapport,Oskar Jentzsch Seeberg,done,2026-10-28
 108,Ret rich picture og brug draw.io i bilagene,2,4,Rapport,Oskar Jentzsch Seeberg,done,2026-10-28
 109,Sæt de eksisterende diagrammer ind i rapport og bilag,2,4,Rapport,Oskar Jentzsch Seeberg,done,2026-10-28
-110,Gem refresh token i SecureStore i kunde-appen,5,,Teknisk,Alexander H,done,2026-10-28
-111,"Plan for sprint 5 og 6: kun must-haves, derefter accepttest og rapport",0,,,Alle,done,2026-10-28
+110,Gem refresh token i SecureStore i kunde-appen,5,4 5,Teknisk,Alexander H,done,2026-10-28
+111,"Plan for sprint 5 og 6: kun must-haves, derefter accepttest og rapport",0,6,,Alle,done,2026-10-28
 112,Skriv rapportens kapitel 3: brugerkrav,2,5,Rapport,Hold 4,done,2026-10-28
 113,Skriv rapportens kapitel 4: systemarkitektur,3,5 6,Rapport,Hold 4,done,2026-10-28
-114,Skriv rapportens kapitel 5: design og implementering,5,,Rapport,,done,2026-10-28
-115,Kør hele accepttesten mod det deployede system,3,6,Rapport,Frederik Pedersen,in-progress,2026-10-28
-116,Ret fejl fundet i accepttesten,3,6,Teknisk,Frederik Pedersen,in-progress,2026-10-28
+114,Skriv rapportens kapitel 5: design og implementering,5,6,Rapport,,done,2026-10-28
+115,Kør hele accepttesten mod det deployede system,3,6,Rapport,Frederik Pedersen,in-review,2026-10-28
+116,Ret fejl fundet i accepttesten,3,6,Teknisk,Frederik Pedersen,in-review,2026-10-28
 117,Integrationstest pr. use case og rapportens kapitel 6,3,6,Rapport,Ida Frederiksen,in-progress,2026-10-28
 118,Skriv rapportens kapitel 7: brugeraccepttest,2,6,Rapport,,to-do,2026-10-28
 119,"Skriv diskussion, konklusion og abstract",3,6,Rapport,,to-do,2026-10-28
@@ -79,9 +79,9 @@ number,title,points,sprints,type,owner,status,created
 135,Onboarding-flow for kunde og admin i bilag 4.1,2,5,Rapport,Alexander,done,2026-11-04
 136,Opstil routing og layout i Admin-panel og Client-app,3,5 6,Teknisk,Alexander H,done,2026-11-04
 137,C4 Container-diagram over PrepMeUp,2,5,Rapport,Hold 4,done,2026-11-04
-139,Afklar API-svar når access token mangler UUID,,,,,done,2026-11-08
-140,Opdater draw.io-diagrammer automatisk når bilag bygges,,,,,done,2026-11-09
-141,Fix naming inconsistency in Back-end,,,,,done,2026-11-11
+139,Afklar API-svar når access token mangler UUID,2,5,Teknisk,,done,2026-11-08
+140,Opdater draw.io-diagrammer automatisk når bilag bygges,2,5,Teknisk,,done,2026-11-09
+141,Fix naming inconsistency in Back-end,3,6,Teknisk,,done,2026-11-11
 143,"Præcisér ""én ordre ad gangen"" i kravspecifikationen",1,6,Rapport,Hold Malejandro,done,2026-11-18
 145,API'et nægter at starte uden Keycloak-adresse eller connection string,1,6,Teknisk,Hold Malejandro,done,2026-11-18
 146,API'et svarer 503 når databasen er nede,2,6,Teknisk,Hold Malejandro,done,2026-11-18
@@ -95,21 +95,21 @@ number,title,points,sprints,type,owner,status,created
 154,Gennemlæs kapitel 2–5 efter omlægningen til AU-skabelonen,2,6,Rapport,,to-do,2026-11-25
 155,Udbyg samarbejdsaftalen og afgør Insights-profilerne (bilag 8.1 og 8.2),2,6,Rapport,,to-do,2026-11-25
 156,Skriv referatet fra mødet 4/11 (bilag 10.8),1,6,Rapport,,to-do,2026-11-25
-157,"Tidsplan, logbog og link til kildekoden som bilag",1,6,Rapport,Frederik Pedersen,in-progress,2026-11-25
+157,"Tidsplan, logbog og link til kildekoden som bilag",1,6,Rapport,Frederik Pedersen,in-review,2026-11-25
 158,"Sprint 6-afslutning 1/12: velocity, dagsorden og referat",1,6,Rapport,,to-do,2026-11-25
 159,Ryd op i ubrugte diagramfiler i docs/assets/figures,½,6,Rapport,,to-do,2026-11-25
-160,Nyt EAS-build af kunde-appen til accepttesten af NFR-06,3,6,Teknisk,Frederik Pedersen,in-progress,2026-11-25
+160,Nyt EAS-build af kunde-appen til accepttesten af NFR-06,3,6,Teknisk,Frederik Pedersen,in-review,2026-11-25
 161,Menneskelig gennemgang af alle bilag og dokumenter,5,6,Rapport,,to-do,2026-11-25
 162,Udfyld AI-deklarationen (bilag 8.3),1,6,Rapport,,to-do,2026-11-25
-163,"Forside: forfattere, studienumre og antal tegn",½,6,Rapport,Frederik Pedersen,in-progress,2026-11-25
+163,"Forside: forfattere, studienumre og antal tegn",½,6,Rapport,Frederik Pedersen,in-review,2026-11-25
 164,Byg alle bilag som PDF og pak afleveringen,1,6,Rapport,,to-do,2026-11-25
 165,Gennemlæs kapitel 1 og hele rapporten samlet,3,6,Rapport,,to-do,2026-11-25
-166,Opdatér det deployede system og README før aflevering,2,6,Teknisk,Frederik Pedersen,in-progress,2026-11-25
-167,"Afstem kravspec, domænemodel og E/R-diagram med version 1.0",,,,,done,2026-11-25
-168,Opdatér risikoanalysen (bilag 2.3) til version 1.1,,,,,done,2026-11-25
+166,Opdatér det deployede system og README før aflevering,2,6,Teknisk,Frederik Pedersen,in-review,2026-11-25
+167,"Afstem kravspec, domænemodel og E/R-diagram med version 1.0",2,6,Rapport,,done,2026-11-25
+168,Opdatér risikoanalysen (bilag 2.3) til version 1.1,1,6,Rapport,,done,2026-11-25
 169,Ret huller i referaterne og beslutningsloggen,2,6,Rapport,,to-do,2026-11-25
-170,Kapitel 2 og 3: kort ned og flyt tilbageblik til diskussionen,,,,,done,2026-11-25
+170,Kapitel 2 og 3: kort ned og flyt tilbageblik til diskussionen,2,6,Rapport,,done,2026-11-25
 171,"Afklar åbne tekniske punkter i bilag 2.1, 3.1 og 7.3",2,6,Rapport,Frederik Pedersen,in-review,2026-11-25
-172,Update dependency tree,,,,Ida Damgren,done,2026-11-25
+172,Update dependency tree,1,6,Rapport,Ida Damgren,done,2026-11-25
 173,"Ændr teksten på subscribe-knappen til ""Prep me up"" i mobilappen",1,6,Subscription,Ida Frederiksen,done,2026-11-25
 174,Integration plan dokument: Udskift import af dependency tree,½,6,Rapport,,to-do,2026-11-25

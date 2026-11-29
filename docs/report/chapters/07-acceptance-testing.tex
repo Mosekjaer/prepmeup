@@ -1,15 +1,116 @@
 \chapter{Acceptance Testing}\label{ch:acceptance-testing}
-% Acceptance testing against the user requirements.
-% AU-ECE template ch. 7. Budget about 1-4 pages. Details are in Appendix 6.1.
 
 \section{Introduction}\label{sec:acc-introduction}
 
+The acceptance test checks the finished system against the user requirements in
+\autoref{ch:requirements}. We test the seven must-have functional requirements and the
+eleven non-functional requirements. The should-have and could-have requirements are
+not built, so they have no tests.
+
+A functional requirement is tested as a scenario. The tester follows the steps, and
+each step has an expected result that the actual result is held up against. A
+non-functional requirement is tested with a measurement or a check that can only pass
+or fail. All the steps and results are in Appendix 6.1.
+
 \subsection{Setup}\label{sec:acc-setup}
-% Where the tests ran (local main branch, server for NFR-05 and NFR-06), Postman, seed scripts, k6.
+
+We ran the tests in two places. Most of them were run on the tester's own computer.
+The tester pulled the latest version of the main branch, started the whole system with
+docker compose and used the customer app on an Android emulator. The containers are
+the same as on the server, so the code behaves in the same way. The tester wrote down
+the commit that was tested next to each result.
+
+Some tests call the API directly. They are saved as Postman collections in the
+repository, so they can be run again. Tests that need orders with certain dates, such
+as an order that expires in 14 days, use test data from SQL scripts. The dates in the
+scripts are counted from the day the test is run.
+
+A local run does not show that the deployed system works, and our system has behaved
+differently on the server before (\autoref{sec:deployment-assumptions}). On
+29 November we therefore ran three things against the deployed system. The response
+time (NFR-05) was measured with the load test tool k6 from a computer outside the
+server. The customer app (NFR-06) was installed from the build we hand in, on an
+emulator and on a group member's phone. Finally we checked that a new customer could
+sign up in the app, and that the order showed up in the admin panel.
+
+The testers were members of the group. We had no customer or administrator from
+outside the group.
 
 \subsection{Results}\label{sec:acc-results}
-% One row per must-have FR and per NFR: passed, failed or not run.
+
+\autoref{tab:acceptance-results} shows the result for each requirement. All 18
+requirements passed. Two of them, FR-01 and NFR-02, failed in the first run and
+passed after we had changed the code.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}p{1.3cm} p{5.6cm} p{6.2cm} l@{}}
+        \hline
+        Req. & Test & Result & Verdict \\
+        \hline
+        FR-01 & A new customer registers, fills in name and address and signs up with 2 adult packages and 1 child package & The subscription was active with one planned order, also after the app was closed and opened again & Pass* \\
+        FR-02 & The database and the API are restarted & The customer, the subscription and the order were the same after the restart & Pass \\
+        FR-03 & The system starts with an empty database & One adult and one child package type existed, and the API refused to change them & Pass \\
+        FR-04 & The orders of two customers are marked as sent & Each order got an expiry date exactly one year after its sent date & Pass \\
+        FR-05 & Three planned orders and one sent order are put in the database & The list showed the three planned orders, earliest first & Pass \\
+        FR-06 & The administrator marks an order as sent & The order left the list and had today's date as sent date & Pass \\
+        FR-19 & Two orders expire in 14 and 15 days, and a third belongs to a paused subscription & Only the customer with 14 days left got a new order, with the same packages as before & Pass \\
+        NFR-01 & All text in the two apps and on the login pages is read & All text was in English & Pass \\
+        NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & Pass* \\
+        NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & Pass \\
+        NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & Pass \\
+        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & Pass \\
+        NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & Pass \\
+        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & Pass \\
+        NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & Pass \\
+        NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & Pass \\
+        NFR-10 & A customer calls the administrator endpoints & The API answered 403 & Pass \\
+        NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Results of the acceptance test. A star means that the test failed in the first run and passed after a change. The steps are in Appendix 6.1.}
+    \label{tab:acceptance-results}
+\end{table}
 
 \section{Discussion}\label{sec:acc-discussion}
 
+Both tests that failed were about error messages. In FR-01, the customer saved
+onboarding with an empty name, and the message did not say that the name was missing.
+In NFR-02, the message for a wrong password did not say what the customer could do,
+and two screens only said that the data could not be loaded. We rewrote the messages
+and ran both tests again on the server, where they passed. The flows themselves did
+not fail. A customer could sign up, and an order could be sent, from the first run.
+
+The tests were run over almost three weeks, from 11 to 29 November, and not on the
+same commit. Some results are from before we renamed an endpoint in the API. We did
+not run those tests again by hand. The automated tests run on every change to the
+main branch and cover the same endpoints (NFR-08), so we judge that the results still
+hold. It still means that no single version of the system has been through the whole
+acceptance test.
+
+Three tests were not run exactly as they were written. For NFR-01 we did not change
+the language of a phone. We read every text in the code of the two apps instead,
+which is weaker, because a text can be overlooked. For FR-19 the tester restarted the
+API to make it look for orders that were due, instead of waiting the five minutes
+between two checks. For FR-06 the sent date was read in the database and not through
+the API.
+
+The load test only says something about a small load. It used 10 users, which is the
+number in the requirement, and one endpoint that reads a single customer. The margin
+is large, 47 ms against a limit of one second, but the test does not show how the
+system behaves with many customers or with a long list of planned orders.
+
+The biggest limit is who tested. We wrote the requirements ourselves and tested them
+ourselves. The test therefore shows that the system does what the requirements say.
+It does not show that a household would use it, or that the barriers we assume in
+\autoref{sec:background} are the right ones.
+
 \section{Summary}\label{sec:acc-summary}
+
+All must-have requirements and all non-functional requirements passed, and the parts
+that depend on the server were tested on the deployed system. The loop from
+\autoref{sec:req-stories} works in version 1.0: a customer signs up, the
+administrator sends the order, and the system plans the next one 14 days before the
+first expires. What the test does not cover is real users, a larger load and one
+single version of the system tested from start to end.

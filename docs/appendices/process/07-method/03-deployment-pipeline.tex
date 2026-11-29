@@ -29,6 +29,7 @@
   1.10 & 05-11-2026 & Group 3 & The way from the internet to the containers, legend and artifacts in the deployment diagrams \\
   1.11 & 29-11-2026 & Group 3 & The admin panel in production, changing an address in Keycloak \\
   1.12 & 29-11-2026 & Group 3 & Release tag for sprint 5 \\
+  1.13 & 29-11-2026 & Group 3 & Production uses the network Coolify creates \\
 \end{versionhistory}
 
 In this appendix we describe what happens from the moment a pull request is merged until the new version runs in production, and why we set it up this way. The daily rules for branches, commits and pull requests are in appendix 7.1, and the reasons for the technology choices are in appendix 2.1.
@@ -76,7 +77,7 @@ admin & prebuilt image from GHCR & Web server for the admin panel \\
 \end{tabular}
 \end{center}
 
-No container publishes a port. Coolify's proxy receives the traffic from Cloudflare and forwards it to the API, Keycloak and the admin panel on port 8080 inside the network. The two databases can only be reached from inside the network. How a request gets from the internet to a container is described in section~\ref{sec:request-path}.
+No container publishes a port. Coolify's proxy receives the traffic from Cloudflare and forwards it to the API, Keycloak and the admin panel on port 8080 inside the network. The two databases can only be reached from inside the network. The production compose file does not define a network of its own. Coolify creates one for the stack and connects its proxy to it \cite{coolify-docker-compose}. We first had our own network in the file. After several deployments in a row the proxy could not reach Keycloak and the admin panel and answered 504, while the API still answered. Coolify describes this problem for compose files with their own networks and recommends removing them \cite{coolify-gateway-timeout}. How a request gets from the internet to a container is described in section~\ref{sec:request-path}.
 
 The public URLs of the admin panel, the customer app and Keycloak are set as environment variables in Coolify. The same variables are used for the API's CORS policy and the redirect addresses in the Keycloak realm. The admin panel also needs the public URL of the API, which is set the same way. The panel reads its addresses when the container starts (section~\ref{sec:admin-panel}). All services are set to restart, so they start again after a crash or a server restart.
 

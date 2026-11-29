@@ -19,8 +19,6 @@ services:
       keycloak:
         condition: service_started
     restart: unless-stopped
-    networks:
-      - prepmeup-net
 
   db:
     image: mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04
@@ -37,8 +35,6 @@ services:
       retries: 10
       start_period: 30s
     restart: unless-stopped
-    networks:
-      - prepmeup-net
 
   keycloak:
     image: "ghcr.io/mosekjaer/prepmeup-keycloak:${PMU_IMAGE_TAG:-main}"
@@ -65,8 +61,6 @@ services:
       keycloak-db:
         condition: service_healthy
     restart: unless-stopped
-    networks:
-      - prepmeup-net
 
   keycloak-db:
     image: postgres:17-alpine
@@ -83,8 +77,6 @@ services:
       retries: 10
       start_period: 15s
     restart: unless-stopped
-    networks:
-      - prepmeup-net
 
   admin:
     image: "ghcr.io/mosekjaer/prepmeup-admin:${PMU_IMAGE_TAG:-main}"
@@ -95,12 +87,7 @@ services:
     expose:
       - "8080"
     restart: unless-stopped
-    networks:
-      - prepmeup-net
 
 volumes:
   pmu-data:
   pmu-keycloak-db:
-
-networks:
-  prepmeup-net:

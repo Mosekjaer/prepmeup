@@ -30,7 +30,7 @@
   1.11 & 29-11-2026 & Group 3 & The admin panel in production, changing an address in Keycloak \\
   1.12 & 29-11-2026 & Group 3 & Release tag for sprint 5 \\
   1.13 & 29-11-2026 & Group 3 & Production uses the network Coolify creates \\
-  1.14 & 29-11-2026 & Group 3 & Added the login theme to the setup list \\
+  1.14 & 29-11-2026 & Group 3 & Added the login theme to the setup list. Corrected outdated sentences \\
 \end{versionhistory}
 
 In this appendix we describe what happens from the moment a pull request is merged until the new version runs in production, and why we set it up this way. The daily rules for branches, commits and pull requests are in appendix 7.1, and the reasons for the technology choices are in appendix 2.1.
@@ -133,7 +133,7 @@ At the sprint review we put a tag on the main branch, for example v0.5.0 (append
 Sprints 1 to 4 are tagged v0.1.0 to v0.4.0, each on the last commit on the main branch in that sprint. Sprint 5 is tagged v0.5.0 on the last commit before the sprint review on 18 November, because the last work in sprint 5 was merged on the day of the review. The admin panel image has only been built since sprint 4. So with the current compose file, a rollback can only go back to v0.4.0. Before that, there is no admin panel image with the same tag.
 
 \subsection{The Customer App Follows the Sprint}
-The customer app is the exception. The pipeline cannot deploy it, because it is installed on the phone, so it is built by hand with EAS (section~\ref{sec:customer-app}). We build a new version before each sprint review. That way the app follows the sprint rhythm, while the server is deployed on every merge. It works because an older version of the app keeps working against the newest API, as long as we do not make breaking changes to the API.
+The customer app is the exception. The pipeline cannot deploy it, because it is installed on the phone, so it is built by hand with EAS, Expo's build service (section~\ref{sec:customer-app}). We build a new version before each sprint review. That way the app follows the sprint rhythm, while the server is deployed on every merge. It works because an older version of the app keeps working against the newest API, as long as we do not make breaking changes to the API.
 
 \section{From Push to Running Container}\label{sec:pipeline}
 Our pipeline is a GitHub Actions workflow. A workflow is made of jobs, and it starts when something happens in the repository, for example a push \cite{github-understanding-actions}. The steps are:
@@ -182,9 +182,9 @@ The downside is that CI has to log in to a registry and Coolify has to be able t
 We build the Keycloak image the same way, because it contains our realm file. That way a change to the login setup is reviewed in a pull request like any other change. All the images are built by the same job from the same commit, so they always get the same tag and move forward and back together. The admin panel image is built the same way, see section~\ref{sec:admin-panel}.
 
 \section{Why We Keep One Compose File}
-In Coolify we could also create each container separately in the web interface. We keep the whole stack as one compose application, with the production compose file from the repository as the source. The only thing we changed is that the API and Keycloak are now pulled as images instead of being built by Coolify.
+In Coolify we could also create each container separately in the web interface. We keep the whole stack as one compose application, with the production compose file from the repository as the source. The only thing we changed is that the images are now pulled from GHCR instead of being built by Coolify.
 
-The compose file describes the network, the start order, the health checks, the volumes and which environment variables are needed. If we created the containers one by one in Coolify, all of that would only exist in a web interface. Nobody could review a change to it in a pull request or compare it with an earlier version, and we could not run the same setup locally. The compose file also matches the tables in section~\ref{sec:environments}, so the documentation and the running system stay the same.
+The compose file describes the start order, the health checks, the volumes and which environment variables are needed. If we created the containers one by one in Coolify, all of that would only exist in a web interface. Nobody could review a change to it in a pull request or compare it with an earlier version, and we could not run the same setup locally. The compose file also matches the tables in section~\ref{sec:environments}, so the documentation and the running system stay the same.
 
 Compose is also made for this. A multi-container application is defined in one YAML file \cite{docker-compose-overview}, and each service can be replaced independently of the others \cite{docker-compose-services}. Waiting for a database is done with a health check and a condition on the service that depends on it \cite{docker-compose-startup-order}. Our stack uses that for both databases.
 
@@ -234,7 +234,7 @@ In the compose file every secret is written like this:
 Password=${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD}
 \end{lstlisting}
 
-The part with the question mark matters for security. Without it, a missing variable becomes an empty text and the stack starts anyway with an empty password, and it would look like it works. With it, Compose refuses to start and prints which variable is missing \cite{docker-compose-interpolation}. The compose file also works as a list of the values the server needs, without any of them being written down.
+The part with the question mark matters for security. Without it, a missing variable becomes an empty string and the stack starts anyway with an empty password, and it would look like it works. With it, Compose refuses to start and prints which variable is missing \cite{docker-compose-interpolation}. The compose file also works as a list of the values the server needs, without any of them being written down.
 
 \section{Database Migrations}\label{sec:migrations}
 Right now the API runs the missing migrations itself when it starts, both locally and in production. At the same time it adds a few items to the catalogue, so a new database needs no manual setup. That is simple, but a failed migration shows up as errors in the application instead of as a failed deployment. Appendix 2.1 lists it as an open decision.
@@ -281,7 +281,7 @@ npx eas-cli build --profile preview --platform android
 The two variables with the addresses of the API and Keycloak are built into the app. That is fine, because they are public addresses and not secrets. Expo warns that anything in the app should be seen as readable by anyone \cite{expo-environment-variables}, so we never put a secret in a variable whose name starts with EXPO\_PUBLIC\_. The login also works, because the realm allows the app's redirect address in production (section~\ref{sec:environments}).
 
 \subsection{How It Fits with the Rest of the Pipeline}
-The app build is not started by GitHub Actions. The pipeline deploys the API and Keycloak automatically on every merge to the main branch. The app is built by hand when we want to hand out a new version, for example before a sprint review. The app only depends on the API's public address and the API contract, and the API always runs the newest version of the main branch. So an old app version keeps working, as long as we do not make breaking changes to the API.
+The app build is not started by GitHub Actions. The pipeline deploys the API, Keycloak and the admin panel automatically on every merge to the main branch. The app is built by hand when we want to hand out a new version, for example before a sprint review. The app only depends on the API's public address and the API contract, and the API always runs the newest version of the main branch. So an old app version keeps working, as long as we do not make breaking changes to the API.
 
 Figure~\ref{fig:eas-release-flow} shows the release. During development we do not use EAS. The app runs from Metro on the developer's computer, in a browser or on an emulator.
 
@@ -312,7 +312,7 @@ So we read the addresses when the container starts instead. A small script write
 
 The customer app does it the other way. Its addresses are built into the app by EAS (section~\ref{sec:customer-app}). An app on a phone cannot read environment variables when it starts, so it has no other choice. A container can, so one image is enough for every environment.
 
-The addresses are public, and anyone can read them in the browser. We never put a secret in them. Vite gives the same warning for its own variables \cite{vite-env-and-mode}. As for the customer app, the production values are only in Coolify, and the example environment file only shows the local ones.
+The addresses are public, and anyone can read them in the browser. We never put a secret in them. Vite gives the same warning for its own variables \cite{vite-env-and-mode}. Like for the customer app, the production values are not in the repository. They are only set in Coolify, and the example environment file only shows the local ones.
 
 \subsection{Why Not the API or Coolify}
 There are two other ways to serve the files. The API could do it. That saves a container, but then every change to the panel needs a new API image, and the panel gets the API's address, so the login and the CORS policy have to change. It would also mix two jobs in one container, and in the rest of the stack each container has one job.

@@ -2,6 +2,7 @@
   "realm": "prepmeup",
   "enabled": true,
   "displayName": "PrepMeUp",
+  "loginTheme": "prepmeup",
   "sslRequired": "external",
   "registrationAllowed": true,
   "registrationEmailAsUsername": true,

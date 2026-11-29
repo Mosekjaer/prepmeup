@@ -25,6 +25,7 @@
   1.9 & 18-11-2026 & Group 3 & Added that the mobile app has no token while the session is restored \\
   1.10 & 25-11-2026 & Group 3 & The customer endpoint is now /customer, and its controller CustomerController \\
   1.11 & 25-11-2026 & Group 3 & Added Reading Data with the get items flow, and the save flows for sign-up and sent orders \\
+  1.12 & 29-11-2026 & Group 3 & Spelling \\
 \end{versionhistory}
 
 \section{Roles and Claims}
@@ -119,7 +120,7 @@ The numbers below match the arrows in Figure~\ref{fig:get-items-flow}.
 
 \section{Keycloak Login flow: Client and admin}
 
-The flowdiagram below shows how login flows for both a regular customer and for an administrator.
+The flow diagram below shows how login flows for both a regular customer and for an administrator.
 
 \drawiofig[\linewidth]{keycloak-login-flowchart}{Login with Keycloak for the customer app and the admin panel. The numbers match the steps below.}{fig:keycloak-login-flowchart}
 
@@ -139,7 +140,7 @@ When the app starts, the client app fetches the URL to keycloak's login-page fro
             \item redirect\_uri: The address that Keycloak should send the user \textit{back} to.
             \item code\_challenge and state (generated in step 2)
         \end{itemize}
-    \item Keycloak shows the login page, \textit{if} client\_id and redirect\_uri are valid. Also, keycloak saves code\_challenge and state for later (see step 8), and displays it's own login page.
+    \item Keycloak shows the login page, \textit{if} client\_id and redirect\_uri are valid. Also, Keycloak saves code\_challenge and state for later (see step 8), and displays its own login page.
     \item User types email and password and clicks 'log in'.
     \item Keycloak checks the credentials: are they correct?
         \begin{itemize}
@@ -148,13 +149,13 @@ When the app starts, the client app fetches the URL to keycloak's login-page fro
         \end{itemize}
     \item Keycloak does two things:
         \begin{itemize}
-            \item starts a an SSO-session by putting an SSO-cookie in the browser, so that the user is logged in \textit{at keycloak}. As long as the SSO session is up, Keycloak will supply a new access token on a refresh token. The purpose of this, is then the user doesn't have to re-login everytime the jwt token expires.
-            \item generates a random and short-lived authorization code. It is used in step 10 to exhange for an access token. This authorization code is bound to the client\_id, redirect\_uri and code\_challenge that client sent along in the URL in step 3.
+            \item starts an SSO session by putting an SSO-cookie in the browser, so that the user is logged in \textit{at Keycloak}. As long as the SSO session is up, Keycloak will supply a new access token on a refresh token. This way the user does not have to log in again every time the access token expires.
+            \item generates a random and short-lived authorization code. It is used in step 10 to exchange for an access token. This authorization code is bound to the client\_id, redirect\_uri and code\_challenge that client sent along in the URL in step 3.
         \end{itemize}
     \item On this step, something happens first on Keycloak-side and then on Client-side:
         \begin{itemize}
             \item Keycloak sends the browser back to redirect\_uri, which was provided by client in url in step 3. It sends back the authorization code and also the state back, which client provided in step 3.
-            \item Client recieves the redirect with a state value and the authoriation code.
+            \item Client receives the redirect with a state value and the authorization code.
         \end{itemize}
     \item Client checks that state is the same as what was sent to Keycloak in step 3. This is how the client can tell that the response actually came from Keycloak and not some hacker.
         \begin{itemize}

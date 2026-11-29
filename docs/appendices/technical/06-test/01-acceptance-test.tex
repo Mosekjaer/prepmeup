@@ -72,7 +72,7 @@ The tests that call the API directly are kept as Postman collections in the fold
 Tests that need orders with given dates use test data that is put into the database before the test. The data is described in the precondition of each test, and all dates are relative to the day the test is run.
 
 \subsection{Result of the Run on the Server}
-We ran the tests on the server on 29 November 2026, against the deployed system on commit 278ab8a. The customer app was the APK from the EAS build of commit d60b21c. The app ran on an Android emulator with Android 17 and not on a phone. The administrator interface was opened in Chrome on a computer.
+We ran the tests on the server on 29 November 2026, against the deployed system on commit 278ab8a. The customer app was the APK from the EAS build of commit d60b21c. The app ran on an Android emulator with Android 17, and a group member also installed it on an Android phone. The administrator interface was opened in Chrome on a computer.
 
 The results of NFR-05 and NFR-06 are in their tables below. The short check went like this. A new customer registered in the app, filled in onboarding and signed up with 2 adult packages and 1 child package. The home screen then showed the subscription as active (figure~\ref{fig:acc-app}). The administrator signed in to the administrator interface, and the new order was in the list of orders to send (figure~\ref{fig:acc-admin}). A customer who signed in to the administrator interface was told that the account has no access.
 
@@ -262,7 +262,7 @@ NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-06 & The customer app runs as an Android app built with Expo (React Native). & Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash. & Run on 29-11-2026 with the APK from the EAS build of commit d60b21c, against the deployed system. The APK was installed on an Android emulator with Android 17 and not on a phone. The app started. The login page opened with a link to register, a new customer registered, onboarding with an empty name was refused with a message, and with name and address the home screen showed the name. There was no crash. & Pass \\
+NFR-06 & The customer app runs as an Android app built with Expo (React Native). & Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash. & Run on 29-11-2026 with the APK from the EAS build of commit d60b21c, against the deployed system. The APK was installed on an Android emulator with Android 17 and on a group member's Android phone. The steps below are from the emulator. On the phone the app started and the customer could sign in. The app started. The login page opened with a link to register, a new customer registered, onboarding with an empty name was refused with a message, and with name and address the home screen showed the name. There was no crash. & Pass \\
 \hline
 \end{tabular}
 \end{center}

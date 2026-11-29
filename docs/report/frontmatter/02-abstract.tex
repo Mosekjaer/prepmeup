@@ -1,9 +1,27 @@
 \clearpage
 {\hspace{-5.5mm}\Large Abstract}
 
-% An academic abstract typically covers four elements:
-%  - The research focus (problem statement)
-%  - The research methods used to solve the problem
-%  - The major results/findings
-%  - The main conclusions and recommendations
+The Danish Emergency Management Agency recommends that every household can manage on
+its own for three days, but only about a third of households say that they follow the
+advice. This report asks how a subscription service can let a customer get an
+emergency stock that follows the guideline, and keep it in date without the customer
+having to track expiry dates or remember to reorder.
 
+We developed PrepMeUp in a group of software technology students at Aarhus University.
+We worked with Scrum in sprints of mostly two weeks, wrote the requirements as user
+stories and prioritised them with MoSCoW. The system has a customer app for Android,
+an admin panel in the browser and a Web API in four layers with a database, and the
+users log in through Keycloak. It was tested with unit tests, integration tests and
+an acceptance test.
+
+Version 1.0 lets a customer sign up and choose a number of adult and child packages
+with fixed contents. When an administrator marks an order as sent, it gets an expiry
+date one year later, and the system plans the next order 14 days before that date.
+All seven must-have requirements and all eleven non-functional requirements passed
+the acceptance test.
+
+We conclude that the loop that keeps a stock in date can be built and works as
+specified. The supplier is simulated, and the system has not been tried by real
+households, so it remains to be shown that it removes the barriers that keep
+households from having a stock. The next steps are notifications, changing an order,
+and payment.

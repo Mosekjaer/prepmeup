@@ -1,6 +1,51 @@
 \chapter{Conclusion}\label{ch:conclusion}
-% Conclusion of the project relative to the initial goals.
-% AU-ECE template ch. 9. Budget about 1-2 pages. Answer the problem statement in sec:problem-statement.
+
+We asked how a subscription service can let a customer get an emergency stock that
+follows the Danish Emergency Management Agency's three-day guideline, and keep it in
+date without the customer having to track expiry dates or remember to reorder
+(\autoref{sec:problem-statement}).
+
+Our answer is PrepMeUp. It consists of a customer app for Android, an admin panel in
+the browser and a Web API with a database, and both kinds of users log in through
+Keycloak. The customer signs up and chooses a number of adult and child packages. The
+contents of the packages are decided beforehand and follow the agency's guidelines.
+When the administrator marks the order as sent, it gets an expiry date one year
+later, and 14 days before that date the system plans the next order by itself. The
+customer never has to look at a date.
+
+The seven must-have requirements and the eleven non-functional requirements all
+passed the acceptance test, and the parts that depend on the server were tested on
+the deployed system. The backend is split into four layers, so the rules for expiry
+and the next order are tested without a database. That choice held when the
+requirements changed.
+
+The answer is only shown in software. No goods are sent, the customer is not told
+about the next order, and no household outside the group has tried the system. We
+have shown that the loop can be built and that it works as specified. We have not
+shown that it removes the barriers that keep households from having a stock.
+
+On the process side, Scrum and the MoSCoW priorities made it possible to cut the
+scope down to the must-haves in time. Keycloak took more time than we had planned,
+and the deployment failed twice in ways that no test caught. That time was taken from
+the features the customer would notice.
 
 \section{Future Work}\label{sec:future-work}
-% Should- and could-haves not built: payment, notifications, new package type versions, zombie users.
+
+The first thing to build is what makes the subscription useful after the customer
+has signed up. That is the notification before the next order (FR-20), changing a
+planned order (FR-07) and pausing or cancelling the subscription. Without them the
+customer gets the same order every year and cannot say no.
+
+After that comes payment (FR-10, FR-14), which the data model already has a place
+for, and new versions of a package type (FR-15). When a package type is replaced,
+the next order has to use the new version instead of copying the old one.
+
+Some things are needed before real customers can use the system. Today a user who
+registers in Keycloak but never fills in name and address has an account without a
+customer in our database. We looked into these accounts and chose not to handle them
+in version 1.0. A real supplier would have to replace the administrator's button.
+The system also runs on one server, and a change to the Keycloak setup has to be
+made by hand in the running Keycloak (\autoref{sec:deployment-assumptions}).
+
+Finally, the assumptions behind the project should be tested with households. If
+the effort is not what stops them, a subscription does not solve the problem.

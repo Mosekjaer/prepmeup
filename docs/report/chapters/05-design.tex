@@ -96,14 +96,14 @@ return subscription =>
 The repository gives the expression to EF Core, which turns it into the WHERE clause of
 the query, so only the subscriptions that are ready are loaded. The unit tests compile
 the same expression and run it on objects in memory. In that way, the rule in the query
-and the rule in the tests cannot drift apart. The check uses less than or equal and not
-equal, so an order is not missed if the server was down when it became due. The next
+and the rule in the tests cannot drift apart. The check uses ``less than or equal to'' instead of
+``equal to'', so an order is not missed if the server was down when it became due. The next
 run plans it.
 
 If two administrators mark the same order as sent at the same time, only one of them
 must succeed. The sent date is a concurrency token in EF Core, so the second save finds
 that the row has changed and fails. The repository turns the EF Core exception into its
-own exception, which the service turns into not planned, and the second administrator
+own exception, which the service turns into the result not planned, and the second administrator
 gets 409.
 
 A replaced package type cannot be ordered, and the next order uses the same package
@@ -120,16 +120,16 @@ The tables are made from the entities with EF Core migrations
 (\autoref{sec:arch-data}). The mapping is in the DbContext, so Domain does not know about
 tables. Some rules are in both Domain and the database. A quantity of at least one is a
 check constraint on the order lines and the package contents. A package type can only
-appear once in an order, and a Keycloak account can only have one customer, which
-are both unique indexes. If code ever goes around Domain, the database still refuses
+appear once in an order, and a Keycloak account can only have one customer.
+Both are unique indexes. If code ever goes around Domain, the database still refuses
 the data.
 
 The planner looks for orders by subscription and expiry date every 5 minutes, so the
 orders table has an index on the two columns. The integration tests use SQLite, which
 cannot compare dates with a time zone. The DbContext therefore stores the expiry date as
 ticks in UTC when the provider is SQLite, and the same query works on both databases.
-The standard package types from the Danish Emergency Management Agency are created
-by a seed when the database is set up \cite{brs-forberedt}.
+The standard package types follow the guidelines from the Danish Emergency Management
+Agency \cite{brs-forberedt}. They are added automatically when the database is set up.
 
 \subsection{Tests and Results}
 
@@ -228,7 +228,7 @@ loads the planned orders and one that marks an order as sent.
 
 \subsection{Interaction Between Components}
 
-The dispatch queue loads the planned orders, sorted by the API with the oldest first, and
+The dispatch queue loads the planned orders, sorted by the API with the earliest planned date first, and
 shows the customer, the address and the contents. When the administrator marks an order
 as sent, the button is disabled until the API answers, so the same order is not sent
 twice by a double click. After 204, the list is loaded again, and the order is gone.

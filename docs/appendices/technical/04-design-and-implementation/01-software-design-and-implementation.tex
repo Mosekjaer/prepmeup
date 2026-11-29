@@ -25,7 +25,7 @@
   1.9 & 18-11-2026 & Group 3 & Added that the mobile app has no token while the session is restored \\
   1.10 & 25-11-2026 & Group 3 & The customer endpoint is now /customer, and its controller CustomerController \\
   1.11 & 25-11-2026 & Group 3 & Added Reading Data with the get items flow, and the save flows for sign-up and sent orders \\
-  1.12 & 29-11-2026 & Group 3 & Spelling \\
+  1.12 & 29-11-2026 & Group 3 & Simpler text in the login flow \\
 \end{versionhistory}
 
 \section{Roles and Claims}
@@ -118,81 +118,72 @@ The numbers below match the arrows in Figure~\ref{fig:get-items-flow}.
 
 \paragraph{7. Answer.} The controller maps each Item to the contract ItemResponse, so the API never sends a domain entity, and answers 200 with the list. A missing or invalid token gives 401 before the controller runs.
 
-\section{Keycloak Login flow: Client and admin}
+\section{Login Flow with Keycloak}
 
-The flow diagram below shows how login flows for both a regular customer and for an administrator.
+Figure~\ref{fig:keycloak-login-flowchart} shows the login for both the customer app and the admin panel. Below, the client means the app the user logs in from.
 
 \drawiofig[\linewidth]{keycloak-login-flowchart}{Login with Keycloak for the customer app and the admin panel. The numbers match the steps below.}{fig:keycloak-login-flowchart}
 
-The diagram assumes that the user has opened the client app.
-When the app starts, the client app fetches the URL to keycloak's login-page from Keycloak's discovery document \cite{openid-connect-discovery}.
+The diagram starts when the user has opened the client. When the client starts, it gets the address of Keycloak's login page from Keycloak's discovery document \cite{openid-connect-discovery}.
 \begin{enumerate}
-    \item In Client, the User (either customer or admin) clicks 'Log in'
-    \item Client generates PKCE-values and state and saves them locally. They are:
+    \item The user, a customer or an administrator, clicks Log in in the client.
+    \item The client makes three values and saves them locally:
         \begin{itemize}
-            \item code\_verifier: a random string that stays with the client. It is sent later.
-            \item code\_challenge: a SHA-256-hash of the code\_verifier. It is sent in step 3.
-            \item state: another random string. It is sent as it is in step 3 (non-hashed).
+            \item The code verifier is a random string that stays with the client. It is sent in step 10.
+            \item The code challenge is a SHA-256 hash of the code verifier. It is sent in step 3.
+            \item The state is another random string. It is sent as it is in step 3.
         \end{itemize}
-    \item Client builds and opens the login-URL for Keycloaks /auth-endpoint. It attaches (among others) the following values:
+    \item The client builds the address of Keycloak's login page and opens it. Among other things, the address contains these values:
         \begin{itemize}
-            \item client\_id: a string that is either `prepmeup-mobile' (if login is requested from customer app) or `prepmeup-admin' (if login is requested from admin panel).
-            \item redirect\_uri: The address that Keycloak should send the user \textit{back} to.
-            \item code\_challenge and state (generated in step 2)
+            \item The client id, which is prepmeup-mobile for the customer app and prepmeup-admin for the admin panel.
+            \item The redirect address, which is where Keycloak sends the user back to.
+            \item The code challenge and the state from step 2.
         \end{itemize}
-    \item Keycloak shows the login page, \textit{if} client\_id and redirect\_uri are valid. Also, Keycloak saves code\_challenge and state for later (see step 8), and displays its own login page.
-    \item User types email and password and clicks 'log in'.
-    \item Keycloak checks the credentials: are they correct?
+    \item Keycloak checks that the client id and the redirect address are valid. If they are, it saves the code challenge and the state and shows its login page.
+    \item The user types email and password and clicks Sign In.
+    \item Keycloak checks the email and the password.
         \begin{itemize}
-            \item No: Keycloak shows an error on the login page and user tries again.
-            \item Yes: Keycloak looks up the user's realm roles. It is 'household' for customers and 'admin' for administrators. In step 12, these roles are put into the JWT.
+            \item If they are wrong, Keycloak shows an error on the login page, and the user tries again.
+            \item If they are correct, Keycloak looks up the user's roles. A customer has the role household, and an administrator has the role admin. The roles are put into the access token in step 12.
         \end{itemize}
     \item Keycloak does two things:
         \begin{itemize}
-            \item starts an SSO session by putting an SSO-cookie in the browser, so that the user is logged in \textit{at Keycloak}. As long as the SSO session is up, Keycloak will supply a new access token on a refresh token. This way the user does not have to log in again every time the access token expires.
-            \item generates a random and short-lived authorization code. It is used in step 10 to exchange for an access token. This authorization code is bound to the client\_id, redirect\_uri and code\_challenge that client sent along in the URL in step 3.
+            \item It starts a session and puts a cookie in the browser, so the user is logged in at Keycloak. As long as the session is alive, the client can get a new access token with a refresh token. This way the user does not have to log in again every time the access token expires.
+            \item It makes a random authorization code that is only valid for a short time. The client exchanges it for tokens in step 10. The code is tied to the client id, the redirect address and the code challenge from step 3.
         \end{itemize}
-    \item On this step, something happens first on Keycloak-side and then on Client-side:
+    \item Keycloak sends the browser back to the redirect address from step 3, with the authorization code and the state. The client receives both.
+    \item The client checks that the state is the same as the one it sent in step 3. This is how the client knows that the answer belongs to the login it started itself.
         \begin{itemize}
-            \item Keycloak sends the browser back to redirect\_uri, which was provided by client in url in step 3. It sends back the authorization code and also the state back, which client provided in step 3.
-            \item Client receives the redirect with a state value and the authorization code.
+            \item If it is not the same, the login stops, and the client does not ask Keycloak for tokens.
+            \item If it is the same, the client continues to step 10.
         \end{itemize}
-    \item Client checks that state is the same as what was sent to Keycloak in step 3. This is how the client can tell that the response actually came from Keycloak and not some hacker.
+    \item The client sends a POST request to Keycloak's token endpoint. The request contains:
         \begin{itemize}
-            \item No: The login-process is stopped and the client doesn't ask keycloak for access token.
-            \item Yes: Client continues to step 10.
+            \item The grant type authorization\_code, which tells Keycloak that the client wants to exchange a code for tokens.
+            \item The authorization code from step 8.
+            \item The code verifier from step 2, not hashed.
+            \item The same client id and redirect address as in step 3.
         \end{itemize}
-    \item Client sends a POST http request to Keycloaks token-endpoint. The request contains:
+    \item Keycloak checks three things:
         \begin{itemize}
-            \item grant\_type=authorization\_code: This tells keycloak that client would like to exchange \textit{some} code to \textit{some} token.
-            \item code: The authorization code. This was received from Keycloak in step 9.
-            \item code\_verifier: The secret string from step 2 (un-hashed).
-            \item same client\_id and redirect\_uri as in step 3.
+            \item The authorization code is valid, which means that it has not been used and has not expired.
+            \item The client id and the redirect address are the same as in step 3.
+            \item The code verifier matches. Keycloak hashes it with SHA-256 and compares the result with the code challenge it saved in step 4. Someone who got hold of the authorization code in step 8 fails here. They have at most the code challenge, and the code verifier cannot be calculated back from a SHA-256 hash \cite[sec.~1]{nist-fips-180-4}.
         \end{itemize}
-    \item Keycloak checks the following:
+        If one of the checks fails, Keycloak answers 400 Bad Request with the error invalid\_grant, and the authorization code cannot be used again. If all three pass, Keycloak continues to step 12.
+    \item Keycloak issues three tokens:
         \begin{itemize}
-            \item Is the authorization code even valid? As in unused and not expired?
-            \item Are client\_id and redirect\_id the same as in step 3?
-            \item Makes a PKCE-check: Keycloak hashes code\_verifier with the SHA-256 algorithm and compares it to code\_challenge, which it saved in step 4. If a hacker has somehow gotten hold of the authorization code in step 8 their request will fail here, because they have at most the code\_challenge, which was the hashed version of code\_verifier, and you cannot calculate backwards from SHA-256-hash \cite[sec.~1]{nist-fips-180-4}.
+            \item An access token, which is a JSON Web Token (JWT) signed by Keycloak. Among other things it contains the user's id, the roles (household, admin or both) and the audience, which is prepmeup-api. It is valid for 15 minutes.
+            \item A refresh token, which the client uses to get a new access token when the old one expires, without a new login. This only works while the session from step 7 is alive.
+            \item An ID token, which tells the client who is logged in. We only use it for logout.
         \end{itemize}
-        Is the request valid?
+    \item The client stores the three tokens. Where it stores them depends on the client:
         \begin{itemize}
-            \item No: Keycloak answers client with 400 Bad Request with the error invalid\_grant. The authorization code cannot be reused.
-            \item Yes: Keycloak moves on to issue tokens in step 12.
+            \item The admin panel keeps all three tokens in memory, so they are lost when the page is reloaded. The admin panel then sends the user to Keycloak, which logs them in again without a password while the session is alive.
+            \item The customer app keeps the access token and the ID token in memory, so they are lost when the app is closed. The refresh token is saved on the phone, so the user stays signed in when the app is opened again.
         \end{itemize}
-    \item Keycloak issues \textit{three} tokens:
-        \begin{itemize}
-            \item Access token of type jwt "Json Web Token" signed by keycloak. It contains, among other things, the user's UUID, realm-roles (household and/or admin) and \textit{audience} (which is prepmeup-api). This jwt is valid for 15 minutes.
-            \item Refresh token, which client can use to get a new access token, when the old one expires \textit{without} having to log in again. This, however, is only possible as long as the SSO-session (started in step 7) lives.
-            \item ID token, which tells the client who is logged in. This info is only  used for logout.
-        \end{itemize}
-    \item Client stores the three received tokens in a way that depends if it's mobile-app (for customer) or admin-panel.
-    Then the Client registers a function with the api-client that returns the current access token. The effect of this, is that before every request the api-client calls that function and can therefore add a non-expired token to the http request.
-        \begin{itemize}
-            \item admin-panel: All three tokens are kept in the browsers memory and are lost when the page is reloaded. Admin has to click 'log in' again.
-            \item mobile-app: access token and ID token are kept in memory and are lost when the app is closed. The refresh token is saved to persistent storage on the phone, so the user stays signed in when reopening the app.
-        \end{itemize}
-    \item User is now logged in.
+        The client then gives the API client a function that returns the current access token. The API client calls the function before every request, so the request always carries a token that has not expired.
+    \item The user is now logged in.
 \end{enumerate}
 
 \section{Onboarding Flow: Customer}\label{sec:onboarding-customer}

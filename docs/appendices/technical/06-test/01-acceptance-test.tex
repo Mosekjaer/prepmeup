@@ -49,6 +49,7 @@
   1.11 & 25-11-2026 & Group 3 & FR-04 uses two customers and reads the expiry date with the customer's token \\
   1.12 & 25-11-2026 & Group 3 & The customer endpoint is now /customer instead of /user. Results written before this version were run against /user \\
   1.13 & 25-11-2026 & Group 3 & Ran the tests for FR-03 to FR-06, FR-19, NFR-01, NFR-02 and NFR-09 to NFR-11 \\
+  1.14 & 29-11-2026 & Group 3 & Ran the tests on the server: NFR-05, NFR-06 and the short check. FR-01 step 3 run again \\
 \end{versionhistory}
 
 \section{Test Environment}
@@ -70,6 +71,24 @@ The tests that call the API directly are kept as Postman collections in the fold
 
 Tests that need orders with given dates use test data that is put into the database before the test. The data is described in the precondition of each test, and all dates are relative to the day the test is run.
 
+\subsection{Result of the Run on the Server}
+We ran the tests on the server on 29 November 2026, against the deployed system on commit 278ab8a. The customer app was the APK from the EAS build of commit d60b21c. The app ran on an Android emulator with Android 17 and not on a phone. The administrator interface was opened in Chrome on a computer.
+
+The results of NFR-05 and NFR-06 are in their tables below. The short check went like this. A new customer registered in the app, filled in onboarding and signed up with 2 adult packages and 1 child package. The home screen then showed the subscription as active (figure~\ref{fig:acc-app}). The administrator signed in to the administrator interface, and the new order was in the list of orders to send (figure~\ref{fig:acc-admin}). A customer who signed in to the administrator interface was told that the account has no access.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.3\linewidth]{../../../assets/images/acceptance/app-onboarding-empty-name.png}\hspace{1cm}
+\includegraphics[width=0.3\linewidth]{../../../assets/images/acceptance/app-home-subscribed.png}
+\caption{The customer app on the server run. Left: onboarding saved with an empty name. Right: the home screen after the customer signed up.}\label{fig:acc-app}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{../../../assets/images/acceptance/admin-dispatch-queue.png}
+\caption{The administrator interface on the server run, with the order from the new customer.}\label{fig:acc-admin}
+\end{figure}
+
 NFR-03, NFR-04 and NFR-07 stop or start a single container. In the local run that is docker compose stop and start.
 
 \section{Functional Requirements}
@@ -85,7 +104,7 @@ This section tests the must-have functional requirements in appendix 1.2, which 
 \hline
 2 & The customer registers with the e-mail address and a password. & The app opens again and shows the onboarding screen, which asks for name and address. & The app opened again and showed the onboarding screen with name, phone, street, postal code and city. & Pass \\
 \hline
-3 & The customer saves onboarding with an empty name. & The details are not saved, and a message says that the name is missing. & Nothing was saved. The app said: Could not save your details. Check that your postal code has 4 digits and your phone number has 8 digits. It does not mention the name. & Fail \\
+3 & The customer saves onboarding with an empty name. & The details are not saved, and a message says that the name is missing. & Run again on the server on 29-11-2026 with the app built from commit d60b21c. The app stayed on the onboarding screen and said: We could not save your details. Enter your name. In the first run on 12-11-2026 the message did not mention the name, and the step failed. & Pass \\
 \hline
 4 & The customer enters name and address and saves. & The app shows the home screen with the customer's name. & The home screen showed the name and the address. & Pass \\
 \hline
@@ -205,7 +224,7 @@ This section tests the non-functional requirements in appendix 1.2. Each row rep
 \hline
 NFR-01 & All text in the customer app and the administrator interface, including API error messages, is in English. & Set the language of the device and the browser to Danish. Review the login and registration pages, every screen in the customer app and the administrator interface, and the error messages from NFR-02. Confirm every visible string is English. & Run locally on commit 27b9a67. The language of a device was not changed. Instead the code of the customer app and the administrator interface was read for every visible string, and all of them are English. Dates use the fixed locale en-GB, so they do not follow the language of the device or browser, and there is no currency or number formatting. The login and registration pages of Keycloak were requested with the browser language set to Danish and came back in English, with no language selector. The names of the package types and items are English, and so are the messages written in the API code. & Pass \\
 \hline
-NFR-02 & Every error message is a complete sentence in English stating what went wrong and what the user can do, with no stack traces, HTTP status codes or exception names. & Trigger these errors and read the message shown: wrong password at login, onboarding with an empty name, the API stopped (NFR-03), a customer account in the administrator interface (NFR-10). For each message confirm that it is a complete sentence, says what went wrong and what to do, and contains no status code, exception name or stack trace. & Run locally on commit 27b9a67. Wrong password at login: Keycloak said ``Invalid username or password.'' It is a complete sentence that says what went wrong, but it does not say what to do. API stopped: the home screen said ``We could not load your profile. Check your internet connection and try again.'' (the run of NFR-03). Onboarding with an empty name: the code gives ``We could not save your details. Enter your name.'' Customer account in the administrator interface: the code gives ``This account does not have access to the admin panel. Sign out and sign in with an administrator account.'' The last three are complete sentences that say what went wrong and what to do, and none has a status code, exception name or stack trace. The messages for the empty name and the customer account were read from the code and were not triggered in the app. The profile and orders screens also say only ``Could not load your profile.'' and ``Could not load your orders.'' next to a Try again button. The API answers 401, 404 and 409 with no text or only a default title such as Conflict, but the apps do not show that text. & Fail \\
+NFR-02 & Every error message is a complete sentence in English stating what went wrong and what the user can do, with no stack traces, HTTP status codes or exception names. & Trigger these errors and read the message shown: wrong password at login, onboarding with an empty name, the API stopped (NFR-03), a customer account in the administrator interface (NFR-10). For each message confirm that it is a complete sentence, says what went wrong and what to do, and contains no status code, exception name or stack trace. & Run locally on commit 27b9a67. Wrong password at login: Keycloak said ``Invalid username or password.'' It is a complete sentence that says what went wrong, but it does not say what to do. API stopped: the home screen said ``We could not load your profile. Check your internet connection and try again.'' (the run of NFR-03). Onboarding with an empty name: the code gives ``We could not save your details. Enter your name.'' Customer account in the administrator interface: the code gives ``This account does not have access to the admin panel. Sign out and sign in with an administrator account.'' The last three are complete sentences that say what went wrong and what to do, and none has a status code, exception name or stack trace. The messages for the empty name and the customer account were first read from the code. On 29-11-2026 both were triggered on the server and shown as written here. The profile and orders screens said only ``Could not load your profile.'' and ``Could not load your orders.'' next to a Try again button. That is changed on the main branch after this run, so both now also say ``Check your internet connection and try again.'' The API answers 401, 404 and 409 with no text or only a default title such as Conflict, but the apps do not show that text. & Fail \\
 \hline
 \end{tabular}
 \end{center}
@@ -231,7 +250,7 @@ NFR-04 & If the database is unreachable while the API is running, the API return
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 second. & Run k6 from a machine outside the server against the deployed API, with 10 virtual users for 1 minute calling GET /customer with a customer token. Confirm that the 90th percentile of the response time is under 1 second and that no request failed. Copy the k6 summary to the actual result. & & \\
+NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 second. & Run k6 from a machine outside the server against the deployed API, with 10 virtual users for 1 minute calling GET /customer with a customer token. Confirm that the 90th percentile of the response time is under 1 second and that no request failed. Copy the k6 summary to the actual result. & Run on 29-11-2026 from a computer outside the server, against the deployed API on commit 278ab8a. k6 sent 13889 requests in 1 minute with 10 virtual users, about 231 per second. http\_req\_duration: avg 43.06 ms, med 43.23 ms, max 330.89 ms, p(90) 47.29 ms, p(95) 49.12 ms. http\_req\_failed: 0.00\%, 0 out of 13889. Both thresholds were met. & Pass \\
 \hline
 \end{tabular}
 \end{center}
@@ -243,7 +262,7 @@ NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-06 & The customer app runs as an Android app built with Expo (React Native). & Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash. & & \\
+NFR-06 & The customer app runs as an Android app built with Expo (React Native). & Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash. & Run on 29-11-2026 with the APK from the EAS build of commit d60b21c, against the deployed system. The APK was installed on an Android emulator with Android 17 and not on a phone. The app started. The login page opened with a link to register, a new customer registered, onboarding with an empty name was refused with a message, and with name and address the home screen showed the name. There was no crash. & Pass \\
 \hline
 \end{tabular}
 \end{center}

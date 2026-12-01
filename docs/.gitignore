@@ -35,12 +35,9 @@ rapport-eksempel-main/
 *.vrb
 _minted*
 
-# Compiled PDFs are build output, EXCEPT assets/figures/*.pdf:
-# latexmk has no rule to rebuild those (plain standalone TikZ),
-# so they're committed by hand. assets/drawio/*.pdf IS rebuilt
-# automatically by the drawio rule in latexmkrc, so it stays ignored.
+# Compiled PDFs are build output. assets/drawio/*.pdf is rebuilt
+# automatically by the drawio rule in latexmkrc.
 *.pdf
-!assets/figures/*.pdf
 
 # DrawIO temp files
 *.drawio.bkp

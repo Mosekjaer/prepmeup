@@ -2,6 +2,8 @@
 
 \section{Introduction}\label{sec:acc-introduction}
 
+The design chapter showed that each part works on its own, but not that the whole
+system does what the user needs.
 The acceptance test checks the finished system against the user requirements in
 \autoref{ch:requirements}. We test the seven must-have functional requirements and the
 eleven non-functional requirements. The should-have and could-have requirements are
@@ -59,28 +61,53 @@ passed after we had changed the code.
         \hline
         Req. & Test & Result & Verdict & Server \\
         \hline
-        FR-01 & A new customer registers, fills in name and address and signs up with 2 adult packages and 1 child package & The subscription was active with one planned order, also after the app was closed and opened again & Pass* & Yes \\
-        FR-02 & The database and the API are restarted & The customer, the subscription and the order were the same after the restart & Pass & No \\
-        FR-03 & The system starts with an empty database & One adult and one child package type existed, and the API refused to change them & Pass & Partly \\
-        FR-04 & The orders of two customers are marked as sent & Each order got an expiry date exactly one year after its sent date & Pass & Yes \\
-        FR-05 & Three planned orders and one sent order are put in the database & The list showed the three planned orders, earliest first & Pass & No \\
-        FR-06 & The administrator marks an order as sent & The order left the list and had today's date as sent date & Pass & No \\
-        FR-19 & Two orders expire in 14 and 15 days, and a third belongs to a paused subscription & Only the customer with 14 days left got a new order, with the same packages as before & Pass & No \\
-        NFR-01 & All text in the two apps and on the login pages is read & All text was in English & Pass & Yes \\
-        NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & Pass* & Yes \\
-        NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & Pass & No \\
-        NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & Pass & No \\
-        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & Pass & Yes \\
-        NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & Pass & Yes \\
-        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & Pass & No \\
-        NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & Pass & CI \\
-        NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & Pass & Yes \\
-        NFR-10 & A customer calls the administrator endpoints & The API answered 403 & Pass & Yes \\
-        NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & Pass & Yes \\
+        FR-01 & A new customer registers, fills in name and address and signs up with 2 adult packages and 1 child package & The subscription was active with one planned order, also after the app was closed and opened again & \cellcolor{yellow!35}Pass* & Yes \\
+        FR-02 & The database and the API are restarted & The customer, the subscription and the order were the same after the restart & \cellcolor{green!25}Pass & No \\
+        FR-03 & The system starts with an empty database & One adult and one child package type existed, and the API refused to change them & \cellcolor{green!25}Pass & Partly \\
+        FR-04 & The orders of two customers are marked as sent & Each order got an expiry date exactly one year after its sent date & \cellcolor{green!25}Pass & Yes \\
+        FR-05 & Three planned orders and one sent order are put in the database & The list showed the three planned orders, earliest first & \cellcolor{green!25}Pass & No \\
+        FR-06 & The administrator marks an order as sent & The order left the list and had today's date as sent date & \cellcolor{green!25}Pass & No \\
+        FR-19 & Two orders expire in 14 and 15 days, and a third belongs to a paused subscription & Only the customer with 14 days left got a new order, with the same packages as before & \cellcolor{green!25}Pass & No \\
+        NFR-01 & All text in the two apps and on the login pages is read & All text was in English & \cellcolor{green!25}Pass & Yes \\
+        NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & \cellcolor{yellow!35}Pass* & Yes \\
+        NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & \cellcolor{green!25}Pass & No \\
+        NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & \cellcolor{green!25}Pass & No \\
+        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & \cellcolor{green!25}Pass & Yes \\
+        NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & \cellcolor{green!25}Pass & Yes \\
+        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & \cellcolor{green!25}Pass & No \\
+        NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & \cellcolor{green!25}Pass & CI \\
+        NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & \cellcolor{green!25}Pass & Yes \\
+        NFR-10 & A customer calls the administrator endpoints & The API answered 403 & \cellcolor{green!25}Pass & Yes \\
+        NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & \cellcolor{green!25}Pass & Yes \\
         \hline
     \end{tabular}
-    \caption{Results of the acceptance test. A star means that the test failed in the first run and passed after a change. The last column says whether the test was also run on the deployed system. NFR-08 is checked in CI. The steps are in Appendix 6.1.}
+    \caption[Results of the acceptance test]{Results of the acceptance test. Green means that the test passed in the first run. Yellow and a star mean that the test failed in the first run and passed after a change. The last column says whether the test was also run on the deployed system. NFR-08 is checked in CI. The steps are in Appendix 6.1.}
     \label{tab:acceptance-results}
+\end{table}
+
+\autoref{tab:traceability} follows each must-have requirement from the endpoint that
+realises it to the automated tests that cover it and the acceptance test. It is the two
+sides of the V-model in \autoref{fig:v-model-report-structure} for one requirement at a
+time.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}p{1.2cm} p{3.6cm} p{7.6cm} p{1.4cm}@{}}
+        \hline
+        Req. & Endpoint & Automated tests & Accept. \\
+        \hline
+        FR-01 & PUT /customer, POST /subscription & SubscriptionTests, SubscriptionServiceTests, SubscriptionEndpointTests, CustomerEndpointTests & Pass \\
+        FR-02 & All & SubscriptionPersistenceTests, PackageTypePersistenceTests & Pass \\
+        FR-03 & GET /package-types & PackageTypeTests, PackageTypeServiceTests, PackageTypeEndpointTests & Pass \\
+        FR-04 & POST /admin/orders/\{orderId\}/shipment & OrderTests, OrderExpiryTests & Pass \\
+        FR-05 & GET /admin/orders/planned & OrderRepositoryTests, AdminPlannedOrdersEndpointTests & Pass \\
+        FR-06 & POST /admin/orders/\{orderId\}/shipment & OrderServiceTests, AdminMarkOrderShippedEndpointTests & Pass \\
+        FR-19 & None, a background service & SubscriptionNextOrderShouldBePlannedTests, SubscriptionPlanNextOrderTests, SubscriptionReadyForNextOrderTests, SubscriptionServicePlanNextOrdersTests, NextOrderPlannerTests & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Traceability from the must-have requirements to the endpoints, the automated tests and the acceptance test.}
+    \label{tab:traceability}
 \end{table}
 
 \section{Discussion}\label{sec:acc-discussion}
@@ -97,7 +124,7 @@ same commit. Some results are from before we renamed an endpoint in the API. We 
 not run those tests again by hand. The automated tests run on every change to the
 main branch and cover the same endpoints (NFR-08), so we judge that the results still
 hold. It still means that no single version of the system has been through the whole
-acceptance test.
+acceptance test. \beforehandin{run the whole acceptance test once on the commit we hand in, and write the commit in Appendix 6.1}
 
 Three tests were not run exactly as they were written. For NFR-01 we did not change
 the language of a phone in the local run. We read every text in the code of the two
@@ -128,3 +155,13 @@ run locally, because they need test data in the database or a stopped container.
 administrator sends the order, and the system plans the next one 14 days before the
 first expires. What the test does not cover is real users, a larger load and one
 single version of the system tested from start to end.
+
+\autoref{fig:final-product} shows the finished system with the customer app and the
+admin panel side by side.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][6cm][c]{0.8\linewidth}{\centering\textcolor{red}{\textbf{PLACEHOLDER}\\ Picture of the final product: the customer app on a phone and the admin panel in a browser}}}
+    \caption{The final product. The customer app on Android and the admin panel in the browser.}
+    \label{fig:final-product}
+\end{figure}

@@ -2,10 +2,9 @@
 
 \section{Introduction}\label{sec:acc-introduction}
 
-The design chapter showed that each part works on its own, but not that the whole
-system does what the user needs.
-The acceptance test checks the finished system against the user requirements in
-\autoref{ch:requirements}. We test the seven must-have functional requirements and the
+With the parts integrated, the last level of the V-model checks that the whole system
+does what the user needs. The acceptance test checks the finished system against the
+user requirements in \autoref{ch:requirements}. We test the seven must-have functional requirements and the
 eleven non-functional requirements. The should-have and could-have requirements are
 not built, so they have no tests.
 
@@ -170,20 +169,11 @@ It does not show that a household would use it, or that the barriers we assume i
 \section{Summary}\label{sec:acc-summary}
 
 All must-have requirements and all non-functional requirements passed. Ten of the 18
-tests were run on the deployed system, one of them partly, and the customer flow was
-run there on a phone from registration to a sent order. Seven tests have only been
-run locally, because they need test data in the database or a stopped container. The loop from
+tests were run on the deployed system, one of them partly, and on the server a new
+customer signed up on a phone and the order showed up in the admin panel. Seven tests
+have only been run locally, because they need test data in the database or a stopped
+container. Among them are sending an order (FR-06) and planning the next one (FR-19). The loop from
 \autoref{sec:req-stories} works in version 1.0: a customer signs up, the
 administrator sends the order, and the system plans the next one 14 days before the
 first expires. What the test does not cover is real users, a larger load and one
 single version of the system tested from start to end.
-
-\autoref{fig:final-product} shows the finished system with the customer app and the
-admin panel side by side.
-
-\begin{figure}[H]
-    \centering
-    \fbox{\parbox[c][6cm][c]{0.8\linewidth}{\centering\textcolor{red}{\textbf{PLACEHOLDER}\\ Picture of the final product: the customer app on a phone and the admin panel in a browser}}}
-    \caption{The final product. The customer app on Android and the admin panel in the browser.}
-    \label{fig:final-product}
-\end{figure}

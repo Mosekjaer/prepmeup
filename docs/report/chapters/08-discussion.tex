@@ -16,7 +16,12 @@ sent, and the system plans the next order 14 days before that date without anyon
 asking for it. The acceptance test shows that this works
 (\autoref{ch:acceptance-testing}). The first part is answered by the default
 packages. The customer does not choose goods, only how many adult and child packages
-the household needs.
+the household needs. That has a cost. The customer works out the number of packages
+and has to change it when the household changes, which is the second barrier from
+\autoref{sec:background}. The household profile we first planned would have done that
+for them (\autoref{sec:disc-requirements}). The answer therefore rests on the second
+assumption in the problem statement, that a fixed package per adult and per child is
+precise enough.
 
 The answer has limits. No goods are sent, because the supplier is simulated, and
 sending an order means that an administrator clicks a button. The customer is not told
@@ -24,12 +29,6 @@ that a new order is on its way and cannot change or pause it, because those
 requirements are should-haves that we did not build. We have shown the loop in
 software, but not that it keeps a real stock in date in a real home. The two
 assumptions behind the problem statement are not tested either.
-
-We also spent more time on technology than the problem needed. Login with Keycloak
-was the goal of sprint 3 and continued into sprint 4, and it is not something the
-customer asks for. A login was needed for the security requirements,
-but a hosted login service takes less work to set up (\autoref{sec:arch-choices}),
-and that time could have gone to the should-haves.
 
 \section{Process and Method}\label{sec:disc-process}
 
@@ -65,12 +64,16 @@ Keycloak flow with claims, roles and admin login (Appendix 7.2), and two of the
 Keycloak tasks moved on to sprint 4 (Appendix 2.3). Keycloak was new to us, and much
 of the time went to understanding how realms, clients and redirect addresses fit
 together. Looking back, we should have tried Keycloak in a small test before we made
-it a sprint goal. Then the estimate would have been built on something we had tried.
+it a sprint goal. Then the estimate would have been built on something we had tried. A login was needed
+for the security requirements, but it is not something the customer asks for, and a
+hosted login service takes less work to set up (\autoref{sec:arch-choices}). That
+time could have gone to the should-haves.
 
 We did not use the velocity as well as we measured it. \autoref{fig:burnup} is drawn
 from the points we committed to and the points we finished. In sprint 1 we committed
 to 57 points and finished 34. In sprint 5 we committed to 57 again, although we had
-never finished more than 37.5 in a sprint, and we finished 45. Every sprint had tasks
+never finished more than 37.5 in a sprint, and we finished 45. In sprint 6 we
+committed to 84.5, almost twice as much, and finished 50.5. Every sprint had tasks
 that moved on to the next. We wrote the numbers down, but we did not use them to
 decide how much to take into a sprint. The sprints also had different lengths, from
 one to three weeks, so the numbers are hard to compare.
@@ -98,11 +101,7 @@ and the system calculated the package from it. \autoref{sec:req-domain-model} sh
 
 We had already chosen packages with fixed contents, so the system did not need to know
 who lives in the house, only how many packages of each type to send. That made the model
-smaller. The diet became part of the package type, for example Vegetarian Adult.
-
-The cost is that the customer now works out how many adult and child packages they
-need. That is one of the barriers from \autoref{ch:introduction}, which the household
-profile used to handle for them.
+smaller. The diet became part of the package type, for example Vegetarian Adult. What the change cost the customer is discussed in \autoref{sec:disc-problem}.
 
 The MoSCoW priorities made it clear what to leave out. We dropped all the should-have
 and could-have requirements, among them changing a planned order (FR-07) and the
@@ -121,16 +120,16 @@ we set for ourselves.
 
 All the automated tests and all the acceptance tests pass (\autoref{ch:design},
 \autoref{ch:acceptance-testing}). The levels look at different things. The unit tests
-check the rules in Domain. The acceptance test found the error messages that did not
+check the rules in Domain. The integration tests found a token without a user id
+that gave 500 instead of 401 (\autoref{sec:int-discussion}). The acceptance test found the error messages that did not
 help the user, which no automated test looked at. The mistakes that cost us the most
 time were found by none of them. They were in the deployment and are described in
 \autoref{sec:deployment-assumptions}.
 
 Two things make the results weaker than they look. We have not measured code
 coverage, so we do not know which parts of the code no test runs. The integration
-tests also use SQLite, while production uses SQL Server. The two differ, for example
-in how they compare dates (\autoref{sec:design-backend}), so a query can pass in the
-tests and fail in production. The acceptance test ran against SQL Server and covers
+tests also use SQLite, while production uses SQL Server, so a query can pass in the
+tests and fail in production (\autoref{sec:int-discussion}). The acceptance test ran against SQL Server and covers
 the main flows, but not every query.
 
 \section{Architecture and Design}\label{sec:disc-architecture}
@@ -170,7 +169,10 @@ the design has a place for the requirements we left out.
 \section{Assumptions About the Deployment Platform}\label{sec:deployment-assumptions}
 
 Authentication was the first part of the system that worked locally but not in
-deployment. Nothing failed with an error, so it took a while before we noticed.
+deployment. Nothing failed with an error, so it took a while before we noticed. It is
+risk T2 in Appendix 2.3, that the deployed system behaves differently from the local
+one, and it happened although the API checks its settings at startup
+(\autoref{tab:arch-risks}).
 
 A realm is where Keycloak keeps the login setup for one system. We keep ours in a file
 in the repository, so it can be recreated instead of clicked together by hand. Keycloak imports the file when the
@@ -184,15 +186,8 @@ from its own folder for the deployment, and a file from the repository is only k
 there if Coolify is told to keep the repository during deployment
 \cite{coolify-docker-compose}. Docker therefore found no file at the path. Instead of
 failing, it created a directory with the same name and mounted that
-\cite{coolify-docker-compose}. We confirmed it on the server:
-
-\begin{verbatim}
-$ docker exec <keycloak-container> ls -la /opt/keycloak/data/import/
-drwxr-xr-x 2 root root 4096 Sep 16 12:25 realm-prepmeup.json
-\end{verbatim}
-
-The first letter, d, means directory, so the realm file had become an empty
-directory. Keycloak found nothing to import and started normally. Each part did what
+\cite{coolify-docker-compose}. We confirmed on the server that the realm file in the
+container had become an empty directory. Keycloak found nothing to import and started normally. Each part did what
 its documentation says. The mistake was ours. We had assumed that a relative path
 means the same thing on a developer machine and on the server.
 \autoref{fig:realm-import-failure} shows the two paths side by side.

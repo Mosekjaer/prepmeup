@@ -1,5 +1,6 @@
 \chapter{User Requirements}\label{ch:requirements}
 
+The problem statement says what the product should achieve, but not what it must do.
 This chapter describes what PrepMeUp must do, seen from the people who use it. We
 start with the users, then the user stories and the functional requirements, then
 the requirements for quality, and finally the domain model, which shows the concepts
@@ -13,8 +14,7 @@ customer and the administrator. The \emph{customer} is a person who wants an
 emergency stock at home. The customer signs up for a subscription in the customer
 app, composes the orders and receives them. The \emph{administrator} is an employee of
 PrepMeUp and works in the admin panel. There the administrator sees the planned orders and
-marks them as sent. The administrator also maintains the package types the customers choose from,
-although in version 1.0 the system creates them. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
+marks them as sent. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
 moves between the users and the system.
 
 \drawiofig[\linewidth]{actor-context}{Actor-context diagram of PrepMeUp. The customer and the administrator use the system, and the identity provider is a system that PrepMeUp uses.}{fig:actor-context}
@@ -26,10 +26,9 @@ name and address in the app, a step we call onboarding. Anyone can create an acc
 administrator can make another user an administrator. Appendix 3.3 shows how the system and the identity
 provider fit together.
 
-Payment is not part of version 1.0, and when it is added, it will only be simulated:
-the customer pays with a stored, fake card, and no money is charged.
-There is also no real grocery supplier, and hardware, logistics and
-the actual supply of goods are outside the project.
+There is no payment and no real grocery supplier in version 1.0
+(\autoref{sec:problem-statement}). Hardware, logistics and the actual supply of goods
+are outside the project.
 
 \section{Functional Requirements}\label{sec:req-functional}
 
@@ -45,9 +44,9 @@ also covers parts that are not in version 1.0.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}l p{5.6cm} l@{}}
+    \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.6cm} l@{}}
         \hline
-        Epic & What it covers & Requirements \\
+        \textbf{Epic} & \textbf{What it covers} & \textbf{Requirements} \\
         \hline
         Account & Creating an account, logging in, changing the password and deleting the account & FR-01, FR-08, FR-21 \\
         Order contents & Choosing the number of adult and child packages, their package types and extra equipment & FR-07, FR-09, FR-13 \\
@@ -85,6 +84,45 @@ on its way.
 Together they describe the loop that keeps the stock in date. The customer signs up with a first order (FR-01).
 After that, the system plans the next order, the administrator sends it, and the clock starts again.
 
+\autoref{fig:signup-ssd} and \autoref{fig:dispatch-ssd} show the two halves of the loop
+as system sequence diagrams: what the user does, and which calls go between the app,
+the Web API and Keycloak. The login itself is shown in \autoref{fig:login-flowchart}.
+
+\drawiofig[0.8\linewidth]{signup-ssd}{System sequence diagram of the customer signing up (FR-01). Onboarding only happens the first time.}{fig:signup-ssd}
+
+\drawiofig[0.8\linewidth]{dispatch-ssd}{System sequence diagram of the administrator sending planned orders (FR-05, FR-06).}{fig:dispatch-ssd}
+
+\autoref{tab:fully-dressed-send} describes the last of the three user stories in full,
+with the cases where it does not go as planned. The other stories are described in the
+same way in Appendix 1.2.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{11.4cm}@{}}
+        \hline
+        \textbf{Name} & Mark an order as sent \\
+        \textbf{Requirements} & FR-05, FR-06, FR-04, NFR-10 \\
+        \textbf{Actor} & Administrator \\
+        \textbf{Precondition} & The administrator is logged in with the admin role, and at least one order is planned. \\
+        \textbf{Main scenario} &
+        1. The administrator opens the dispatch queue.\newline
+        2. The system shows the planned orders, earliest planned date first, with the customer, the address and the packages.\newline
+        3. The administrator packs an order and clicks \emph{Mark as shipped}.\newline
+        4. The system records today's date as the sent date and sets the expiry date one year later.\newline
+        5. The order leaves the queue, and the list is loaded again. \\
+        \textbf{Extensions} &
+        3a. Another administrator has already sent the order: the system answers that the order is no longer planned, and the list is loaded again.\newline
+        3b. The order no longer exists: the system says so, and the list is loaded again.\newline
+        3c. The system cannot be reached: the panel shows an error and lets the administrator try again.\newline
+        *a. The user is not an administrator: the system refuses the request. \\
+        \textbf{Postcondition} & The order is sent and has an expiry date. The system plans the next order 14 days before that date (FR-19). \\
+        \hline
+    \end{tabular}
+    \caption{Fully dressed description of the user story ``mark an order as sent''.}
+    \label{tab:fully-dressed-send}
+\end{table}
+
 \subsection{Specification}\label{sec:req-fr-specification}
 
 Each functional requirement has a number, FR-\emph{nn}, and a priority according to the
@@ -95,20 +133,20 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}p{1.6cm} p{12.6cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{10.2cm} >{\raggedright\arraybackslash}p{2.6cm}@{}}
         \hline
-        Number & Requirement \\
+        \textbf{Number} & \textbf{Requirement} & \textbf{Epic} \\
         \hline
-        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. \\
-        FR-02 & The back-end stores the customers, their subscriptions and their orders. \\
-        FR-03 & There are default package types for a normal diet, one for adults and one for children. \\
-        FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. \\
-        FR-05 & The administrator can see all planned orders, sorted by planned date, earliest first. \\
-        FR-06 & The administrator can register an order as sent. \\
-        FR-19 & 14 days before an order's expiry date, the system creates the next order for a customer with an active subscription. It has the same package types and quantities as the previous order. \\
+        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account, Subscription \\
+        FR-02 & The back-end stores the customers, their subscriptions and their orders. & All \\
+        FR-03 & There are default package types for a normal diet, one for adults and one for children. & Package catalogue \\
+        FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription \\
+        FR-05 & The administrator can see all planned orders, sorted by planned date, earliest first. & Dispatch \\
+        FR-06 & The administrator can register an order as sent. & Dispatch \\
+        FR-19 & 14 days before an order's expiry date, the system creates the next order for a customer with an active subscription. It has the same package types and quantities as the previous order. & Subscription \\
         \hline
     \end{tabular}
-    \caption{The must-have functional requirements.}
+    \caption{The must-have functional requirements and the epic each belongs to (\autoref{tab:epics}).}
     \label{tab:must-have}
 \end{table}
 
@@ -120,11 +158,28 @@ created, so there is time to change it before it is sent (FR-20). None of the sh
 The could-have requirements include equipment packages such as a flashlight (FR-13) and a web build of
 the customer app (FR-16).
 
-Some requirements are marked won't have. A customer cannot choose how many days a package
-lasts (FR-12). A customer who wants to cover more days orders more packages instead.
-There are no packages made for allergies (FR-17) and no real grocery supplier (FR-18).
-Deleting the account (FR-21) is also left out, because it is not needed to show the
-core flow of the product.
+\autoref{tab:wont-have} lists the won't-have requirements and why they are left out.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{7.4cm}@{}}
+        \hline
+        \textbf{Number} & \textbf{Requirement} & \textbf{Why it is left out} \\
+        \hline
+        FR-12 & The customer chooses how many days a package lasts & A customer who wants more days orders more packages \\
+        FR-17 & Packages made for allergies & Every package type is the same for all customers, so a package per customer is out of scope \\
+        FR-18 & A real grocery supplier & The supplier is simulated, and the administrator sends the orders \\
+        FR-21 & Deleting the account & Not needed to show the core flow of the product \\
+        \hline
+    \end{tabular}
+    \caption{The won't-have requirements.}
+    \label{tab:wont-have}
+\end{table}
+
+\autoref{fig:scope-overview} sums up all the functional requirements by priority, and
+which of them version 1.0 contains.
+
+\drawiofig[\linewidth]{scope-overview}{The functional requirements by MoSCoW priority. Version 1.0 contains the must-have requirements.}{fig:scope-overview}
 
 The requirements changed along the way, and we discuss the largest changes in
 \autoref{sec:disc-requirements}.
@@ -145,9 +200,9 @@ We came up with them as a group in the same way as the functional requirements.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}p{2.6cm} p{1.6cm} p{10cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{10cm}@{}}
         \hline
-        Category & Number & Requirement in short \\
+        \textbf{Category} & \textbf{Number} & \textbf{Requirement in short} \\
         \hline
         Usability & NFR-01 & All text in the apps is in English, including error messages from the API. \\
                   & NFR-02 & An error message says what went wrong and what the user can do, without technical details. \\
@@ -168,8 +223,8 @@ We came up with them as a group in the same way as the functional requirements.
 
 The security requirements matter most for the customer, because the system stores
 their name and address. NFR-09 means that a customer can never see another customer's
-orders. A customer never sends the id of a customer, subscription or order, because the API finds the customer from the
-access token.
+orders. How the architecture makes sure of that is described in
+\autoref{sec:arch-interfaces}.
 
 \section{Domain Model}\label{sec:req-domain-model}
 
@@ -179,15 +234,28 @@ describes it in more detail.
 
 \drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements and how they are associated, without technology.}{fig:domain-model}
 
+In one sentence, the model says that a customer's subscription turns a choice of
+package types into a new order before the previous one expires.
+
 A customer lives at one address and has at most one subscription, and the subscription
 schedules the orders. An order contains one or more packages. Each package is
 described by a package type, for example an adult package or a child package, and the
-administrator maintains the package types and sends the orders. A package type lists
+administrator marks the orders as sent. The package types are the two default types,
+and the administrator cannot change them in version 1.0. A package type lists
 its contents, which are items with a quantity. An item is either food or equipment, so
-a flashlight is offered in the same way as food and water.
+a flashlight could be offered in the same way as food and water, although version 1.0
+has no equipment packages.
 
 An order's status is not stored. It follows from whether the order has a sent date, so
 an order is either planned or sent. The expiry date is stored on the order. It is one
 year after the sent date, and the next order is created 14 days before it. The
 customer has at most one payment method, and a notification tells the customer about
 an order.
+
+\section{Summary}\label{sec:req-summary}
+
+Version 1.0 must let a customer sign up with a first order (FR-01), let an
+administrator see and send the planned orders (FR-05, FR-06), and plan the next order
+14 days before the previous one expires (FR-19). The non-functional requirements say
+how safe, robust and testable the system must be. Every requirement can be tested,
+and \autoref{ch:acceptance-testing} tests all of them.

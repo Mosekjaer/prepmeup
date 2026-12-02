@@ -14,29 +14,31 @@ later, and 14 days before that date the system plans the next order by itself. T
 customer never has to look at a date.
 
 The seven must-have requirements and the eleven non-functional requirements all
-passed the acceptance test, and the parts that depend on the server were tested on
-the deployed system. The three sub-questions from \autoref{sec:problem-statement}
+passed the acceptance test. Ten of the tests were also run on the deployed system,
+while sending an order and planning the next one were only tested locally, because
+they need test data in the production database. The three sub-questions from \autoref{sec:problem-statement}
 are answered as follows.
 
 \begin{enumerate}
     \item The next order is created by a background service that looks for due
     subscriptions every five minutes. A subscription with an order waiting to be sent is
     never due, so the next order is only created once, and a check that is missed is
-    caught by the next one.
+    caught by the next one. This holds while the API runs in one copy
+    (\autoref{sec:disc-architecture}).
     \item The rules for expiry and the next order are in Domain, which refers to nothing.
     They are tested without a database, and the same rule is used in the database query,
-    so the query and the tests cannot disagree.
+    so the query and the tests cannot disagree. The layers also held when the
+    requirements changed from a household to package types.
     \item Both kinds of users log in at Keycloak, and the apps never see a password. The
     API finds the customer from the token and never takes a customer id, so a customer
     can only reach their own data (NFR-09).
 \end{enumerate}
 
-The four layers held when the requirements changed.
-
 The answer is only shown in software. No goods are sent, the customer is not told
 about the next order, and no household outside the group has tried the system. We
 have shown that the loop can be built and that it works as specified. We have not
-shown that it removes the barriers that keep households from having a stock.
+shown that it removes the barriers that keep households from having a stock, or that
+a fixed package per adult and per child is precise enough.
 
 On the process side, Scrum and the MoSCoW priorities made it possible to cut the
 scope down to the must-haves in time. Keycloak took more time than we had planned,

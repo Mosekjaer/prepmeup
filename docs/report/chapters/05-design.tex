@@ -236,9 +236,10 @@ When the customer opens the app, the home screen asks for the customer with GET
 /customer. If the API answers 404, the user is new, and the app goes to onboarding. After
 the name and address are saved, the customer builds the first order from the package
 types from GET /package-types, confirms it, and the app sends it with POST
-/subscription.
+/subscription. \autoref{fig:signup-ssd} in \autoref{ch:requirements} shows the same
+flow as a system sequence diagram.
 
-\subsection{Design and Implementation}
+\subsection{Implementation}
 
 The app has no business rules. It does not calculate expiry dates or when the next order
 comes, but shows the dates the API sends. The rules then only exist in the backend, and a
@@ -326,7 +327,7 @@ twice by a double click. After 204, the list is loaded again, and the order is g
     \label{fig:admin-dispatch-screenshot}
 \end{figure}
 
-\subsection{Design and Implementation}
+\subsection{Implementation}
 
 The hook that marks an order as sent handles the answers from the API separately. A 409
 means that somebody else has sent the order already, and the panel says so and reloads
@@ -362,3 +363,10 @@ as \autoref{tab:design-admin-tests} shows.
 
 The admin panel is small, because the API does the work. Its design is mostly about
 telling the administrator what happened when two people work on the same queue.
+
+\section{Summary}\label{sec:design-summary}
+
+The three applications follow the same idea. The rules are in the backend, in Domain,
+and the two apps only show what the API sends and react to its status codes. The rule
+for the next order is written once and used both in the query and in the tests. The
+next chapter tests that the parts also work together.

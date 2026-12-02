@@ -1,64 +1,112 @@
 \chapter{Integration Testing}\label{ch:integration-testing}
 
-\section{Introduction}\label{sec:int-introduction}
+The unit tests in \autoref{ch:design} show that each class works on its own, but not
+that the parts work together.
+This chapter describes how we integrated the parts of PrepMeUp and tested the
+interfaces between them. We start with the dependency tree, then the strategy and the
+integration plans, and then go through one plan in detail: the administrator sending
+an order, which is the last step of the loop. Appendix 5.2 has all the plans and their
+results.
 
-The unit tests in \autoref{ch:design} show that each class works on its own. An integration test shows that the parts also work together through their interfaces. In our system the parts are the two apps, the generated api-client, the controllers, the services, the repositories, the database and Keycloak. The system parts are shown in the dependency tree, with a hierarchy that shows their interdependence (Appendix 5.2).
-\drawiofig[0.75\linewidth]{dependency-tree}{Dependency tree of the system.}{fig:dependency-tree}
+\section{Dependency Tree}\label{sec:int-dependency-tree}
 
-Note that Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API's authentication validates the tokens. The controllers do not call Keycloak, but they depend on the request being authenticated, so integration tests of the controllers need either Keycloak or test tokens.
+\autoref{fig:dependency-tree} shows the parts of the system and which parts depend on
+which. The parts are the two apps, the generated API client, the controllers, the
+services, the repositories, the database and Keycloak. We use the tree to decide the
+order in which the parts are put together.
+
+\drawiofig[0.75\linewidth]{dependency-tree}{Dependency tree of PrepMeUp. The database is at the bottom and the two apps at the top. Keycloak is a separate branch.}{fig:dependency-tree}
+
+Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API
+checks the tokens. The controllers never call Keycloak, but they depend on the request
+being logged in, so an integration test of a controller needs either Keycloak or a test
+token that the API trusts.
 
 \section{Test Strategy}\label{sec:int-strategy}
 
-The integration plan uses multiple integration strategies for the system.
+We combine three of the integration strategies from the course. The main one is
+sandwich integration, where the system is put together from the bottom and the top at
+the same time, and the two halves meet in the middle. In PrepMeUp the backend is
+integrated bottom-up, from the database to the controllers, and the apps are integrated
+top-down, from the screens to the API. The halves meet at the controllers. We chose it
+because the apps could be tested with a fake API client before the endpoints they need
+were finished, so the backend and the apps could be built in the same sprint.
 
-\subsection*{Primary strategy: Sandwich}
-The primary strategy is for the whole system, and it is the sandwich strategy:
-\begin{itemize}
-    \item The backend is tested (mostly) bottom-up
-    \item The client apps are tested top-down focusing around user stories.
-\end{itemize}
+Inside each half we use collaboration integration. The parts are not integrated one
+layer at a time for the whole system, but grouped by the feature they work on together,
+for example onboarding or the next order. Each group gets its own integration plan with
+its own local strategy, which is bottom-up in most of the backend plans and top-down
+in the plans for the apps.
 
-\subsection*{Secondary strategy: Collaboration}
-Within the backend strategy and user story strategy, the tests use collaboration, where the system parts are divided by functionality.
+The backend plans start the API in memory with WebApplicationFactory, so the tests send
+real HTTP requests through the controllers. The database is SQLite, because it is fast,
+needs no server and lets each test start from an empty database. Keycloak is replaced by
+tokens that the tests sign themselves, and every test uses its own database or its own
+user id, so the tests do not depend on each other. One step runs against a real SQL
+Server, and one step uses a real Keycloak.
 
-\subsection*{Local Strategy per integration plan}
-Each testing strategy also has local strategies, and they may deviate from the primary and secondary strategies.
+A user story plan follows one flow from an app down to the database, for one or more of
+the user stories in Appendix 1.2. The first step tests the app with a fake API client.
+The last step runs against the deployed system, with a real Keycloak and SQL Server. It
+is run by hand, and the API part can be run with the Postman collections from the
+acceptance test (\autoref{ch:acceptance-testing}).
 
-\subsection*{Backend integration plans}
-Backend integration is designed with bottom-up tests. They test from the database to the controllers, and then the controllers are tested through HTTP with test tokens.
+\autoref{tab:int-plans} shows all the plans.
 
-The backend tests use the following set-up:
-\begin{itemize}
-  \item The API is started in memory with \texttt{WebApplicationFactory}, so the tests send real HTTP requests through the controllers.
-  \item The database is SQLite, because it is fast, needs no server and lets every test start from an empty database. Production uses SQL Server, and the difference is a risk we discuss in \autoref{sec:int-discussion}. One step of the database plan runs against a real SQL Server to show that the migrations run and that the maximum lengths are enforced.
-  \item Keycloak is faked. The tests sign their own tokens, so they do not need a running identity provider. The only backend step with a real Keycloak is run by hand, in the authentication and authorization plan.
-  \item Every test uses its own database or its own user id, so the tests do not depend on each other.
-\end{itemize}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm} l >{\raggedright\arraybackslash}p{7.2cm}@{}}
+        \hline
+        \textbf{Plan} & \textbf{Local strategy} & \textbf{What it integrates} \\
+        \hline
+        \multicolumn{3}{@{}l}{\textit{Backend plans}} \\
+        Database connection & Bottom-up & The repositories and the DbContext, first on SQLite, then on SQL Server \\
+        Authentication and authorization & Sandwich & The apps, the API client, the token check and the admin role, last step with a real Keycloak \\
+        Get items & Bottom-up & ItemsController down to the database \\
+        Onboarding & Bottom-up & CustomerController down to the database \\
+        Subscription & Bottom-up & SubscriptionController down to the database (FR-01) \\
+        Package types & Bottom-up & PackageTypesController down to the database (FR-03) \\
+        Admin orders & Bottom-up & AdminController down to the database (FR-05, FR-06) \\
+        Next order & Bottom-up & NextOrderPlanner down to the database (FR-19) \\
+        \multicolumn{3}{@{}l}{\textit{User story plans}} \\
+        Sign up and first order & Top-down & The customer app on top of the onboarding, package type and subscription plans \\
+        Admin sends an order & Top-down & The admin panel on top of the admin orders plan \\
+        \hline
+    \end{tabular}
+    \caption{The integration plans. The backend plans are integrated bottom-up and the user story plans top-down.}
+    \label{tab:int-plans}
+\end{table}
 
-\subsection*{User story integration plans}
-User story integration (using client apps) is designed top-down. It starts with the client apps tested against a fake api-client. A user story integration plan is based on the flow through the system, for one or more user stories, as described in the requirements specification (Appendix 1.2).\\
-Lastly, the user stories are tested through the whole flow, with all component dependencies, Keycloak and a SQL database.
-
-The last step of each user story plan runs against the deployed system, with a real Keycloak and SQL Server. We run it by hand, and the API part can be run with the Postman collections from the acceptance test (\autoref{ch:acceptance-testing}).
+Not every user story has a plan of its own. The next order is created by the background
+service, and no app takes part in it, so the backend plan for the next order covers the
+whole flow. The login is covered by the authentication and authorization plan.
 
 \section{Example: Integration Test of Sending an Order}\label{sec:int-send-order}
-As an example of the method, the integration test of sending an order is reviewed below. The rest of the integration plans and tests are in Appendix 5.2.\\
-The user story is that the administrator sees the planned orders, sorted by which should be sent first, and marks one of them as sent (FR-05, FR-06). The flow goes through the admin panel, the api-client, the \texttt{AdminController} with the \texttt{AdminOnly} policy, \texttt{OrderService}, the repository and the database. The backend part is tested by the backend plan for admin orders, and the login is tested in the authentication and authorization plan. This plan therefore tests the admin panel on top of them.
+
+The user story is that the administrator sees the planned orders, sorted by which
+should be sent first, and marks one of them as sent (FR-05, FR-06). The flow goes
+through the admin panel, the API client, AdminController with the AdminOnly policy,
+OrderService, the repository and the database. The backend part is tested by the
+backend plan for admin orders, and the login by the authentication and authorization
+plan. This plan therefore tests the admin panel on top of them.
 
 \subsection{Setup}
 
-The local strategy of the plan is top-down. It has two steps, and \autoref{tab:int-send-order-plan} shows which parts take part in each of them. The panel is the top module in both steps.
+The local strategy of the plan is top-down. It has two steps, and
+\autoref{tab:int-send-order-plan} shows which parts take part in each of them. The panel
+is the top module in both steps.
 
 \begin{table}[H]
     \centering
     \begin{tabular}{@{}l c c@{}}
         \hline
-        Component & Step 1 & Step 2 \\
+        \textbf{Part} & \textbf{Step 1} & \textbf{Step 2} \\
         \hline
-        admin-panel & T & T \\
-        api-client & S & X \\
+        Admin panel & T & T \\
+        API client & S & X \\
         AdminController, AdminOnly policy & & X \\
-        KeycloakRoleClaimsTransformation, JwtBearer & & X \\
+        Token check and role mapping & & X \\
         OrderService, OrderRepository, system clock & & X \\
         DbContext, database & & X (SQL Server) \\
         Keycloak & & X \\
@@ -68,23 +116,32 @@ The local strategy of the plan is top-down. It has two steps, and \autoref{tab:i
     \label{tab:int-send-order-plan}
 \end{table}
 
-In step 1 the api-client is faked, so the tests run without the API. They render the dispatch queue and the hook that marks an order as sent, and they check that the panel reacts correctly to every answer the API can give. We do not test the generated api-client itself. In step 2 the administrator logs in with a real Keycloak, sees the planned orders, marks one as sent and sees it leave the list. The API part of step 2 is run with the Postman collections for FR-05 and FR-06, and the part in the panel is run by hand.
+In step 1 the API client is faked, so the tests run without the API. They render the
+dispatch queue and the hook that marks an order as sent, and check that the panel
+reacts correctly to every answer the API can give. We do not test the generated API
+client itself. In step 2 the administrator logs in with a real Keycloak, sees the
+planned orders, marks one as sent and sees it leave the list. The API part of step 2
+is run with the Postman collections for FR-05 and FR-06, and the part in the panel is
+run by hand.
 
 \subsection{Results}
 
-\autoref{tab:int-send-order-results} shows what each step checks and the result. The panel tests in step 1 are part of the Vitest tests described in \autoref{sec:design-admin-panel}, and the backend plan for admin orders is part of the integration tests in \autoref{sec:design-backend}.
+\autoref{tab:int-send-order-results} shows what each step checks and the result. The
+panel tests in step 1 are part of the Vitest tests in \autoref{sec:design-admin-panel},
+and the backend plan for admin orders is part of the integration tests in
+\autoref{sec:design-backend}.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}l p{8.2cm} l@{}}
+    \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{10.2cm} l@{}}
         \hline
-        Step & What it checks & Result \\
+        \textbf{Step} & \textbf{What it checks} & \textbf{Result} \\
         \hline
-        1 & The queue shows loading, an error with a way to try again, an empty list and the orders in the order they come from the API & Pass \\
-        1 & Pressing a button sends the order in its row, the buttons are disabled while the order is sent, and the list is loaded again afterwards & Pass \\
-        1 & The answer 409 says that the order has already been shipped, 404 says that it was not found, and both load the list again & Pass \\
-        2 & The administrator logs in, sees the planned orders, marks one as sent and sees it leave the list & Pass \\
-        2 & An order that is already sent gives the message that it has been shipped & Pass \\
+        1 & The queue shows loading, an error with a way to try again, an empty list and the orders in the order they come from the API & \cellcolor{hlgreen}Pass \\
+        1 & Pressing a button sends the order in its row, the buttons are disabled while the order is sent, and the list is loaded again afterwards & \cellcolor{hlgreen}Pass \\
+        1 & The answer 409 says that the order has already been sent, 404 says that it was not found, and both load the list again & \cellcolor{hlgreen}Pass \\
+        2 & The administrator logs in, sees the planned orders, marks one as sent and sees it leave the list & \cellcolor{hlgreen}Pass \\
+        2 & An order that is already sent gives the message that it has been sent & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
     \caption{Results of the integration test of sending an order.}
@@ -93,10 +150,26 @@ In step 1 the api-client is faked, so the tests run without the API. They render
 
 \section{Discussion}\label{sec:int-discussion}
 
-The integration tests found real problems. In the plan for onboarding, a token that was valid but had no user id gave the answers 404 (not found) and 500 (server error), and we fixed it so that the API now answers 401 (invalid token). We ran the test before the fix, and it failed, so we know that the test hits the actual problem.
+The integration tests found real problems. In the plan for onboarding, a token that
+was valid but had no user id gave the answers 404 (not found) and 500 (server error).
+We fixed it, so the API now answers 401 (invalid token). We ran the test before the
+fix, and it failed, so we know that the test hits the actual problem.
 
-The plans have three limits. First, the backend tests use SQLite, and production uses SQL Server. The two behave differently, for example with the ticks of a date. We handled this with one step against a real SQL Server and with a query that works on both, but a difference in another place would not be found before the system is deployed. Second, Keycloak is faked in most steps, so the tests do not show that a real token from Keycloak is accepted. Only the last steps, run by hand against the deployed system, do. Third, we have only two user story plans. The screens for the customer's orders and profile are covered by the unit tests of the app and by the acceptance test, but not by an integration plan.
+The plans have three limits. First, the backend tests use SQLite, and production uses
+SQL Server. The two behave differently, for example in how they compare dates
+(\autoref{sec:design-backend}). We handled this with one step against a real SQL Server
+and with a query that works on both, but a difference in another place would not be
+found before the system is deployed. Second, Keycloak is faked in most steps, so only
+the last steps, run by hand against the deployed system, show that a real token from
+Keycloak is accepted. Third, there are only two user story plans. The screens for the
+customer's orders and profile are covered by the unit tests of the app and by the
+acceptance test, but not by an integration plan.
 
 \section{Summary}\label{sec:int-summary}
 
-We integrated the system step by step, with the backend bottom-up and the apps top-down. The backend tests run the whole API in memory with SQLite and test tokens, and the user story plans end in a step against the deployed system. The integration test of sending an order passed in both steps. The main risks left are the difference between SQLite and SQL Server, and that most tests use a fake Keycloak.
+We integrated the system as a sandwich, with the backend bottom-up and the apps
+top-down, and grouped the parts by feature into ten plans. The backend plans run the
+whole API in memory with SQLite and test tokens, and the user story plans end in a step
+against the deployed system. The integration test of sending an order passed in both
+steps. The main risks left are the difference between SQLite and SQL Server, and that
+most tests use a fake Keycloak.

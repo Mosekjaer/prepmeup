@@ -25,9 +25,9 @@ name and address in the app. We call that step onboarding. Only an existing
 administrator can make another user an administrator. How the system and the identity
 provider fit together is shown in Appendix 3.3.
 
-Payment is not part of version 1.0. In a later version it is simulated: the customer
-pays a subscription fee to a stored, fake card, and no money is charged. There is no real grocery supplier either. Hardware, logistics and
-the actual supply of goods are outside the project.
+There is no payment and no real grocery supplier in version 1.0
+(\autoref{sec:problem-statement}). Hardware, logistics and the actual supply of goods
+are outside the project.
 
 \section{Functional Requirements}\label{sec:req-functional}
 
@@ -218,8 +218,8 @@ We came up with them in the group in the same way as the functional requirements
 
 The security requirements matter most for the customer, because the system stores
 their name and address. NFR-09 means that a customer can never see another customer's
-orders. A customer never sends an id, because the API finds the customer from the
-access token.
+orders. How the architecture makes sure of that is described in
+\autoref{sec:arch-interfaces}.
 
 \section{Domain Model}\label{sec:req-domain-model}
 
@@ -246,3 +246,11 @@ an order is either planned or sent. The expiry date is stored on the order. It i
 year after the sent date, and the next order is created 14 days before it. The
 customer has at most one payment method, and a notification tells the customer about
 an order.
+
+\section{Summary}\label{sec:req-summary}
+
+Version 1.0 must let a customer sign up with a first order (FR-01), let an
+administrator see and send the planned orders (FR-05, FR-06), and plan the next order
+14 days before the previous one expires (FR-19). The non-functional requirements say
+how safe, robust and testable the system must be. Every requirement can be tested,
+and \autoref{ch:acceptance-testing} tests all of them.

@@ -86,7 +86,9 @@ loop going.
 
 \drawiofig[\linewidth]{user-flow}{Sketch of the user flow in version 1.0. The customer signs up once, and the administrator and the system then repeat the loop every year.}{fig:user-flow}
 
-\autoref{fig:order-cycle-timeline} shows the timing of one turn of the loop.
+\autoref{fig:order-cycle-timeline} shows the timing of one turn of the loop. The
+14 days between the next order and the expiry date give the administrator time to
+send the new stock before the old one gets too old.
 
 \drawiofig[\linewidth]{order-cycle-timeline}{One order cycle. The order expires one year after it is sent, and the next order is planned 14 days before that.}{fig:order-cycle-timeline}
 
@@ -107,7 +109,7 @@ answers:
     \item How can the next order be created automatically and exactly once before the
     previous one expires? (\autoref{sec:design-backend})
     \item How can the rules for expiry and the next order be tested without a database,
-    a server or a phone? (\autoref{sec:arch-choices} and \autoref{ch:acceptance-testing})
+    a server or a phone? (\autoref{sec:arch-choices}, \autoref{sec:design-backend} and \autoref{ch:integration-testing})
     \item How can customers and administrators log in, so that a customer only ever sees
     their own data? (\autoref{sec:arch-login})
 \end{enumerate}

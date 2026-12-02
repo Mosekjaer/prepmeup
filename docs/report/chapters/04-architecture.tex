@@ -1,6 +1,6 @@
 \chapter{System Architecture}\label{ch:architecture}
 
-The requirements say what the system must do, but not which parts it consists of.
+With the requirements in place, the next question is which parts the system consists of.
 This chapter describes how PrepMeUp is built, from the outside and in. We start with
 the system and its surroundings, then the analysis behind the main choices, and
 finally the structure that came out of it: the containers, the code, the interfaces,
@@ -80,7 +80,7 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
         \hline
         NFR-04: if the database is down, the API answers 503 with an English message & Every endpoint uses the database, so every endpoint can fail in the same way & Only the Web API talks to the database, so one error handler in the Api project turns every database error into 503 with an English message \\[6pt]
         NFR-05: with 10 users at once, 90\% of the requests are answered in under 1 second. Risk R3: NFR-05 fails, because everything runs on one server & The API, both databases and Keycloak share one server & We measured instead of guessing. With 10 users calling GET /customer on the deployed API, 90\% of the requests were answered in 47 ms, far under the limit of 1 second (Appendix 6.1) \\[6pt]
-        NFR-07: outside development, the API refuses to start without the address of Keycloak or the database. Risk T2: the deployed system behaves differently from the local one & A missing setting on the server is only found when a user gets an error & The API checks its settings once, when it starts, so a missing setting stops the deployment straight away instead of reaching a user \\[6pt]
+        NFR-07: outside development, the API refuses to start without the address of Keycloak or the database. Risk T2: the deployed system behaves differently from the local one & A missing setting on the server is only found when a user gets an error & The API checks its settings once, when it starts, so a missing setting stops the deployment straight away instead of reaching a user. T2 still happened in another form (\autoref{sec:deployment-assumptions}) \\[6pt]
         Risk T5: the apps stop working, because the API changes and the apps are not updated & The API and the two apps share one contract & The apps use a client generated from the API (\autoref{sec:arch-interfaces}) \\
         \hline
     \end{tabular}
@@ -305,14 +305,20 @@ The API takes it from the token when the customer saves their details (Appendix 
 Administrators have
 no row in our database. They are only users with the admin role in Keycloak.
 
-Two rules are kept by the database and not only by the code. An order holds its
-packages as order lines with a package type and a quantity, and a unique index on the
-order and the package type means an order can never get two lines with the same package
-type. The other rule is that an order is only sent once. Two administrators could mark
-the same order as sent at the same time, so the sent date is a concurrency token in EF
-Core. The second save fails because the row has changed, and the API answers 409
-instead of sending the order twice.
+An order holds its packages as order lines with a package type and a quantity. Some
+rules are kept by the database as well as by the code, for example that an order never
+gets two lines with the same package type, and that an order is only sent once. They
+are described in \autoref{sec:design-backend}.
 
 The diagram shows the whole design, and version 1.0 only builds part of it. Payments
 and notifications are drawn but not built, because they are not must-haves (FR-10,
 FR-14, FR-20).
+
+\section{Summary}\label{sec:arch-summary}
+
+PrepMeUp consists of two apps, a Web API and a database, with Keycloak beside them for
+the login. The Web API is the only way in to the data, so a rule for errors or access
+is written once. Inside the API the dependencies point towards Domain, so the rules of
+the order cycle can be tested without a database. The apps share one generated client,
+and the whole system runs from one compose file on one server. The next chapter
+describes how each application is built inside this structure.

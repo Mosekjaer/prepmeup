@@ -47,37 +47,39 @@ outside the group.
 \subsection{Results}\label{sec:acc-results}
 
 \autoref{tab:acceptance-results} shows the result for each requirement. All 18
-requirements passed. Two of them, FR-01 and NFR-02, failed in the first run and
+requirements passed. Nine of them were also run on the deployed system, and FR-03
+partly, because the test data for a replaced package type is not in the production
+database. The seven tests marked No have only been run locally. Two of them, FR-01 and NFR-02, failed in the first run and
 passed after we had changed the code.
 
 \begin{table}[H]
     \centering
     \small
-    \begin{tabular}{@{}p{1.3cm} p{5.6cm} p{6.2cm} l@{}}
+    \begin{tabular}{@{}p{1.2cm} p{5.1cm} p{5.2cm} l l@{}}
         \hline
-        Req. & Test & Result & Verdict \\
+        Req. & Test & Result & Verdict & Server \\
         \hline
-        FR-01 & A new customer registers, fills in name and address and signs up with 2 adult packages and 1 child package & The subscription was active with one planned order, also after the app was closed and opened again & Pass* \\
-        FR-02 & The database and the API are restarted & The customer, the subscription and the order were the same after the restart & Pass \\
-        FR-03 & The system starts with an empty database & One adult and one child package type existed, and the API refused to change them & Pass \\
-        FR-04 & The orders of two customers are marked as sent & Each order got an expiry date exactly one year after its sent date & Pass \\
-        FR-05 & Three planned orders and one sent order are put in the database & The list showed the three planned orders, earliest first & Pass \\
-        FR-06 & The administrator marks an order as sent & The order left the list and had today's date as sent date & Pass \\
-        FR-19 & Two orders expire in 14 and 15 days, and a third belongs to a paused subscription & Only the customer with 14 days left got a new order, with the same packages as before & Pass \\
-        NFR-01 & All text in the two apps and on the login pages is read & All text was in English & Pass \\
-        NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & Pass* \\
-        NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & Pass \\
-        NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & Pass \\
-        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & Pass \\
-        NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & Pass \\
-        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & Pass \\
-        NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & Pass \\
-        NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & Pass \\
-        NFR-10 & A customer calls the administrator endpoints & The API answered 403 & Pass \\
-        NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & Pass \\
+        FR-01 & A new customer registers, fills in name and address and signs up with 2 adult packages and 1 child package & The subscription was active with one planned order, also after the app was closed and opened again & Pass* & Yes \\
+        FR-02 & The database and the API are restarted & The customer, the subscription and the order were the same after the restart & Pass & No \\
+        FR-03 & The system starts with an empty database & One adult and one child package type existed, and the API refused to change them & Pass & Partly \\
+        FR-04 & The orders of two customers are marked as sent & Each order got an expiry date exactly one year after its sent date & Pass & Yes \\
+        FR-05 & Three planned orders and one sent order are put in the database & The list showed the three planned orders, earliest first & Pass & No \\
+        FR-06 & The administrator marks an order as sent & The order left the list and had today's date as sent date & Pass & No \\
+        FR-19 & Two orders expire in 14 and 15 days, and a third belongs to a paused subscription & Only the customer with 14 days left got a new order, with the same packages as before & Pass & No \\
+        NFR-01 & All text in the two apps and on the login pages is read & All text was in English & Pass & Yes \\
+        NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & Pass* & Yes \\
+        NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & Pass & No \\
+        NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & Pass & No \\
+        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & Pass & Yes \\
+        NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & Pass & Yes \\
+        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & Pass & No \\
+        NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & Pass & CI \\
+        NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & Pass & Yes \\
+        NFR-10 & A customer calls the administrator endpoints & The API answered 403 & Pass & Yes \\
+        NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & Pass & Yes \\
         \hline
     \end{tabular}
-    \caption{Results of the acceptance test. A star means that the test failed in the first run and passed after a change. The steps are in Appendix 6.1.}
+    \caption{Results of the acceptance test. A star means that the test failed in the first run and passed after a change. The last column says whether the test was also run on the deployed system. NFR-08 is checked in CI. The steps are in Appendix 6.1.}
     \label{tab:acceptance-results}
 \end{table}
 
@@ -90,7 +92,7 @@ and two screens only said that the data could not be loaded. We rewrote the mess
 and ran both tests again on the server, where they passed. The flows themselves did
 not fail. A customer could sign up, and an order could be sent, from the first run.
 
-The tests were run over almost three weeks, from 11 to 29 November, and not on the
+The tests were run over three weeks, from 11 November to 2 December, and not on the
 same commit. Some results are from before we renamed an endpoint in the API. We did
 not run those tests again by hand. The automated tests run on every change to the
 main branch and cover the same endpoints (NFR-08), so we judge that the results still
@@ -118,8 +120,10 @@ It does not show that a household would use it, or that the barriers we assume i
 
 \section{Summary}\label{sec:acc-summary}
 
-All must-have requirements and all non-functional requirements passed, and the parts
-that depend on the server were tested on the deployed system. The loop from
+All must-have requirements and all non-functional requirements passed. Ten of the 18
+tests were run on the deployed system, one of them partly, and the customer flow was
+run there on a phone from registration to a sent order. Seven tests have only been
+run locally, because they need test data in the database or a stopped container. The loop from
 \autoref{sec:req-stories} works in version 1.0: a customer signs up, the
 administrator sends the order, and the system plans the next one 14 days before the
 first expires. What the test does not cover is real users, a larger load and one

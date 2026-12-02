@@ -1,0 +1,36 @@
+<mxfile host="drawio">
+  <diagram id="order-cycle-timeline" name="Order cycle timeline">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="920" pageHeight="330" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="band" value="" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EEEEEE;strokeColor=#999999;dashed=1;" vertex="1" parent="1"><mxGeometry x="620" y="148" width="160" height="24" as="geometry"/></mxCell>
+        <mxCell id="bandlabel" value="&lt;i&gt;the next order can be sent&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;fontColor=#4D4D4D;fontSize=13;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="632" y="124" width="150" height="20" as="geometry"/></mxCell>
+        <mxCell id="axis1" value="" style="endArrow=none;html=1;strokeColor=#4D4D4D;strokeWidth=3;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="40" y="160" as="sourcePoint"/><mxPoint x="396" y="160" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="axis2" value="" style="endArrow=block;endFill=1;endSize=10;html=1;strokeColor=#4D4D4D;strokeWidth=3;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="424" y="160" as="sourcePoint"/><mxPoint x="880" y="160" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="brk0" value="" style="endArrow=none;html=1;strokeColor=#4D4D4D;strokeWidth=2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="392" y="172" as="sourcePoint"/><mxPoint x="404" y="148" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="brk1" value="" style="endArrow=none;html=1;strokeColor=#4D4D4D;strokeWidth=2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="416" y="172" as="sourcePoint"/><mxPoint x="428" y="148" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="brklabel" value="almost a year" style="text;html=1;align=center;verticalAlign=top;fontColor=#4D4D4D;fontSize=13;fontFamily=Arial;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="350" y="176" width="120" height="20" as="geometry"/></mxCell>
+        <mxCell id="axislabel" value="days after sending" style="text;html=1;align=right;verticalAlign=top;fontColor=#4D4D4D;fontSize=12;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="790" y="172" width="110" height="20" as="geometry"/></mxCell>
+
+        <mxCell id="c0" value="" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="81" y="151" width="18" height="18" as="geometry"/></mxCell>
+        <mxCell id="l0" value="" style="endArrow=none;html=1;strokeColor=#666666;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="90" y="151" as="sourcePoint"/><mxPoint x="90" y="104" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="k0" value="&lt;b&gt;Sign up&lt;/b&gt;&lt;br&gt;The first order is planned" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;fontColor=#333333;fontSize=13;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="10" y="40" width="160" height="64" as="geometry"/></mxCell>
+
+        <mxCell id="c1" value="" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="241" y="151" width="18" height="18" as="geometry"/></mxCell>
+        <mxCell id="l1" value="" style="endArrow=none;html=1;strokeColor=#4D4D4D;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="250" y="169" as="sourcePoint"/><mxPoint x="250" y="216" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="k1" value="&lt;b&gt;Day 0&lt;/b&gt;&lt;br&gt;The administrator marks the order as sent" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;fontColor=#333333;fontSize=13;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="160" y="216" width="180" height="64" as="geometry"/></mxCell>
+
+        <mxCell id="c2" value="" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="611" y="151" width="18" height="18" as="geometry"/></mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;html=1;strokeColor=#4D4D4D;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="620" y="151" as="sourcePoint"/><mxPoint x="620" y="104" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="k2" value="&lt;b&gt;Day 351&lt;/b&gt;&lt;br&gt;The planner creates the next order" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;fontColor=#333333;fontSize=13;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="510" y="40" width="220" height="64" as="geometry"/></mxCell>
+
+        <mxCell id="c3" value="" style="ellipse;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="771" y="151" width="18" height="18" as="geometry"/></mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;html=1;strokeColor=#4D4D4D;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="780" y="169" as="sourcePoint"/><mxPoint x="780" y="216" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="k3" value="&lt;b&gt;Day 365&lt;/b&gt;&lt;br&gt;The order expires" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4D4D4D;fontColor=#333333;fontSize=13;fontFamily=Arial;" vertex="1" parent="1"><mxGeometry x="700" y="216" width="160" height="64" as="geometry"/></mxCell>
+
+        <mxCell id="note" value="The planner checks every 5 minutes. When the next order is sent, a new cycle starts at day 0." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#666666;fontSize=12;fontFamily=Arial;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="10" y="296" width="880" height="20" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

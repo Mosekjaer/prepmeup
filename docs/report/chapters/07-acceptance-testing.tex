@@ -57,33 +57,55 @@ passed after we had changed the code.
 \begin{table}[H]
     \centering
     \small
-    \begin{tabular}{@{}p{1.2cm} p{5.1cm} p{5.2cm} l l@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{5.1cm} >{\raggedright\arraybackslash}p{5.2cm} l l@{}}
         \hline
-        Req. & Test & Result & Verdict & Server \\
+        \textbf{Req.} & \textbf{Test} & \textbf{Result} & \textbf{Verdict} & \textbf{Server} \\
         \hline
-        FR-01 & A new customer registers, fills in name and address and signs up with 2 adult packages and 1 child package & The subscription was active with one planned order, also after the app was closed and opened again & \cellcolor{yellow!35}Pass* & Yes \\
-        FR-02 & The database and the API are restarted & The customer, the subscription and the order were the same after the restart & \cellcolor{green!25}Pass & No \\
-        FR-03 & The system starts with an empty database & One adult and one child package type existed, and the API refused to change them & \cellcolor{green!25}Pass & Partly \\
-        FR-04 & The orders of two customers are marked as sent & Each order got an expiry date exactly one year after its sent date & \cellcolor{green!25}Pass & Yes \\
-        FR-05 & Three planned orders and one sent order are put in the database & The list showed the three planned orders, earliest first & \cellcolor{green!25}Pass & No \\
-        FR-06 & The administrator marks an order as sent & The order left the list and had today's date as sent date & \cellcolor{green!25}Pass & No \\
-        FR-19 & Two orders expire in 14 and 15 days, and a third belongs to a paused subscription & Only the customer with 14 days left got a new order, with the same packages as before & \cellcolor{green!25}Pass & No \\
-        NFR-01 & All text in the two apps and on the login pages is read & All text was in English & \cellcolor{green!25}Pass & Yes \\
-        NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & \cellcolor{yellow!35}Pass* & Yes \\
-        NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & \cellcolor{green!25}Pass & No \\
-        NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & \cellcolor{green!25}Pass & No \\
-        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & \cellcolor{green!25}Pass & Yes \\
-        NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & \cellcolor{green!25}Pass & Yes \\
-        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & \cellcolor{green!25}Pass & No \\
-        NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & \cellcolor{green!25}Pass & CI \\
-        NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & \cellcolor{green!25}Pass & Yes \\
-        NFR-10 & A customer calls the administrator endpoints & The API answered 403 & \cellcolor{green!25}Pass & Yes \\
-        NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & \cellcolor{green!25}Pass & Yes \\
+        FR-01 & A new customer registers, fills in name and address and signs up with 2 adult packages and 1 child package & The subscription was active with one planned order, also after the app was closed and opened again & \cellcolor{hlyellow}Pass* & Yes \\
+        FR-02 & The database and the API are restarted & The customer, the subscription and the order were the same after the restart & \cellcolor{hlgreen}Pass & No \\
+        FR-03 & The system starts with an empty database & One adult and one child package type existed, and the API refused to change them & \cellcolor{hlgreen}Pass & Partly \\
+        FR-04 & The orders of two customers are marked as sent & Each order got an expiry date exactly one year after its sent date & \cellcolor{hlgreen}Pass & Yes \\
+        FR-05 & Three planned orders and one sent order are put in the database & The list showed the three planned orders, earliest first & \cellcolor{hlgreen}Pass & No \\
+        FR-06 & The administrator marks an order as sent & The order left the list and had today's date as sent date & \cellcolor{hlgreen}Pass & No \\
+        FR-19 & Two orders expire in 14 and 15 days, and a third belongs to a paused subscription & Only the customer with 14 days left got a new order, with the same packages as before & \cellcolor{hlgreen}Pass & No \\
+        NFR-01 & All text in the two apps and on the login pages is read & All text was in English & \cellcolor{hlgreen}Pass & Yes \\
+        NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & \cellcolor{hlyellow}Pass* & Yes \\
+        NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & \cellcolor{hlgreen}Pass & No \\
+        NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & \cellcolor{hlgreen}Pass & No \\
+        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & \cellcolor{hlgreen}Pass & Yes \\
+        NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & \cellcolor{hlgreen}Pass & Yes \\
+        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & \cellcolor{hlgreen}Pass & No \\
+        NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & \cellcolor{hlgreen}Pass & CI \\
+        NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & \cellcolor{hlgreen}Pass & Yes \\
+        NFR-10 & A customer calls the administrator endpoints & The API answered 403 & \cellcolor{hlgreen}Pass & Yes \\
+        NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & \cellcolor{hlgreen}Pass & Yes \\
         \hline
     \end{tabular}
     \caption[Results of the acceptance test]{Results of the acceptance test. Green means that the test passed in the first run. Yellow and a star mean that the test failed in the first run and passed after a change. The last column says whether the test was also run on the deployed system. NFR-08 is checked in CI. The steps are in Appendix 6.1.}
     \label{tab:acceptance-results}
 \end{table}
+
+\autoref{fig:test-levels} shows how many tests there are at each level. The automated
+tests run in CI on every pull request, while the acceptance test is run by hand.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            xbar, width=0.75\textwidth, height=5cm,
+            xmin=0, xmax=170, xlabel={Number of tests},
+            symbolic y coords={Acceptance test, Client tests, Integration tests, Unit tests},
+            ytick=data, nodes near coords, nodes near coords align={horizontal},
+            bar width=12pt, enlarge y limits=0.2,
+        ]
+            \addplot[fill=black!15, draw=black!60] coordinates {
+                (18,Acceptance test) (123,Client tests) (139,Integration tests) (139,Unit tests)
+            };
+        \end{axis}
+    \end{tikzpicture}
+    \caption[The tests at each level]{The tests at each level. The acceptance test counts one test per requirement. \beforehandin{update the numbers, 2 December}}
+    \label{fig:test-levels}
+\end{figure}
 
 \autoref{tab:traceability} follows each must-have requirement from the endpoint that
 realises it to the automated tests that cover it and the acceptance test. It is the two
@@ -93,17 +115,17 @@ time.
 \begin{table}[H]
     \centering
     \small
-    \begin{tabular}{@{}p{1.2cm} p{3.6cm} p{7.6cm} p{1.4cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.0cm} >{\raggedright\arraybackslash}p{1.2cm}}
         \hline
-        Req. & Endpoint & Automated tests & Accept. \\
+        \textbf{Req.} & \textbf{Endpoint} & \textbf{Automated tests} & \textbf{Accept.} \\
         \hline
-        FR-01 & PUT /customer, POST /subscription & SubscriptionTests, SubscriptionServiceTests, SubscriptionEndpointTests, CustomerEndpointTests & Pass \\
-        FR-02 & All & SubscriptionPersistenceTests, PackageTypePersistenceTests & Pass \\
-        FR-03 & GET /package-types & PackageTypeTests, PackageTypeServiceTests, PackageTypeEndpointTests & Pass \\
-        FR-04 & POST /admin/orders/\{orderId\}/shipment & OrderTests, OrderExpiryTests & Pass \\
-        FR-05 & GET /admin/orders/planned & OrderRepositoryTests, AdminPlannedOrdersEndpointTests & Pass \\
-        FR-06 & POST /admin/orders/\{orderId\}/shipment & OrderServiceTests, AdminMarkOrderShippedEndpointTests & Pass \\
-        FR-19 & None, a background service & SubscriptionNextOrderShouldBePlannedTests, SubscriptionPlanNextOrderTests, SubscriptionReadyForNextOrderTests, SubscriptionServicePlanNextOrdersTests, NextOrderPlannerTests & Pass \\
+        FR-01 & PUT /customer, POST /subscription & SubscriptionTests, SubscriptionServiceTests, SubscriptionEndpointTests, CustomerEndpointTests & \cellcolor{hlgreen}Pass \\
+        FR-02 & All & SubscriptionPersistenceTests, PackageTypePersistenceTests & \cellcolor{hlgreen}Pass \\
+        FR-03 & GET /package-types & PackageTypeTests, PackageTypeServiceTests, PackageTypeEndpointTests & \cellcolor{hlgreen}Pass \\
+        FR-04 & POST /admin/orders/\{orderId\}/\allowbreak shipment & OrderTests, OrderExpiryTests & \cellcolor{hlgreen}Pass \\
+        FR-05 & GET /admin/orders/planned & OrderRepositoryTests, AdminPlannedOrdersEndpointTests & \cellcolor{hlgreen}Pass \\
+        FR-06 & POST /admin/orders/\{orderId\}/\allowbreak shipment & OrderServiceTests, AdminMarkOrderShippedEndpointTests & \cellcolor{hlgreen}Pass \\
+        FR-19 & None, a background service & SubscriptionNextOrder\allowbreak ShouldBePlannedTests, SubscriptionPlanNextOrderTests, SubscriptionReadyForNextOrderTests, SubscriptionServicePlanNextOrdersTests, NextOrderPlannerTests & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
     \caption{Traceability from the must-have requirements to the endpoints, the automated tests and the acceptance test.}

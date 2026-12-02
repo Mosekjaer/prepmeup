@@ -195,6 +195,9 @@ The first letter, d, means directory, so the realm file had become an empty
 directory. Keycloak found nothing to import and started normally. Each part did what
 its documentation says. The mistake was ours. We had assumed that a relative path
 means the same thing on a developer machine and on the server.
+\autoref{fig:realm-import-failure} shows the two paths side by side.
+
+\drawiofig[\linewidth]{realm-import-failure}{The same compose file locally and on the first deployment to Coolify. Nothing failed with an error, so the problem was first seen in the API.}{fig:realm-import-failure}
 
 We fixed it by not depending on how the platform handles paths. We now build a small
 image on top of the Keycloak image with the realm file copied in, so the file is part

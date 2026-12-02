@@ -30,9 +30,9 @@ sums them up, and Appendix 2.1 compares each of them with the alternatives.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}p{3.2cm} p{5.4cm} p{5.6cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
         \hline
-        Choice & What we chose & Main reason \\
+        \textbf{Choice} & \textbf{What we chose} & \textbf{Main reason} \\
         \hline
         Backend structure & Four layers in separate projects, where the data layer depends on the business rules and not the other way round & The rules for expiry and the next order can be tested without a database \\
         Login & Keycloak as an external identity provider in our own deployment & Standard login with OpenID Connect, and user data stays on our own server \\
@@ -76,7 +76,7 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
     \centering
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
         \hline
-        Requirement or risk & Why it matters for the architecture & What the architecture does \\
+        \textbf{Requirement or risk} & \textbf{Why it matters for the architecture} & \textbf{What the architecture does} \\
         \hline
         NFR-04: if the database is down, the API answers 503 with an English message & Every endpoint uses the database, so every endpoint can fail in the same way & Only the Web API talks to the database, so one error handler in the Api project turns every database error into 503 with an English message \\[6pt]
         NFR-05: with 10 users at once, 90\% of the requests are answered in under 1 second. Risk R3: NFR-05 fails, because everything runs on one server & The API, both databases and Keycloak share one server & We measured instead of guessing. With 10 users calling GET /customer on the deployed API, 90\% of the requests were answered in 47 ms, far under the limit of 1 second (Appendix 6.1) \\[6pt]
@@ -98,9 +98,9 @@ from the course or from the three choices above, so the reasons are short.
 \begin{table}[H]
     \centering
     \small
-    \begin{tabular}{@{}p{2.6cm} p{4.2cm} p{7.4cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{7.4cm}@{}}
         \hline
-        Area & Technology & Reason \\
+        \textbf{Area} & \textbf{Technology} & \textbf{Reason} \\
         \hline
         Customer app & Expo with React Native, TypeScript and Expo Router & One code base for Android and, later, the web (FR-16). Expo builds the app without a local Android setup \\
         Admin panel & React with Vite, TypeScript and React Router & Runs in the browser, which is all an administrator needs. Shares TypeScript and the API client with the customer app \\
@@ -183,20 +183,20 @@ current token, so the client adds the token to every call without knowing about 
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}l l p{6.4cm}@{}}
+    \begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{5.6cm} l@{}}
         \hline
-        Method & Path & Purpose \\
+        \textbf{Method} & \textbf{Path} & \textbf{Purpose} & \textbf{Who} \\
         \hline
-        GET, PUT & /customer & Read or save the customer's name, phone number and address \\
-        GET, POST & /subscription & Read the subscription, or sign up for one with the contents of the first order (FR-01) \\
-        GET & /package-types & List the active package types and their contents (FR-03) \\
-        GET & /items & List the items \\
-        GET & /admin/ping & Check that the user has the admin role \\
-        GET & /admin/orders/planned & List the planned orders, earliest first (FR-05) \\
-        POST & /admin/orders/\{orderId\}/shipment & Mark an order as sent (FR-06) \\
+        GET, PUT & /customer & Read or save the customer's name, phone number and address & Logged in \\
+        GET, POST & /subscription & Read the subscription, or sign up for one with the contents of the first order (FR-01) & Logged in \\
+        GET & /package-types & List the active package types and their contents (FR-03) & Logged in \\
+        GET & /items & List the items & Logged in \\
+        GET & /admin/ping & Check that the user has the admin role & Admin \\
+        GET & /admin/orders/planned & List the planned orders, earliest first (FR-05) & Admin \\
+        POST & /admin/orders/\{orderId\}/shipment & Mark an order as sent (FR-06) & Admin \\
         \hline
     \end{tabular}
-    \caption{The endpoints of the Web API.}
+    \caption{The endpoints of the Web API and who may call them. Admin endpoints answer 403 to users without the admin role (NFR-10).}
     \label{tab:endpoints}
 \end{table}
 

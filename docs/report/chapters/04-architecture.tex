@@ -52,13 +52,45 @@ Dependency Inversion Principle \cite[ch.~4, pp.~139--141]{freeman-head-first-des
 Layers where all dependencies point in towards the domain are also known as Clean
 Architecture \cite[sec.~8.4.1]{goldman-maui-in-action}, but we use the course's word,
 layers.
-The downside is four projects and an extra interface for every table, but the files are the
+The downside is four projects and an extra interface for each repository, but the files are the
 same kind every time, and the rules we are most likely to get wrong can be tested on
 their own.
 
-Keycloak and Coolify both have a downside we accept. Keycloak takes more work to set up
-than a hosted service, and everything runs on one server that one group member owns. The
-second is risk T3 in the risk analysis (Appendix 2.3).
+Keycloak and Coolify both have a downside we accept.
+
+Keycloak takes more work to set up than a hosted login service. We have to run it
+ourselves, keep its database, and configure the realm, the clients and the roles. It
+took longer than planned.
+
+Coolify runs on one server that one group member owns and pays for. That is risk T3 in
+Appendix 2.3. If the server fails before a demo or the exam, the whole system is down,
+and only that group member can fix it. The probability is low, but the consequence is
+high. We reduce the risk in two ways. The whole system starts locally with one docker
+compose command, so we can show it from a laptop. The compose files and the realm file
+are in the repository, so the system can be set up on another server without the owner.
+
+Some of the other non-functional requirements and risks also decide where things go in
+the architecture. \autoref{tab:arch-risks} shows them and what we did about each one.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
+        \hline
+        Requirement or risk & Why it matters for the architecture & What the architecture does \\
+        \hline
+        NFR-04: if the database is down, the API answers 503 with an English message & Every endpoint uses the database, so every endpoint can fail in the same way & Only the Web API talks to the database, so one error handler in the Api project turns every database error into 503 with an English message \\[6pt]
+        NFR-05: with 10 users at once, 90\% of the requests are answered in under 1 second. Risk R3: NFR-05 fails, because everything runs on one server & The API, both databases and Keycloak share one server & We measured instead of guessing. With 10 users calling GET /customer on the deployed API, 90\% of the requests were answered in 47 ms, far under the limit of 1 second (Appendix 6.1) \\[6pt]
+        NFR-07: outside development, the API refuses to start without the address of Keycloak or the database. Risk T2: the deployed system behaves differently from the local one & A missing setting on the server is only found when a user gets an error & The API checks its settings once, when it starts, so a missing setting stops the deployment straight away instead of reaching a user \\[6pt]
+        Risk T5: the apps stop working, because the API changes and the apps are not updated & The API and the two apps share one contract & The apps use a client generated from the API (\autoref{sec:arch-interfaces}) \\
+        \hline
+    \end{tabular}
+    \caption{Requirements and risks that shaped the architecture.}
+    \label{tab:arch-risks}
+\end{table}
+
+So the risks are handled in the structure and not in each endpoint. Because the Web API
+is the only way in to the data, a rule for errors or for access only has to be written
+once.
 
 \autoref{tab:tech-stack} lists the rest of the technology stack. Most of it follows
 from the course or from the three choices above, so the reasons are short.
@@ -171,38 +203,60 @@ current token, so the client adds the token to every call without knowing about 
 No customer endpoint takes an id. The API finds the customer from the token, so a
 customer can only reach their own data (NFR-09).
 
-\autoref{lst:subscribe-json} shows a call to sign up and the answer. The request only
-contains the package types and quantities. The answer is the new subscription with its
-first order, which is planned and has no sent date or expiry date yet.
+\autoref{lst:subscribe-json} shows the call that signs a customer up (FR-01). The app
+sends the package types and how many of each, and the API answers 201 with the new
+subscription and its first order. The order has no sent date and no expiry date yet,
+because they are set when the administrator sends it.
 
 \begin{code}[H]
 \begin{minted}[fontsize=\small, frame=single, breaklines]{text}
 POST /subscription
-{ "lines": [ { "packageTypeId": "3f2b...", "quantity": 2 },
-             { "packageTypeId": "9c41...", "quantity": 1 } ] }
+Authorization: Bearer <access token>
+
+{ "lines": [
+    { "packageTypeId": "dbd55106-cbca-4197-bf2b-e1b21b36e7bd", "quantity": 2 },
+    { "packageTypeId": "52f89479-6e11-4698-8602-e7cbe63004ec", "quantity": 1 } ] }
 
 201 Created
-{ "status": "Active", "startedAt": "2026-11-29T01:32:00+00:00",
-  "orders": [ { "plannedAt": "2026-11-29T01:32:00+00:00",
-                "sentAt": null, "expiresAt": null,
-                "lines": [ { "packageTypeId": "3f2b...",
-                             "packageTypeName": "Normal - Adult", "quantity": 2 },
-                           { "packageTypeId": "9c41...",
-                             "packageTypeName": "Normal - Child", "quantity": 1 } ] } ] }
+
+{ "status": "Active",
+  "startedAt": "2026-11-29T10:15:00+00:00",
+  "orders": [ {
+      "plannedAt": "2026-11-29T10:15:00+00:00",
+      "sentAt": null,
+      "expiresAt": null,
+      "lines": [
+        { "packageTypeId": "dbd55106-...",
+          "packageTypeName": "Normal - Adult", "quantity": 2 },
+        { "packageTypeId": "52f89479-...",
+          "packageTypeName": "Normal - Child", "quantity": 1 } ] } ] }
 \end{minted}
-\caption{Signing up for a subscription. The ids are shortened.}
+\caption{Request and response when a customer signs up.}
 \label{lst:subscribe-json}
 \end{code}
+
+All endpoints use the same status codes for errors. 401 means a missing or invalid
+token (NFR-11), and 403 means that the user does not have the admin role (NFR-10). 400
+means invalid input, for example a quantity of 0, and the answer says which field is
+wrong. 404 means that something does not exist, for example a customer who has not
+saved their details yet, and 409 means that the customer already has a subscription.
+503 means that the database cannot be reached (NFR-04). The answers to 400 and 503 are
+JSON in the Problem Details format, which ASP.NET Core supports out of the box
+\cite{ietf-rfc9457-problem-details}, and the message is in English (NFR-01). The
+customer app does not show the API's message. It looks at the status code and writes
+its own message, which says what went wrong and what the user can do, with a button to
+try again (NFR-02, NFR-03).
 
 \subsection{Interaction Between Subsystems}\label{sec:arch-login}
 
 The login is the interaction that involves the most subsystems. Both apps log in with
-the Authorization Code flow with PKCE, as \autoref{fig:login-sequence} shows.
+the Authorization Code flow with PKCE. Appendix 3.1 shows the messages between the
+user, the app and Keycloak as a sequence diagram.
 
-\drawiofig[0.7\linewidth]{keycloak-login_sequence_diagram}{System sequence diagram of the login. The user types the password at Keycloak, and the app gets a token in return.}{fig:login-sequence}
+\autoref{fig:login-flowchart} shows the steps and the checks in the app and in
+Keycloak. Appendix 4.1 goes through each numbered step in detail.
 
-Appendix 3.1 and 4.1 go through the steps and the checks in the app and in Keycloak in
-detail.
+\drawiofig[\linewidth]{keycloak-login-flowchart}{Login with Keycloak for the customer app and the admin panel. The numbers match the steps in Appendix 4.1.}{fig:login-flowchart}
 
 The user types the password on Keycloak's own page, so the apps and the API never see
 it. The app checks that the answer from Keycloak belongs to its own request, and
@@ -251,10 +305,14 @@ The API takes it from the token when the customer saves their details (Appendix 
 Administrators have
 no row in our database. They are only users with the admin role in Keycloak.
 
-The diagram shows the whole design, and version 1.0 only builds part of it. The tables
-for customers, subscriptions, orders, the packages in an order, package types and their
-contents, and items exist. An order has its planned date, its sent date and its expiry
-date. Payment methods, payments and notifications are not built, because payment
-(FR-10, FR-14) and notifications (FR-20) are not must-haves. The same goes for prices and for pausing a subscription. The packages in an order are
-stored as order lines. An order line has a package type and a quantity, and an order has
-at most one line for each package type.
+Two rules are kept by the database and not only by the code. An order holds its
+packages as order lines with a package type and a quantity, and a unique index on the
+order and the package type means an order can never get two lines with the same package
+type. The other rule is that an order is only sent once. Two administrators could mark
+the same order as sent at the same time, so the sent date is a concurrency token in EF
+Core. The second save fails because the row has changed, and the API answers 409
+instead of sending the order twice.
+
+The diagram shows the whole design, and version 1.0 only builds part of it. Payments
+and notifications are drawn but not built, because they are not must-haves (FR-10,
+FR-14, FR-20).

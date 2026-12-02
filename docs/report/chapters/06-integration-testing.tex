@@ -36,13 +36,13 @@ The backend tests use the following set-up:
 \end{itemize}
 
 \subsection*{User story integration plans}
-User story integration (using client apps) is designed top-down. It starts with the client apps tested against a fake api-client. A user story integration plan is based on the flow through the system, for one or more user stories, as described in the requirements specification (Appendix 1.2).
+User story integration (using client apps) is designed top-down. It starts with the client apps tested against a fake api-client. A user story integration plan is based on the flow through the system, for one or more user stories, as described in the requirements specification (Appendix 1.2).\\
 Lastly, the user stories are tested through the whole flow, with all component dependencies, Keycloak and a SQL database.
 
 The last step of each user story plan runs against the deployed system, with a real Keycloak and SQL Server. We run it by hand, and the API part can be run with the Postman collections from the acceptance test (\autoref{ch:acceptance-testing}).
 
 \section{Example: Integration Test of Sending an Order}\label{sec:int-send-order}
-As an example of the method, the integration test of sending an order is reviewed below. The rest of the integration plans and tests are in Appendix 5.2.
+As an example of the method, the integration test of sending an order is reviewed below. The rest of the integration plans and tests are in Appendix 5.2.\\
 The user story is that the administrator sees the planned orders, sorted by which should be sent first, and marks one of them as sent (FR-05, FR-06). The flow goes through the admin panel, the api-client, the \texttt{AdminController} with the \texttt{AdminOnly} policy, \texttt{OrderService}, the repository and the database. The backend part is tested by the backend plan for admin orders, and the login is tested in the authentication and authorization plan. This plan therefore tests the admin panel on top of them.
 
 \subsection{Setup}

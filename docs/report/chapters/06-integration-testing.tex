@@ -5,7 +5,12 @@
 The unit tests in \autoref{ch:design} show that each class works on its own. An integration test shows that the parts also work together through their interfaces. In our system the parts are the two apps, the generated api-client, the controllers, the services, the repositories, the database and Keycloak.
 
 The integration tests is planned from the dependency tree of the system (Appendix 5.2). 
-\drawiofig[\linewidth]{dependency-tree}{Dependency tree of the system.}{fig:dependency-tree}
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{assets/drawio/dependency-tree.pdf}
+    \caption{Dependency tree of the system.}
+    \label{fig:dependency-tree}
+\end{figure}
 
 Note that, Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API's authentication validates the tokens. The controllers do not call Keycloak, but they need the request to be authenticated, so integration tests of the controllers need either Keycloak or test tokens.\\
 
@@ -29,7 +34,7 @@ The backend tests use the following set-up:
 The last step of each user story plan runs against the deployed system, with a real Keycloak and SQL Server. We run it by hand, and the API part can be run with the Postman collections from the acceptance test (\autoref{ch:acceptance-testing}).
 
 \section{Integration Test of Sending an Order}\label{sec:int-send-order}
-As an example of the method for integration methods, the integration test of Sending an Order is reviewed below. For the rest of the integration plans and tests view Appendix 5.2.
+As an example of the method for integration methods, the integration test of Sending an Order is reviewed below. For the rest of the integration plans and tests view Appendix 5.2.\\
 The user story is that the administrator sees the planned orders, sorted by which should be sent first, and marks one of them as sent (FR-05, FR-06). The flow goes through the admin panel, the api-client, the \texttt{AdminController} with the \texttt{AdminOnly} policy, \texttt{OrderService}, the repository and the database. The backend part is tested by the backend plan for admin orders, and the login is tested in the authentication and authorization plan. This plan therefore tests the admin panel on top of them.
 
 \subsection{Setup}

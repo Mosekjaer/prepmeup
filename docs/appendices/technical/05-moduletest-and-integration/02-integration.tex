@@ -141,7 +141,7 @@ Database connection & Step 2 & The migrations run, and the maximum lengths are e
 \label{tab:sql-server-tests}
 \end{table}
 
-\section{Backend plan: Database Connection}
+\section{Backend integration: Database Connection}
 \label{sec:db-plan}
 
 \begin{table}[H]
@@ -172,7 +172,7 @@ We are mainly interested in testing two things:
 SQLite does not enforce maximum lengths (which we have some constraints about in e.g. Customer class), and it does not run our migrations.
 So for this step, we use a real SQL Server in Docker, so we can check the constraints that SQLite ignores and run migrations.
 
-\section{Backend plan: Authentication and Authorization}
+\section{Backend integration: Authentication and Authorization}
 \label{sec:auth-plan}
 
 \subsection{Scope}
@@ -264,7 +264,7 @@ Keycloak and the API are S. The apps cannot run against Keycloak in automated te
 \subsubsection*{Step 6 -- Manual test with all components}
 Keycloak is no longer stubbed, nor is any other component. This is the final step where the sandwich meets in the middle. Note that this is the only step that checks real access tokens from Keycloak.
 
-\section{Backend plan: Get Items}
+\section{Backend integration: Get Items}
 \label{sec:items-plan}
 
 \begin{table}[H]
@@ -296,7 +296,7 @@ The tests check that the result has the id and name of each item, and that an em
 \subsubsection*{Step 2 -- Is GET /items only available to a logged-in user?}
 Now the tests send HTTP requests, so JwtBearer is X and Keycloak is S. A request with a valid test token gets 200 with the items as JSON, and a request without a valid token gets 401. This checks that ItemsController has the [Authorize] attribute, and that the route and the JSON answer work.
 
-\section{Backend plan: Onboarding}
+\section{Backend integration: Onboarding}
 \label{sec:onboarding-plan}
 \subsection{Scope}
 This plan tests how a logged-in user creates and reads their customer profile through \texttt{PUT /customer} and \texttt{GET /customer}. 
@@ -362,7 +362,7 @@ Now the tests send HTTP requests, so CustomerController is T, JwtBearer is X and
 
 The test for the missing token is only a quick check that CustomerController has the \texttt{[Authorize]} attribute. The mechanism behind it is tested in step 3 of the authentication and authorization plan. The helper that reads the user ID from the token is tested on its own with a present, missing, empty and blank ID, so the tests for a token without a user ID only show that the controllers use it.
 
-\section{Backend plan: Subscription}
+\section{Backend integration: Subscription}
 \label{sec:subscription-plan}
 
 \subsection{Scope}
@@ -431,7 +431,7 @@ Now the tests send HTTP requests, so SubscriptionController is T, JwtBearer is X
   \item The status is sent as text, for example \texttt{"Active"}, and not as a number.
 \end{itemize}
 
-\section{Backend plan: Package Types}
+\section{Backend integration: Package Types}
 \label{sec:package-types-backend-plan}
 
 \subsection{Scope}
@@ -492,7 +492,7 @@ Now the tests send HTTP requests, so PackageTypesController is T, JwtBearer is X
 The last two checks look at the response itself. The ordering by item name is tested on the response mapping alone, and the check of the fields is made on the JSON from the real endpoint.
 
 
-\section{Backend plan: Admin Orders}
+\section{Backend integration: Admin Orders}
 \label{sec:admin-orders-plan}
 
 \subsection{Scope}
@@ -559,7 +559,7 @@ Now the tests send HTTP requests, so AdminController is T, JwtBearer is X and Ke
 
 Two requests at the very same time are not tested through HTTP. That case is covered by step 1.
 
-\section{Backend plan: Next Order}
+\section{Backend integration: Next Order}
 \label{sec:next-order-backend-plan}
 
 \subsection{Scope}
@@ -677,7 +677,7 @@ Some user stories have no plan of their own, because all the connections they ne
   \item \textbf{Default package types (FR-03).} The package types in the database and the endpoint are tested in the plan for package types (Section~\ref{sec:package-types-backend-plan}), and that the app shows them to the users is tested in step 1 of the user story plan for sign up and first order (Section~\ref{sec:sign-up-plan}).
 \end{itemize}
 
-\section{User story integration plan: Sign Up and First Order}
+\section{User story integration: Sign Up and First Order}
 \label{sec:sign-up-plan}
 
 \subsection{Scope}
@@ -737,7 +737,7 @@ The tests render the screens of the sign-up and fake the api-client. They check 
 The login with a real Keycloak is already checked in step 6 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), so this step uses it as the starting point and does not check the tokens again. A new user logs in to the app, fills in the profile, chooses the package types, confirms, and sees the subscription on Home. The step also checks the answers the app must handle: a second sign-up from the same customer gives the message that the customer already has a subscription. The API part of the same cases is run with the Postman collection for FR-02.
 
 
-\section{User story integration plan: Admin Sends an Order}
+\section{User story integration: Admin Sends an Order}
 \label{sec:admin-sends-order-plan}
 
 \subsection{Scope}

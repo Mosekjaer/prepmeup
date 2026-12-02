@@ -132,21 +132,6 @@ We use SQLite in the tests as much as possible, because:
 
 We use a real SQL Server only when SQLite cannot show what we need, for example that the migrations run and that the maximum lengths are enforced (Section~\ref{sec:db-plan}). A real SQL Server can also run in CI as a Docker container, but it is slower and needs more setup.
 
-Table~\ref{tab:sql-server-tests} shows the steps that use a real SQL Server. The tests start the SQL Server container themselves, so Docker must be running on the machine.
-
-\begin{table}[H]
-\centering
-\small
-\rowcolors{2}{gray!15}{white}
-\begin{tabular}{@{}l l p{6.5cm}@{}}
-\textbf{Integration plan} & \textbf{Step} & \textbf{What it checks} \\
-\hline
-Database connection & Step 2 & The migrations run, and the maximum lengths are enforced \\
-\end{tabular}
-\caption{Steps that use a real SQL Server.}
-\label{tab:sql-server-tests}
-\end{table}
-
 \section{Backend plan: Database Connection}
 \label{sec:db-plan}
 

@@ -51,15 +51,15 @@ the three things, but none of them keeps the stock in date.
     \centering
     \begin{tabular}{@{}lccc@{}}
         \hline
-        Solution & Decides the contents & Delivers & Replaces before expiry \\
+        \textbf{Solution} & \textbf{Decides the contents} & \textbf{Delivers} & \textbf{Replaces before expiry} \\
         \hline
-        The agency's guidance & Yes & No & No \\
-        Ready-made emergency box & Yes & Yes & No \\
-        Online supermarket & No & Yes & No \\
-        PrepMeUp & Yes & Simulated & Yes \\
+        The agency's guidance & \cellcolor{hlgreen}Yes & \cellcolor{hlred}No & \cellcolor{hlred}No \\
+        Ready-made emergency box & \cellcolor{hlgreen}Yes & \cellcolor{hlgreen}Yes & \cellcolor{hlred}No \\
+        Online supermarket & \cellcolor{hlred}No & \cellcolor{hlgreen}Yes & \cellcolor{hlred}No \\
+        PrepMeUp & \cellcolor{hlgreen}Yes & \cellcolor{hlyellow}Simulated & \cellcolor{hlgreen}Yes \\
         \hline
     \end{tabular}
-    \caption{The existing solutions compared with PrepMeUp.}
+    \caption{The existing solutions compared with PrepMeUp. Only PrepMeUp replaces the stock before it expires.}
     \label{tab:existing-solutions}
 \end{table}
 
@@ -85,6 +85,10 @@ takes part at the start. After that, the administrator and the system keep the
 loop going.
 
 \drawiofig[\linewidth]{user-flow}{Sketch of the user flow in version 1.0. The customer signs up once, and the administrator and the system then repeat the loop every year.}{fig:user-flow}
+
+\autoref{fig:order-cycle-timeline} shows the timing of one turn of the loop.
+
+\drawiofig[\linewidth]{order-cycle-timeline}{One order cycle. The order expires one year after it is sent, and the next order is planned 14 days before that.}{fig:order-cycle-timeline}
 
 \section{Problem Statement}\label{sec:problem-statement}
 

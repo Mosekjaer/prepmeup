@@ -149,9 +149,9 @@ alternative we did not choose.
 \begin{table}[H]
     \centering
     \small
-    \begin{tabular}{@{}p{3.6cm} p{3.8cm} p{6.8cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
         \hline
-        Decision & Alternative & Why we chose it \\
+        \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\
         \hline
         The service returns a result value & Throw exceptions and map them in a middleware & Application does not know HTTP, and the controller does not have to guess what an exception means \\
         The rule for the next order is one expression & A C\# method in Domain and a separate query in the repository & The query and the unit tests use the same rule, so they cannot drift apart \\
@@ -181,17 +181,18 @@ branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. A
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}p{5.6cm} p{6.6cm} l@{}}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm} >{\raggedright\arraybackslash}p{6.6cm} l@{}}
         \hline
-        Test class & What it checks & Result \\
+        \textbf{Test class} & \textbf{What it checks} & \textbf{Result} \\
         \hline
-        OrderTests, OrderExpiryTests & An order is planned until it is sent, and expires one year after & Pass \\
-        SubscriptionNextOrderShouldBePlannedTests & The next order is only due for an active subscription with nothing waiting, 14 days before expiry & Pass \\
-        SubscriptionPlanNextOrderTests & The next order copies the previous one & Pass \\
-        OrderServiceTests & Marking as sent uses the clock and answers not found or not planned & Pass \\
-        SubscriptionReadyForNextOrderTests & The rule works as an SQL query & Pass \\
-        NextOrderPlannerTests & The background service plans the next order & Pass \\
-        AdminMarkOrderShippedEndpointTests & The endpoint answers 204, 401, 403, 404 and 409 & Pass \\
+        OrderTests, OrderExpiryTests & An order is planned until it is sent, and expires one year after & \cellcolor{hlgreen}Pass \\
+        SubscriptionNextOrder\allowbreak ShouldBePlannedTests & The next order is only due for an active subscription with nothing waiting, 14 days before expiry & \cellcolor{hlgreen}Pass \\
+        SubscriptionPlanNextOrderTests & The next order copies the previous one & \cellcolor{hlgreen}Pass \\
+        OrderServiceTests & Marking as sent uses the clock and answers not found or not planned & \cellcolor{hlgreen}Pass \\
+        SubscriptionReadyForNextOrderTests & The rule works as an SQL query & \cellcolor{hlgreen}Pass \\
+        NextOrderPlannerTests & The background service plans the next order & \cellcolor{hlgreen}Pass \\
+        AdminMarkOrderShippedEndpointTests & The endpoint answers 204, 401, 403, 404 and 409 & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
     \caption{Tests of the order cycle in the backend.}
@@ -271,17 +272,17 @@ states. The login and the navigation are tested in the same way.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}p{4.4cm} p{7.6cm} r l@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.6cm} r l@{}}
         \hline
-        Area & What the tests check & Tests & Result \\
+        \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
         \hline
-        Login & Sign in, sign out, renewing the token and keeping the login after a restart & 20 & Pass \\
-        Home & The four states and the subscription summary & 15 & Pass \\
-        Building the order & Choosing quantities, the package contents and confirming the order & 22 & Pass \\
-        Orders & The next order with its date, status and packages & 7 & Pass \\
-        Onboarding and profile & Saving name and address and showing them & 10 & Pass \\
-        Navigation & The tabs that only show when signed in & 5 & Pass \\
-        API setup & The address of the API and a new token after a 401 & 3 & Pass \\
+        Login & Sign in, sign out, renewing the token and keeping the login after a restart & 20 & \cellcolor{hlgreen}Pass \\
+        Home & The four states and the subscription summary & 15 & \cellcolor{hlgreen}Pass \\
+        Building the order & Choosing quantities, the package contents and confirming the order & 22 & \cellcolor{hlgreen}Pass \\
+        Orders & The next order with its date, status and packages & 7 & \cellcolor{hlgreen}Pass \\
+        Onboarding and profile & Saving name and address and showing them & 10 & \cellcolor{hlgreen}Pass \\
+        Navigation & The tabs that only show when signed in & 5 & \cellcolor{hlgreen}Pass \\
+        API setup & The address of the API and a new token after a 401 & 3 & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
     \caption[Tests of the customer app]{Tests of the customer app. \beforehandin{update the numbers if tests are added}}
@@ -341,16 +342,16 @@ as \autoref{tab:design-admin-tests} shows.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}p{4.4cm} p{7.6cm} r l@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.6cm} r l@{}}
         \hline
-        Area & What the tests check & Tests & Result \\
+        \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
         \hline
-        Login gate & Sign in, the admin check, no access and errors & 10 & Pass \\
-        Dispatch queue & The four states and the list of planned orders & 10 & Pass \\
-        Marking as sent & The answers 204, 404, 409 and other errors & 6 & Pass \\
-        Loading planned orders & Loading, an empty list and errors & 5 & Pass \\
-        Router and layout & The pages, the menu and unknown addresses & 7 & Pass \\
-        Configuration & The addresses of the API and Keycloak & 3 & Pass \\
+        Login gate & Sign in, the admin check, no access and errors & 10 & \cellcolor{hlgreen}Pass \\
+        Dispatch queue & The four states and the list of planned orders & 10 & \cellcolor{hlgreen}Pass \\
+        Marking as sent & The answers 204, 404, 409 and other errors & 6 & \cellcolor{hlgreen}Pass \\
+        Loading planned orders & Loading, an empty list and errors & 5 & \cellcolor{hlgreen}Pass \\
+        Router and layout & The pages, the menu and unknown addresses & 7 & \cellcolor{hlgreen}Pass \\
+        Configuration & The addresses of the API and Keycloak & 3 & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
     \caption[Tests of the admin panel]{Tests of the admin panel. \beforehandin{update the numbers if tests are added}}

@@ -41,7 +41,17 @@ Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the 
 We use collaboration integration. A feature or a user story is integrated with the parts that it needs. Each has a column in an overview table and its own integration plan. The backend features are built from the bottom of the dependency tree: when a class has another real class below it, we first test the two together, and then the whole feature through the endpoint. The user story integration plans are built from the top: first an app with a fake api-client, and then the app with the real API. Authentication and authorization is built in both directions (Section~\ref{sec:auth-plan}). Each step adds one part, so if a test fails, we know which connection is wrong.
 
 \subsection{Structure of This Appendix}
-The plans are in two parts, from the bottom of the dependency tree to the top. Part 1 has the backend plans. They test the backend from the database up to the controllers, and the controllers are tested through HTTP with test tokens. The authentication and authorization plan is the exception. Part 2 has the user story plans. A user story plan is a flow through the system that realises one or more of the user stories in the requirements specification, for example signing up and getting a first order. It follows the flow from an app to the database. The top part is the customer app or the admin panel, and the backend is the one that part 1 already tested, so a user story plan does not test it again. This is the sandwich strategy of the authentication plan (Section~\ref{sec:auth-plan}), used for the whole system: the backend is built bottom-up, the apps top-down, and they meet in the last step of each user story integration plan.
+
+\textbf{Sandwich strategy}
+
+The \textit{overall} integration test strategy for the system is the \textit{Sandwich Strategy}.
+Integration plans are in two parts:
+\begin{enumerate}
+  \item Part 1 has the backend plans, where backend is tested bottom-up. They test the backend from the database up to the controllers, and the controllers are tested through HTTP with test tokens. The authentication and authorization plan is the exception.
+  \item Part 2 has the user story plans, where the apps (mobile-app and admin panel) are tested top-down. A user story plan is a flow through the system that realises one or more of the user stories in the requirements specification, for example signing up and getting a first order. It follows the flow from an app to the database. The top part is the customer app or the admin panel, and the backend is the one that part 1 already tested, so a user story plan does not test it again.
+\end{enumerate}
+The sandwich is "completed" in the middle in the last step of each user story integration plan.
+
 
 Table~\ref{tab:backend-overview} shows part 1, and Table~\ref{tab:use-case-overview} shows part 2. Table~\ref{tab:use-case-trace} shows which backend plans each user story plan builds on. The user story integration plans are:
 \begin{enumerate}

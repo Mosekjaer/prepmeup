@@ -615,14 +615,16 @@ The test only covers a subscription that is ready. That the planner logs a failu
 
 \subsection{Rules for the User Story Plans}
 \begin{itemize}
-  \item The backend is already tested by the backend plans, so a user story plan does not test it again.
+  \item The backend components are assummed tested by the backend plans, so a user story plan does not test it step-by-step again.
   \item In the first step, the api-client is faked, so the tests run without the API. We do not test the generated api-client itself.
   \item The last step runs against the deployed system, with a real Keycloak and SQL Server. It is run by hand, and the API part can be run with the Postman collections of the acceptance tests (appendix 6.1).
 \end{itemize}
 
 \subsection{Overview of the User Story Integration Plans}
 \label{sec:user-story-overview}
-The user stories below are implemented and tested. A column in Table~\ref{tab:use-case-overview} shows the parts that are included in the user story integration plans.
+The user stories below are grouped into 4 themes.
+Then they are implemented and tested.
+Each column in Table~\ref{tab:use-case-overview} shows the components in the system that are included in the given user story's integration plans.
 
 \begin{enumerate}
   \item \textbf{Account}

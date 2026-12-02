@@ -6,14 +6,16 @@ the requirements for quality, and finally the domain model, which shows the conc
 the requirements talk about. The full requirements specification is in Appendix 1.2.
 Here we only show an overview and the requirements that matter most.
 
-\section{Users and System Context}\label{sec:req-users}
+\section{System Context and Actors}\label{sec:req-users}
 
-PrepMeUp has two kinds of users. The \emph{customer} is a person who wants an
+\autoref{fig:actor-context} shows the actors around PrepMeUp. PrepMeUp has two kinds of users. The \emph{customer} is a person who wants an
 emergency stock at home. The customer signs up for a subscription in the customer
 app, composes the orders and receives them. The \emph{administrator} is an employee of
 PrepMeUp. The administrator maintains the package types the customers choose from and
-sends the orders. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows both
-users and what moves between them and the system.
+sends the orders. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
+moves between the users and the system.
+
+\drawiofig[\linewidth]{actor-context}{Actor-context diagram of PrepMeUp. The customer and the administrator use the system, and the identity provider is a system that PrepMeUp uses.}{fig:actor-context}
 
 Both users log in through a separate identity provider. That is where they create an
 account, log in and change their password, so PrepMeUp never handles a password. The
@@ -22,13 +24,18 @@ name and address in the app. We call that step onboarding. Only an existing
 administrator can make another user an administrator. How the system and the identity
 provider fit together is shown in Appendix 3.3.
 
-Payment is simulated. The customer pays a subscription fee to a stored, fake card, and
-no money is charged. There is no real grocery supplier either. Hardware, logistics and
+Payment is not part of version 1.0. In a later version it is simulated: the customer
+pays a subscription fee to a stored, fake card, and no money is charged. There is no real grocery supplier either. Hardware, logistics and
 the actual supply of goods are outside the project.
 
-\section{Epics and User Stories}\label{sec:req-stories}
+\section{Functional Requirements}\label{sec:req-functional}
 
-We have written the requirements as user stories, grouped into six epics.
+\subsection{Elicitation and Analysis}\label{sec:req-stories}
+
+PrepMeUp has no real customer we could interview, so we came up with the requirements
+ourselves, together as a group, starting from the project idea in Appendix 1.1. We
+wrote them down in the requirements specification and changed them when we learned
+more, which is why the specification has versions. We have written the requirements as user stories, grouped into six epics.
 \autoref{tab:epics} shows the epics and the functional requirements that realise them.
 
 \begin{table}[H]
@@ -73,7 +80,7 @@ on its way.
 Together they describe the loop that keeps the stock in date. The system plans the next
 order, the administrator sends it, and the clock starts again.
 
-\section{Functional Requirements}\label{sec:req-functional}
+\subsection{Specification}\label{sec:req-fr-specification}
 
 Each functional requirement has a number, FR-\emph{nn}, and a priority after the
 MoSCoW method: must have, should have, could have or won't have. A requirement keeps
@@ -87,7 +94,7 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
         \hline
         Number & Requirement \\
         \hline
-        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app. \\
+        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. \\
         FR-02 & The back-end stores the customers, their subscriptions and their orders. \\
         FR-03 & There are default package types for a normal diet, one for adults and one for children. \\
         FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. \\
@@ -114,17 +121,20 @@ There are no packages made for allergies (FR-17) and no real grocery supplier (F
 Deleting the account (FR-21) is also left out, because it is not needed to show the
 core flow of the product.
 
-The requirements changed along the way. The biggest change came in version 1.4, when
-the orders went from being calculated from a household to being composed from package
-types. We explain that change with the domain model in \autoref{sec:req-domain-model}.
-In version 1.7 we set the expiry date to one year after the sent date, so it no longer
-depends on the items in the order.
+The requirements changed along the way, and we discuss the largest changes in
+\autoref{sec:disc-requirements}.
 
 \section{Non-functional Requirements}\label{sec:req-nonfunctional}
 
+\subsection{Elicitation and Analysis}\label{sec:req-nfr-analysis}
+
 The non-functional requirements are grouped by the categories in FURPS+. We have written
 each of them so it can be measured and not just judged, and Appendix 6.1 describes how
-each one is tested. \autoref{tab:nfr} gives a short version of each requirement.
+each one is tested.
+We came up with them in the group in the same way as the functional requirements.
+
+\subsection{Specification}\label{sec:req-nfr-specification}
+ \autoref{tab:nfr} gives a short version of each requirement.
 
 \begin{table}[H]
     \centering
@@ -138,8 +148,8 @@ each one is tested. \autoref{tab:nfr} gives a short version of each requirement.
                     & NFR-04 & The API answers 503 with an English message if the database cannot be reached. \\
         Performance & NFR-05 & With 10 users at the same time, 90\% of requests are answered in under 1 second. \\
         Portability & NFR-06 & The customer app runs as an Android app. \\
-        Supportability & NFR-07 & Outside development, the API refuses to start without the address of the identity provider or the database. \\
-                       & NFR-08 & Every API endpoint is covered by at least one automated test. \\
+        Supportability & NFR-07 & Outside development and test, the API refuses to start without the address of the identity provider or the database. \\
+                       & NFR-08 & Every API endpoint is covered by at least one automated test that runs in CI. \\
         Security & NFR-09 & A customer can only see and change their own data. \\
                  & NFR-10 & Endpoints for administrators reject customers. \\
                  & NFR-11 & Endpoints that need a logged-in user reject requests without a valid login. \\
@@ -151,7 +161,8 @@ each one is tested. \autoref{tab:nfr} gives a short version of each requirement.
 
 The security requirements matter most for the customer, because the system stores
 their name and address. NFR-09 means that a customer can never see another customer's
-orders, even by changing a number in a request.
+orders. A customer never sends an id, because the API finds the customer from the
+access token.
 
 \section{Domain Model}\label{sec:req-domain-model}
 
@@ -173,17 +184,3 @@ an order is either planned or sent. The expiry date is stored on the order. It i
 year after the sent date, and the next order is created 14 days before it. The
 customer has at most one payment method, and a notification tells the customer about
 an order.
-
-\subsection{From Household to Package Types}
-
-In the first domain model, the customer described a household with members and a diet,
-and the system calculated the package from it. In version 1.4 we removed the household,
-and the customer now composes each order from package types instead.
-
-We had already chosen packages with fixed contents, so the system did not need to know
-who lives in the house, only how many packages of each type to send. That made the model
-smaller. The diet became part of the package type, for example Vegetarian Adult.
-
-The cost is that the customer now works out how many adult and child packages they
-need. That is one of the barriers from \autoref{ch:introduction}, which the household
-profile used to handle for them.

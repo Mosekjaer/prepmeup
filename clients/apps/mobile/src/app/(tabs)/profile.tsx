@@ -3,7 +3,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Button, StyleSheet, Text, View } from 'react-native';
 
-import { isNotFound, userClient } from '../../lib/api';
+import { isNotFound, customerClient } from '../../lib/api';
 
 type State =
   | { kind: 'loading' }
@@ -17,7 +17,7 @@ export default function ProfileScreen() {
 
   const load = useCallback(() => {
     setState({ kind: 'loading' });
-    userClient
+    customerClient
       .getCustomer()
       .then((customer) => setState({ kind: 'loaded', customer }))
       .catch((reason: unknown) => setState({ kind: isNotFound(reason) ? 'none' : 'error' }));
@@ -32,7 +32,7 @@ export default function ProfileScreen() {
   if (state.kind === 'error') {
     return (
       <View style={styles.container}>
-        <Text>Could not load your profile.</Text>
+        <Text>We could not load your profile. Check your internet connection and try again.</Text>
         <Button title="Try again" onPress={load} />
       </View>
     );

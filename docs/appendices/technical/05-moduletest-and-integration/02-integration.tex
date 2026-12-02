@@ -20,6 +20,7 @@
   1.5 & 11-11-2026 & Group 3 & Tokens without a user ID added \\
   1.6 & 18-11-2026 & Group 3 & Plans split into backend plans and user story plans, plans for admin orders and admin sends an order added \\
   1.7 & 18-11-2026 & Group 3 & Plans for package types and sign up and first order added, log in and default package types covered by other plans \\
+  1.8 & 25-11-2026 & Group 3 & The onboarding endpoint is now /customer and its controller CustomerController \\
 \end{versionhistory}
 
 \section{Purpose}
@@ -304,8 +305,8 @@ Now the tests send HTTP requests, so JwtBearer is X and Keycloak is S. A request
 \section{Backend plan: Onboarding}
 \label{sec:onboarding-plan}
 \subsection{Scope}
-This plan tests how a logged-in user creates and reads their customer profile through \texttt{PUT /user} and \texttt{GET /user}. 
-How the access token is validated is tested by the authenticatian and integration plan (Section~\ref{sec:auth-plan}). In this plan
+This plan tests how a logged-in user creates and reads their customer profile through \texttt{PUT /customer} and \texttt{GET /customer}. 
+How the access token is validated is tested by the authentication and integration plan (Section~\ref{sec:auth-plan}). In this plan
  it is only checked that the user in the token is the user whose profile is saved and read.
 
 \subsection{Strategy}
@@ -331,7 +332,7 @@ Table~\ref{tab:onboarding-integration-plan} shows the steps. T is the top module
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
-UserController     &   & T \\
+CustomerController     &   & T \\
 CustomerService    & T & X \\
 CustomerRepository & X & X \\
 JwtBearer          &   & X \\
@@ -352,8 +353,8 @@ The tests call CustomerService directly, without an HTTP request, so JwtBearer i
   \item Invalid details are rejected, and nothing is saved.
 \end{itemize}
 
-\subsubsection*{Step 2 -- Can a logged-in user create and read their own profile through /user?}
-Now the tests send HTTP requests, so UserController is T, JwtBearer is X and Keycloak is S. The tests make their own tokens, and the id of the user is the \texttt{sub} claim in the token. The tests check the following:
+\subsubsection*{Step 2 - Can a logged-in user create and read their own profile through /customer?}
+Now the tests send HTTP requests, so CustomerController is T, JwtBearer is X and Keycloak is S. The tests make their own tokens, and the id of the user is the \texttt{sub} claim in the token. The tests check the following:
 \begin{itemize}
   \item A request without a token gets 401, both for \texttt{GET} and \texttt{PUT}.
   \item A token that is valid but has no user ID, or a blank one, gets 401, both for \texttt{GET} and \texttt{PUT}. The call carries a valid body, because the API checks the body before the controller runs, and the user ID is checked in the controller. We ran this test before the fix, and it failed with 404 and 500, so it hit the actual problem.
@@ -365,7 +366,7 @@ Now the tests send HTTP requests, so UserController is T, JwtBearer is X and Key
   \item A user who has not onboarded gets 404, also when another user has. This shows that the \texttt{sub} claim reaches the service as the user id, so users cannot see each other's profiles.
 \end{itemize}
 
-The test for the missing token is only a quick check that UserController has the \texttt{[Authorize]} attribute. The mechanism behind it is tested in step 3 of the authentication and authorization plan. The helper that reads the user ID from the token is tested on its own with a present, missing, empty and blank ID, so the tests for a token without a user ID only show that the controllers use it.
+The test for the missing token is only a quick check that CustomerController has the \texttt{[Authorize]} attribute. The mechanism behind it is tested in step 3 of the authentication and authorization plan. The helper that reads the user ID from the token is tested on its own with a present, missing, empty and blank ID, so the tests for a token without a user ID only show that the controllers use it.
 
 \section{Backend plan: Subscription}
 \label{sec:subscription-plan}
@@ -681,7 +682,7 @@ Table~\ref{tab:sign-up-plan} shows the steps. T is the top module, X is a real p
 \hline
 mobile-app             & T & T \\
 api-client             & S & X \\
-UserController         &   & X \\
+CustomerController     &   & X \\
 PackageTypesController &   & X \\
 SubscriptionController &   & X \\
 JwtBearer              &   & X \\

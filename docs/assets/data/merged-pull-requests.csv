@@ -1,0 +1,133 @@
+number,merged,title
+1,2026-09-16,ci: enforce GitHub Flow branch and commit conventions
+2,2026-09-16,"docs: update appendices with auth, deployment and git decisions"
+3,2026-09-16,chore: add drawio-skill for Claude Code and Antigravity
+4,2026-09-16,fix: import keycloak realm from image instead of bind mount
+5,2026-09-16,feat: validate keycloak jwt on the api
+6,2026-09-16,docs: reflect on deployment platform assumptions
+7,2026-09-16,docs: require draw.io for diagrams in the report
+8,2026-09-22,docs: add security NFRs and make requirements testable
+10,2026-09-23,docs: adopt numeric citation style for report bibliography
+11,2026-09-23,docs: remove stale Overleaf references from docs workflow
+12,2026-09-23,test(application): add first unit-test for ItemKeyValidator
+13,2026-09-23,ci: gate the Coolify deploy behind a green CI run
+14,2026-09-23,feat(mobile): add navigation to second page and Vitest test
+15,2026-09-23,fix(ci): fail the deploy job unless Coolify answers 200
+16,2026-09-23,chore: add github MCP server to project config
+17,2026-09-23,feat(mobile): show items from the API on the second screen
+18,2026-09-23,refactor(clients): move client tests into tests/ folders
+19,2026-09-23,docs(method): document https-only webhook call and exact 200 check
+20,2026-09-23,"docs(analysis): add operations, CI and security section"
+21,2026-09-23,docs: set up sprint process and write method chapter
+22,2026-09-30,docs: add 30/9 meeting docs and shorten sprint 2
+23,2026-09-30,feat: connect items endpoint to the database.
+24,2026-09-30,"docs: align requirements, domain model and ER diagram"
+25,2026-09-30,docs: add low-fidelity UI mockups for customer app and admin panel
+26,2026-09-30,"docs(analysis): justify client, backend and data choices with sources"
+27,2026-09-30,docs(test): add acceptance tests for must-have requirements
+28,2026-09-30,docs: record sprint 2 velocity and add meeting agendas
+29,2026-10-07,"docs: add rich picture, 6/10 minutes and source citation rules"
+30,2026-10-08,docs: cite original sources in appendix 2.1 and 10.3
+31,2026-10-08,docs: add 7/10 minutes and extend sprint 3 to three weeks
+32,2026-10-21,feat(mobile): sign in to Keycloak in the customer app
+33,2026-10-21,feat(api): map Keycloak realm roles and restrict admin endpoint
+34,2026-10-21,docs: add roles and claims section to software design
+35,2026-10-21,feat: onboard new customers in the customer app
+36,2026-10-21,docs: release customer app through EAS Build
+37,2026-10-21,feat(admin): sign in to the admin panel with Keycloak
+38,2026-10-21,docs: document admin panel login decisions
+39,2026-10-28,refactor(api): route controllers through application services
+40,2026-10-28,docs: add dependency tree for integration tests
+41,2026-10-28,"docs: record sprint 3 review, velocity and minutes"
+42,2026-10-28,docs: add Keycloak features to technical analysis
+43,2026-10-28,docs: add Keycloak OIDC login sequence and flowchart diagrams
+44,2026-10-28,docs: align project thesis and requirements with current system
+45,2026-10-28,docs: add package diagram
+46,2026-10-28,docs: add login flow diagram to network architecture
+47,2026-10-28,docs: align acceptance test with requirements specification 1.5
+48,2026-10-28,docs: add flow diagram for saving customer details
+49,2026-10-28,docs: align technical analysis with requirements 1.5 and code
+50,2026-10-28,feat(admin): deploy admin panel
+51,2026-10-28,docs: shorten sprint 4 to one week
+52,2026-10-28,feat(mobile): keep the refresh token in SecureStore
+53,2026-10-28,docs: update rich picture to orders and package types
+54,2026-10-28,docs: describe where the mobile app keeps its token
+56,2026-10-28,"docs: add flowcharts for pipeline, rollback and app release"
+57,2026-10-28,docs: add sprint flow diagram to the method chapter
+58,2026-10-28,"docs: insert domain model, mockups and dependency tree"
+59,2026-10-28,docs: rewrite docs in student voice and fix outdated claims
+60,2026-10-28,docs: document the admin panel deployment
+61,2026-10-28,docs: write introduction chapter with background and existing solutions
+62,2026-10-28,docs: add risk analysis and risk and AI sections to method chapter
+63,2026-11-03,docs: add sprint 1 goal to the method appendix
+65,2026-11-03,docs: add agendas for supervisor meeting 3/11 and planning 4/11
+66,2026-11-03,docs: add minutes for supervisor meeting 3/11
+67,2026-11-04,feat: persist subscriptions and orders
+68,2026-11-04,Docs/keycloak login flow
+69,2026-11-04,"docs: remove hardware and datasheet appendices, add test strategy template"
+70,2026-11-04,docs(architecture): move setup to pipeline appendix and fix 3.1
+71,2026-11-04,docs: describe customer and admin onboarding flows
+72,2026-11-04,docs: store order expiry date as one year after sending
+73,2026-11-04,docs: describe deployment strategy
+74,2026-11-04,feat(clients): add navigation tabs to admin panel and mobile app
+75,2026-11-04,docs: add deployment diagrams for local and production
+76,2026-11-04,docs(gui): add navigation section to GUI design appendix
+77,2026-11-04,docs(architecture): add C4 context and container diagrams
+78,2026-11-04,docs: record sprint 4 velocity and sprint 5 goal
+79,2026-11-05,docs: describe request path and redraw deployment diagrams
+80,2026-11-05,"build: add Makefile for running, testing and cleaning up"
+81,2026-11-11,docs(architecture): describe generation of the TypeScript API client
+82,2026-11-11,"docs(diagrams): unify naming, style and print size of all diagrams"
+83,2026-11-18,fix(api): answer 401 when the access token has no user ID
+84,2026-11-11,docs(design): describe zombie users and why we do not handle them
+85,2026-11-11,docs(architecture): simplify text in appendix 3.2
+86,2026-11-11,docs(architecture): simplify text in appendix 3.3
+87,2026-11-18,build(docs): re-export draw.io diagrams when an appendix is built
+88,2026-11-12,docs(test): run FR-02 acceptance test with Postman collection
+89,2026-11-11,docs(report): write chapter 3 on user requirements
+90,2026-11-18,docs(report): draft chapter 4 on system architecture
+91,2026-11-11,feat: add standard package types
+92,2026-11-12,docs(requirements): choose first order contents when signing up
+94,2026-11-11,"feat: add customer email, phone and structured address"
+95,2026-11-12,feat(api): add order lines to the first order
+96,2026-11-18,feat(mobile): add the sign-up flow and show the first order
+97,2026-11-12,Docs/pmu 92 integration plan
+98,2026-11-12,docs: add SystemClock to dependency tree
+99,2026-11-12,chore: block Claude from editing the dependency tree diagram
+100,2026-11-16,feat(api): add admin endpoint for planned orders
+101,2026-11-18,feat: let an admin mark a planned order as sent
+102,2026-11-18,fix(api): refuse to start without identity provider or database
+103,2026-11-18,fix(api): answer 503 when the database cannot be reached
+104,2026-11-18,fix(clients): say what the user can do in error messages
+105,2026-11-18,"feat(mobile): add profile and orders tabs, locked when signed out"
+106,2026-11-18,docs(requirements): identify the customer from the token in NFR-09
+107,2026-11-18,docs(requirements): align the specification with the system as built
+108,2026-11-18,docs(test): split the acceptance test environment in two
+109,2026-11-18,"docs(test): record local acceptance results for NFR-03, 04 and 07"
+110,2026-11-18,fix(mobile): name the fields to fix when onboarding is rejected
+111,2026-11-18,Feat/pmu 94: plan next order 14 days before expiry
+112,2026-11-25,test(api): cover GET /items with integration tests
+113,2026-11-25,docs(test): record acceptance results for NFR-07 and NFR-08
+114,2026-11-25,feat(api): show the expiry date of each order in GET /subscription
+115,2026-11-25,"test(acceptance): add Postman collections for FR-03, FR-04 and FR-19"
+116,2026-11-25,test(load): add k6 script for NFR-05
+117,2026-11-25,docs(report): replace the TODOs in the architecture chapter
+119,2026-11-25,refactor(api): rename the user endpoint to /customer
+120,2026-11-25,chore: ignore python bytecode
+121,2026-11-25,chore: fix small inconsistencies before the report
+122,2026-11-25,docs(test): record acceptance results for FR-03 to FR-06 and FR-19
+123,2026-11-25,docs(report): add report template and draft design chapter
+124,2026-11-25,docs(report): follow the AU-ECE template structure
+125,2026-11-25,test(acceptance): add Postman collection for NFR-09 to NFR-11
+126,2026-11-25,docs: add sprint 7 and align report and appendices with version 1.0
+127,2026-11-25,docs: update dependency tree to match the code
+128,2026-11-25,feat(mobile): rename subscribe button to Prep me up
+129,2026-11-28,docs(appendices): correct how the API gets Keycloak keys in production
+130,2026-11-28,docs: describe the admin panel and Keycloak client in production
+131,2026-11-28,docs(appendices): add the sprint 5 release tag to appendix 7.3
+132,2026-11-28,fix(mobile): say what to do when profile or orders fail to load
+133,2026-11-28,docs: add a README with how to run and test the system
+134,2026-11-29,docs(test): record the acceptance run on the server
+135,2026-11-29,fix: let Coolify create the network in the production stack
+136,2026-11-29,docs(report): fill in the authors and character count on the title page
+137,2026-11-29,docs(report): use screenshots of the system as the title picture

@@ -1,0 +1,97 @@
+% Standalone appendix document - compiles on its own:
+%   latexmk -pdf -outdir=build 04-time-schedule-and-logbook.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[english]{babel}
+\usepackage{../../appendix-style}
+\usepackage{longtable}
+
+\title{7.4 Time Schedule and Logbook}
+\author{SW4PRJ4 - Group 3}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{versionhistory}
+  1.0 & 29-11-2026 & Group 3 & First version \\
+  1.1 & 29-11-2026 & Group 3 & Added missing sprints and points \\
+\end{versionhistory}
+
+\section{Purpose}
+This appendix shows the time schedule we started with and the one we ended with. It also shows our logbook. We did not write a logbook by hand. Our board in Kaneo and our repository on GitHub already record what we did and when, so the logbook here is taken from them.
+
+The repository is at \url{https://github.com/Mosekjaer/prepmeup}.
+
+\section{Time Schedule}
+We work in sprints (appendix 7.2). The time schedule is therefore the list of sprints and their dates.
+
+\subsection{The Original Plan}
+We decided on two-week sprints on 23 September. On 30 September sprint 2 was shortened to one week, so it could end with a demo. The plan then had six sprints. The last days before the hand-in were not a sprint.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Sprint & Period \\ \hline
+1 & 16/9 -- 29/9 \\
+2 & 30/9 -- 6/10 \\
+3 & 7/10 -- 20/10 \\
+4 & 21/10 -- 3/11 \\
+5 & 4/11 -- 17/11 \\
+6 & 18/11 -- 1/12 \\
+No sprint & 2/12 -- 11/12 \\
+\end{tabular}
+\end{center}
+
+\subsection{The Final Plan}
+The plan changed three times. On 7/10 sprint 3 was made three weeks long because of the autumn break in week 42, which moved the later sprints one week. On 28/10 sprint 4 became one week, so sprints 5 and 6 moved back to their first dates. Later the last days before the hand-in became sprint 7.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Sprint & Period \\ \hline
+1 & 16/9 -- 29/9 \\
+2 & 30/9 -- 6/10 \\
+3 & 7/10 -- 27/10 \\
+4 & 28/10 -- 3/11 \\
+5 & 4/11 -- 17/11 \\
+6 & 18/11 -- 1/12 \\
+7 & 2/12 -- 11/12 \\
+\end{tabular}
+\end{center}
+
+The hand-in is on Friday 11 December at 13.00. The sprint goals and how many story points we planned and finished in each sprint are in appendix 7.2.
+
+\section{Logbook}
+The logbook has two parts. The first is the cards on our board, which show what we planned and who had the task. The second is the pull requests that were merged to the main branch, which show what was finished and on which day. Both lists were read on 29 November 2026.
+
+\subsection{Merged Pull Requests per Sprint}
+Every change goes to the main branch through a pull request (appendix 7.1). The table shows how many were merged in each sprint.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+Sprint & Period & Merged pull requests \\ \hline
+\input{logbook-merges-per-sprint}
+\end{tabular}
+\end{center}
+
+\subsection{Cards on the Board}
+The table lists every card on the board. The titles are in Danish, because that is how they are written on the board. Points are story points. A card with two sprints was not finished in the first one and moved on to the next. The owner is the group member or the subgroup that had the card. The names of the subgroups changed during the project. Archived cards are cards from the first sprints that were removed from the board afterwards. Some numbers are missing, because the card is no longer on the board.
+
+{\footnotesize
+\begin{longtable}{@{}r p{6.2cm} l l p{2.6cm} l@{}}
+No. & Card & Points & Sprint & Owner & Status \\ \hline
+\endhead
+\input{logbook-cards}
+\end{longtable}
+}
+
+\subsection{Merged Pull Requests}
+The table lists every pull request that was merged to the main branch, with the day it was merged.
+
+{\footnotesize
+\begin{longtable}{@{}r l p{11cm}@{}}
+No. & Merged & Title \\ \hline
+\endhead
+\input{logbook-pull-requests}
+\end{longtable}
+}
+
+\end{document}

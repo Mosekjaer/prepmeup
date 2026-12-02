@@ -32,7 +32,7 @@ export default function OrdersScreen() {
   if (state.kind === 'error') {
     return (
       <View style={styles.container}>
-        <Text>Could not load your orders.</Text>
+        <Text>We could not load your orders. Check your internet connection and try again.</Text>
         <Button title="Try again" onPress={load} />
       </View>
     );
@@ -59,7 +59,7 @@ export default function OrdersScreen() {
       <Text>Status: Planned</Text>
       {nextOrder.lines.map((line) => (
         <Text key={line.packageTypeId}>
-          {line.packageTypeName} × {line.quantity}
+          {line.quantity} × {line.packageTypeName}
         </Text>
       ))}
     </View>

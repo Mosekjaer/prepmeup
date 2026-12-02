@@ -51,8 +51,8 @@ it('shows the next order with its date, status and lines', async () => {
 
   expect(await screen.findByText('Planned for 14 Jan 2027')).toBeTruthy();
   expect(screen.getByText('Status: Planned')).toBeTruthy();
-  expect(screen.getByText('Normal - Adult × 2')).toBeTruthy();
-  expect(screen.getByText('Normal - Child × 1')).toBeTruthy();
+  expect(screen.getByText('2 × Normal - Adult')).toBeTruthy();
+  expect(screen.getByText('1 × Normal - Child')).toBeTruthy();
 });
 
 it('shows the earliest planned order and skips orders that are sent', async () => {
@@ -105,7 +105,7 @@ it('says that no order is planned when the customer has no subscription', async 
   render(<OrdersScreen />);
 
   expect(await screen.findByText('No order planned.')).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Prep me up' })).toBeNull();
   expect(screen.queryByText('You do not have a subscription yet.')).toBeNull();
 });
 
@@ -113,7 +113,7 @@ it('shows an error that can be retried when loading fails', async () => {
   mocks.getSubscription.mockRejectedValueOnce({ status: 500 });
   mocks.getSubscription.mockResolvedValueOnce({ status: 'Active', startedAt, orders: [plannedOrder] });
   render(<OrdersScreen />);
-  expect(await screen.findByText('Could not load your orders.')).toBeTruthy();
+  expect(await screen.findByText('We could not load your orders. Check your internet connection and try again.')).toBeTruthy();
 
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 

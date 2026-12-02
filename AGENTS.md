@@ -1,8 +1,8 @@
 # PrepMeUp
 
-Beredskabsabonnement. En husstand opretter en profil med sin sammensætning (voksne, børn, præferencer), og systemet beregner en anbefalet beredskabspakke efter Beredskabsstyrelsens retningslinjer.
-Første pakke leveres samlet, og systemet registrerer udløbsdatoen på hver vare i husstandens lager. Når en vare nærmer sig udløb, planlægges en genbestilling automatisk, og brugeren får besked.
-Leverandøren er ikke en rigtig integration: den er simuleret internt med et varekatalog og et mock betalings- og leveringsflow.
+Beredskabsabonnement. En kunde opretter en konto og tilmelder sig med en første ordre, hvor kunden vælger antal pakker af standard-pakketyperne for voksne og børn (Beredskabsstyrelsens retningslinjer for en normal kost).
+Når administratoren markerer en ordre som sendt, får ordren en udløbsdato ét år efter. 14 dage før udløb opretter systemet automatisk næste ordre med samme pakketyper og antal, og administratoren ser de planlagte ordrer i admin-panelet.
+Leverandøren er ikke en rigtig integration, og betaling og notifikationer er ikke en del af version 1.0 (kravspecifikationen, bilag 1.2).
 SW4PRJ4, 4. semester softwareteknologi, gruppe 3.
 
 ## Stak
@@ -25,7 +25,7 @@ SW4PRJ4, 4. semester softwareteknologi, gruppe 3.
 - Kode, identifiers, kommentarer og commits: engelsk.
 - Agenter skriver ikke kommentarer i kildekoden. Begrundelsen hører i commit-beskeden, PR-teksten eller chatten. Kommentarer skrevet af gruppen står urørt.
 - Alt brugeren ser i appen: engelsk. Labels, knapper, validerings- og API-fejlbeskeder. Ingen i18n.
-- Rapport og bilag i `docs/`: engelsk. **Undtagelse:** dagsordener (`docs/appendices/process/12-meeting-invitations`) og mødereferater (`docs/appendices/process/13-meeting-minutes`) skrives på dansk.
+- Rapport og bilag i `docs/`: engelsk. **Undtagelse:** dagsordener (`docs/appendices/process/09-meeting-invitations`) og mødereferater (`docs/appendices/process/10-meeting-minutes`) skrives på dansk.
 
 ## Kilder (obligatorisk)
 
@@ -58,7 +58,7 @@ Fra `docs/standalone/architecture-pitch.tex`, slide 5.
 |---|---|---|
 | `Api` | route, validere, mappe contract mod domæne, statuskoder, autorisation | forretningsregler; kende `DbContext` |
 | `Application` | orkestrere use cases, definere repository-interfaces, transaktionsgrænser | kende HTTP, `ControllerBase`, EF-typer, SQL |
-| `Domain` | entiteter, invarianter, vandbehov, pakkeindhold, udløb | referere til noget andet projekt overhovedet |
+| `Domain` | entiteter, invarianter, pakkeindhold, udløb, næste ordre | referere til noget andet projekt overhovedet |
 | `Infrastructure` | EF-konfiguration, queries, migrations | træffe beslutninger — den henter og gemmer |
 | `clients/apps` | kalde API'et via `api-client`, holde UI-state | duplikere forretningsregler; gå uden om klientpakken |
 
@@ -125,7 +125,7 @@ Hvilke kort der flyttes, og hvornår, er stadig gruppens beslutning og et bedøm
 
 ### Sprints
 
-To uger, onsdag til tirsdag. Undtagelse: sprint 2 er en mini-sprint på én uge, så den slutter med en demo, sprint 3 er tre uger på grund af efterårsferien (uge 42), og sprint 4 er én uge. Sprint review, retrospective og planning holdes samme dag.
+To uger, onsdag til tirsdag. Undtagelse: sprint 2 er en mini-sprint på én uge, så den slutter med en demo, sprint 3 er tre uger på grund af efterårsferien (uge 42), sprint 4 er én uge, og sprint 7 er de sidste dage op til afleveringen. Sprint review, retrospective og planning holdes samme dag.
 
 | Sprint | Periode |
 |---|---|
@@ -135,8 +135,9 @@ To uger, onsdag til tirsdag. Undtagelse: sprint 2 er en mini-sprint på én uge,
 | 4 | 28/10 – 3/11 |
 | 5 | 4/11 – 17/11 |
 | 6 | 18/11 – 1/12 |
+| 7 | 2/12 – 11/12 |
 
-Aflevering fredag 11/12 kl. 13.00. Dagene 2/12 – 11/12 er ikke en sprint, men buffer før aflevering.
+Aflevering fredag 11/12 kl. 13.00. Sprint 7 slutter med afleveringen og har ingen sprint review. Done for sprint 7 tælles ved afleveringen.
 
 - **Backlog-visningen** (`planned`) er Product Backlog. **Boardet** er Sprint Backlog. Der oprettes ikke en kolonne ved navn Backlog.
 - Et kort flyttes fra Backlog til `To Do` ved sprint planning og kun når det er **ready**: beskrivelse med `Krav: FR-xx` som første linje (eller ingen FR ved `Teknisk`/`Rapport`), definition of done, point-label, epic-label og en ejer.
@@ -148,12 +149,12 @@ Aflevering fredag 11/12 kl. 13.00. Dagene 2/12 – 11/12 er ikke en sprint, men 
 | Type | Labels | Farve |
 |---|---|---|
 | Point | `0 pt`, `½ pt`, `1 pt`, `2 pt`, `3 pt`, `5 pt`, `8 pt`, `13 pt`, `20 pt`, `40 pt`, `? pt` | grøn 0–2, gul 3–5, rød 8+, grå `?` |
-| Sprint | `Sprint 1` … `Sprint 6` | blå |
+| Sprint | `Sprint 1` … `Sprint 7` | blå |
 | Epic | `Account`, `Household`, `Subscription`, `Notifications`, `Catalogue`, `Dispatch` — korte navne for epics i kravspecifikationen. `Household` er epic Order contents (navnet er fra før kravspec 1.4) | teal |
 | Ikke-krav | `Teknisk`, `Rapport` | grå |
 | Undergruppe | `Gruppe 1`, `Gruppe 2`, `Alle` | lilla, gul, mørkegrå |
 
-Velocity: ved sprint planning noteres summen af point i `To Do` (committed), ved sprint review summen i `Done` (done). Tallene skrives i `docs/assets/data/sprint-velocity.csv` (kolonnerne `committed`, `done`, `spillover` og `scope` = samlede point på alle kort, der har været med i en sprint til og med denne, uanset kolonne. Kort i Backlog-visningen uden sprint-label tæller ikke med). Tabellen i bilag 10.2 og burn-up-figuren i kap. 2 genereres fra filen.
+Velocity: ved sprint planning noteres summen af point i `To Do` (committed), ved sprint review summen i `Done` (done). Tallene skrives i `docs/assets/data/sprint-velocity.csv` (kolonnerne `committed`, `done`, `spillover` og `scope` = samlede point på alle kort, der har været med i en sprint til og med denne, uanset kolonne. Kort i Backlog-visningen uden sprint-label tæller ikke med). Tabellen i bilag 7.2 og burn-up-figuren i kap. 2 genereres fra filen.
 
 ## Secrets
 

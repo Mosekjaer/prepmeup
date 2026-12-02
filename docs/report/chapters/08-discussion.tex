@@ -1,16 +1,149 @@
 \chapter{Discussion}\label{ch:discussion}
-% Looking back: consequences of choices made along the way, process and results.
+
+In this chapter we look back at the problem, the process, the requirements, the tests
+and the architecture, and at what our choices led to.
+
+\section{Problem and Solution}\label{sec:disc-problem}
+
+The problem statement in \autoref{sec:problem-statement} has two parts. The customer
+must get a stock that follows the agency's guideline, and the stock must stay in date
+without the customer tracking expiry dates or remembering to reorder.
+
+Version 1.0 answers the second part best. An order gets an expiry date when it is
+sent, and the system plans the next order 14 days before that date without anyone
+asking for it. The acceptance test shows that this works
+(\autoref{ch:acceptance-testing}). The first part is answered by the default
+packages. The customer does not choose goods, only how many adult and child packages
+the household needs.
+
+The answer has limits. No goods are sent, because the supplier is simulated, and
+sending an order means that an administrator clicks a button. The customer is not told
+that a new order is on its way and cannot change or pause it, because those
+requirements are should-haves that we did not build. We have shown the loop in
+software, but not that it keeps a real stock in date in a real home. The two
+assumptions behind the problem statement are not tested either.
+
+We also spent more time on technology than the problem needed. Login with Keycloak
+was the goal of sprint 3 and continued into sprint 4, and it is not something the
+customer asks for. A login was needed for the security requirements,
+but a hosted login service takes less work to set up (\autoref{sec:arch-choices}),
+and that time could have gone to the should-haves.
+
+\section{Process and Method}\label{sec:disc-process}
+
+Scrum fitted the project. The requirements changed, and with short sprints we could
+change the plan at every sprint planning instead of following a plan from September.
+
+The risk list (\autoref{sec:method-risk}) mattered most at the sprint planning on 28/10.
+The two largest risks were both about time. The must-have requirements might not be
+done, and the report was behind the code. We therefore used sprint 4 for the report and
+decided that sprint 5 only plans must-have requirements, so the should and could
+requirements would be the first to go. The must-have requirements were built in
+sprint 5, so the decision held.
+
+Keycloak took more time than we had planned. The goal for sprint 3 was the whole
+Keycloak flow with claims, roles and admin login (Appendix 7.2), and two of the
+Keycloak tasks moved on to sprint 4 (Appendix 2.3). Keycloak was new to us, and much
+of the time went to understanding how realms, clients and redirect addresses fit
+together. Looking back, we should have tried Keycloak in a small test before we made
+it a sprint goal. Then the estimate would have been built on something we had tried.
+
+We did not use the velocity as well as we measured it. \autoref{fig:burnup} is drawn
+from the points we committed to and the points we finished. In sprint 1 we committed
+to 57 points and finished 34. In sprint 5 we committed to 57 again, although we had
+never finished more than 37.5 in a sprint, and we finished 45. Every sprint had tasks
+that moved on to the next. We wrote the numbers down, but we did not use them to
+decide how much to take into a sprint. The sprints also had different lengths, from
+one to three weeks, so the numbers are hard to compare.
+
+We had no real Product Owner (\autoref{sec:method-roles}). The MoSCoW priorities
+settled what to build first, as they did on 28/10. The downside is that nobody
+outside the group questioned the requirements.
+
+The rules for AI also changed along the way. We changed what AI may do on the board
+three times (Appendix 7.2). We also learned that text written by AI tends to be too
+dense and too technical, and we rewrote the appendices in plain language for that
+reason.
+
+\section{Requirements}\label{sec:disc-requirements}
+
+The requirements changed along the way. The biggest change came in version 1.4 of the requirements specification, when
+the orders went from being calculated from a household to being composed from package
+types. In version 1.7 we set the expiry date to one year after the sent date, so it no
+longer depends on the items in the order.
+
+In the first domain model, the customer described a household with members and a diet,
+and the system calculated the package from it. \autoref{sec:req-domain-model} shows the current model.
+
+We had already chosen packages with fixed contents, so the system did not need to know
+who lives in the house, only how many packages of each type to send. That made the model
+smaller. The diet became part of the package type, for example Vegetarian Adult.
+
+The cost is that the customer now works out how many adult and child packages they
+need. That is one of the barriers from \autoref{ch:introduction}, which the household
+profile used to handle for them.
+
+The MoSCoW priorities made it clear what to leave out. We dropped all the should-have
+and could-have requirements, among them changing a planned order (FR-07) and the
+notification before the next order (FR-20). On 4/11 we agreed that fewer features
+that work, and that everyone in the group understands, were worth more than more
+features (Appendix 7.2). The product is thinner because of it. A customer can sign
+up, but can do very little afterwards.
+
+The requirements could be tested. Each non-functional requirement has a number or a
+check that passes or fails. NFR-02 failed in the first run, because it says exactly
+what an error message must contain. Not all of them are about the user, though.
+NFR-07 and NFR-08 are about how we run and test the system, so they are requirements
+we set for ourselves.
+
+\section{Test Results}\label{sec:disc-test-results}
+
+All the automated tests and all the acceptance tests pass (\autoref{ch:design},
+\autoref{ch:acceptance-testing}). The levels look at different things. The unit tests
+check the rules in Domain. The acceptance test found the error messages that did not
+help the user, which no automated test looked at. The mistakes that cost us the most
+time were found by none of them. They were in the deployment and are described in
+\autoref{sec:deployment-assumptions}.
+
+Two things make the results weaker than they look. We have not measured code
+coverage, so we do not know which parts of the code no test runs. The integration
+tests also use SQLite, while production uses SQL Server. The two differ, for example
+in how they compare dates (\autoref{sec:design-backend}), so a query can pass in the
+tests and fail in production. The acceptance test ran against SQL Server and covers
+the main flows, but not every query.
+
+\section{Architecture and Design}\label{sec:disc-architecture}
+
+The four layers held through the project. When the orders changed from a household
+to package types, the entities in Domain and the tables changed, but the layers and
+the direction of the dependencies stayed the same. The main reason for the layers was
+that the rules for the next order should be tested without a database
+(\autoref{tab:arch-choices}), and that is how they are tested. The downside is the
+amount of structure. A new endpoint touches all four projects, and for a system with
+seven endpoints that is many files for little behaviour.
+
+The generated API client paid off when we renamed the customer endpoint. We generated
+the client again, and the four files in the customer app that called the endpoint
+followed. No app was left calling an address that no longer existed.
+
+Some design choices only hold while the system is small. The next order is planned
+by a background service inside the API that looks every five minutes. That is simple
+and enough for us, but we have not looked at what happens if the API runs in more
+than one copy. Everything also runs on one server (risk T3, Appendix 2.3). The data
+model already has room for payment and notifications (\autoref{sec:arch-data}), so
+the design has a place for the requirements we left out.
+
 
 \section{Assumptions About the Deployment Platform}\label{sec:deployment-assumptions}
 
 Authentication was the first part of the system that worked locally but not in
 deployment. Nothing failed with an error, so it took a while before we noticed.
 
-We keep the Keycloak realm in a file in the repository, so the login setup can be
-recreated instead of clicked together by hand. Keycloak imports the file when the
+A realm is where Keycloak keeps the login setup for one system. We keep ours in a file
+in the repository, so it can be recreated instead of clicked together by hand. Keycloak imports the file when the
 container starts. Locally, the compose file gave the container the realm file
 through a bind mount, and it worked. On Coolify the same compose file gave us a
-Keycloak without our realm. The realm's discovery endpoint returned 404, while the
+Keycloak without our realm. The address where the API looks up our realm returned 404, while the
 container reported a healthy start and logged no errors.
 
 The cause was the relative path in the bind mount. Coolify resolves relative paths
@@ -36,8 +169,18 @@ of the image and not something that is mounted when the container starts. The fi
 showed one more thing. Keycloak skips the import if a realm with the same name is
 already in its database \cite{keycloak-import-export}, so we deleted the Keycloak
 volume before the new image was deployed. That did not cost anything at this stage,
-but with real users in the system it would have deleted their data. That is why we
-treat the realm file as the source of truth, and not the running database.
+but with real users in the system it would have deleted their data. At that point we
+treated the realm file as the source of truth, and not the running database.
+
+The skipped import caused trouble again when the admin panel was deployed. We changed the panel's
+address in Coolify, but the admin client in Keycloak kept its old addresses, because
+the realm file was not imported again. For a while the panel's address in
+Coolify, the API's list of allowed origins and the admin client in Keycloak did not
+match, so Keycloak rejected the login. Nothing failed until an administrator tried to log in. We did not
+want to delete the volume again, since it now holds the registered users, so we
+changed the client by hand in Keycloak's admin console. The realm file is therefore
+only the source of truth for a new installation. After that, a change must be made
+both in the file and in the running Keycloak.
 
 We take two lessons from this. The first is that the deployment platform is part of
 what we have to test. A setup that works with docker compose on a developer machine
@@ -45,9 +188,9 @@ has not been shown to work in production, because the platform handles paths,
 networks and volumes in its own way. The second is that a problem that does not
 crash anything is harder to find than one that does. Keycloak treated the empty
 import folder as nothing to do, not as a mistake, so we only saw the problem one
-layer up, when the API could not use an issuer that did not exist.
+layer up, when the API could not reach the realm that should have signed the tokens (the issuer).
 
-This changed how we set up the JWT validation afterwards. The expected issuer is
+This changed how we set up the validation of access tokens afterwards. The expected issuer is
 written in the API's configuration instead of being read from the discovery
 document. In deployment the two addresses are different. The API fetches the
 discovery document over the internal container network, while the tokens from the

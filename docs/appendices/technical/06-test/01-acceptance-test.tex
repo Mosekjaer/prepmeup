@@ -45,31 +45,55 @@
   1.7 & 12-11-2026 & Group 3 & Ran the test for FR-01 \\
   1.8 & 18-11-2026 & Group 3 & New test for NFR-09 \\
   1.9 & 18-11-2026 & Group 3 & Test environment changed to a local run from main and one run on the server \\
+  1.10 & 25-11-2026 & Group 3 & Ran the tests for NFR-07 and NFR-08 \\
+  1.11 & 25-11-2026 & Group 3 & FR-04 uses two customers and reads the expiry date with the customer's token \\
+  1.12 & 25-11-2026 & Group 3 & The customer endpoint is now /customer instead of /user. Results written before this version were run against /user \\
+  1.13 & 25-11-2026 & Group 3 & Ran the tests for FR-03 to FR-06, FR-19, NFR-01, NFR-02 and NFR-09 to NFR-11 \\
+  1.14 & 29-11-2026 & Group 3 & Ran the tests on the server: NFR-05, NFR-06 and the short check. FR-01 step 3 run again \\
+  1.15 & 29-11-2026 & Group 3 & NFR-02 run again on the server. Corrected a caption \\
 \end{versionhistory}
 
 \section{Test Environment}
 We run the tests in two places. Each test belongs to one of them, and the lists below say which.
 
 \subsection{Local Run}
-Most tests are run on the tester's own computer. The tester pulls the latest main, starts the system with docker compose (make up) and uses an Android emulator with the customer app in Expo Go. The administrator interface and Keycloak run in the same compose file. These tests check how the code behaves, and that is the same locally and on the server, because the containers are the same (appendix 10.3). The local run covers FR-01--06, FR-19, NFR-01--04, NFR-07 and NFR-09--11.
+Most tests are run on the tester's own computer. The tester pulls the latest main, starts the system with docker compose (make up) and uses an Android emulator with the customer app in Expo Go. The administrator interface and Keycloak run in the same compose file. These tests check how the code behaves, and that is the same locally and on the server, because the containers are the same (appendix 7.3). The local run covers FR-01--06, FR-19, NFR-01--04, NFR-07 and NFR-09--11.
 
 The result depends on the code, so the tester writes the commit that was tested next to the result, for example commit 1aca1c5. A container built before the latest pull can give another answer. NFR-04 gives 500 with an API image built before the error handling was merged, and 503 with the latest one.
 
 \subsection{Run on the Server}
-A local run does not show that the deployment works. We have one production environment and no test environment (appendix 10.3), and the system has behaved differently on the server before, when Keycloak started without our realm on Coolify (appendix 2.3). So the tester also runs these tests once before the deadline, against the deployed system from a device outside the server: NFR-05 and NFR-06, and a short check that a customer can sign in and sign up in the app installed from the latest EAS build, and that the administrator can sign in to the administrator interface in a browser. NFR-08 is checked in GitHub Actions and needs neither.
+A local run does not show that the deployment works. We have one production environment and no test environment (appendix 7.3), and the system has behaved differently on the server before, when Keycloak started without our realm on Coolify (appendix 2.3). So the tester also runs these tests once before the deadline, against the deployed system from a device outside the server: NFR-05 and NFR-06, and a short check that a customer can sign in and sign up in the app installed from the latest EAS build, and that the administrator can sign in to the administrator interface in a browser. NFR-08 is checked in GitHub Actions and needs neither.
 
 Customer A and customer B register through the customer app (FR-01) and get the household role. Administrator ADM is a user who has been given the admin role in the Keycloak admin console.
 
 Some tests call the API directly, and they need an access token. The clients do not let you log in with a password from the command line. Instead the tester logs in through the administrator interface, opens the browser's developer tools and copies the Authorization header from a request to the API. A token is valid for 15 minutes.
 
-The tests that call the API directly are kept as a Postman collection in the folder tests/acceptance in the repository. The collection contains no tokens or passwords, so it can be run again before the hand-in.
+The tests that call the API directly are kept as Postman collections in the folder tests/acceptance in the repository, together with SQL scripts with test data. The collections contain no tokens or passwords, so it can be run again before the hand-in.
 
 Tests that need orders with given dates use test data that is put into the database before the test. The data is described in the precondition of each test, and all dates are relative to the day the test is run.
+
+\subsection{Result of the Run on the Server}
+We ran the tests on the server on 29 November 2026, against the deployed system on commit 278ab8a. The customer app was the APK from the EAS build of commit d60b21c. The app ran on an Android emulator with Android 17, and a group member also installed it on an Android phone. The administrator interface was opened in Chrome on a computer.
+
+The results of NFR-05 and NFR-06 are in their tables below. The short check went like this. A new customer registered in the app, filled in onboarding and signed up with 2 adult packages and 1 child package. The home screen then showed the subscription as active (figure~\ref{fig:acc-app}). The administrator signed in to the administrator interface, and the new order was in the list of orders to send (figure~\ref{fig:acc-admin}). A customer who signed in to the administrator interface was told that the account has no access.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.3\linewidth]{../../../assets/images/acceptance/app-onboarding-empty-name.png}\hspace{1cm}
+\includegraphics[width=0.3\linewidth]{../../../assets/images/acceptance/app-home-subscribed.png}
+\caption{The customer app on the server run. Left: onboarding refused because the name is empty. Right: the home screen after the customer signed up.}\label{fig:acc-app}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{../../../assets/images/acceptance/admin-dispatch-queue.png}
+\caption{The administrator interface on the server run, with the order from the new customer.}\label{fig:acc-admin}
+\end{figure}
 
 NFR-03, NFR-04 and NFR-07 stop or start a single container. In the local run that is docker compose stop and start.
 
 \section{Functional Requirements}
-This section tests the must-have functional requirements in appendix 1.2, which are FR-01--06 and FR-19. Each test is a scenario that is run step by step against the deployed system. The actual result and the verdict are filled in when the test is run. The should-have and could-have requirements get tests when they are planned into a sprint.
+This section tests the must-have functional requirements in appendix 1.2, which are FR-01--06 and FR-19. Each test is a scenario that is run step by step against the system in the test environment above. The actual result and the verdict are filled in when the test is run. The should-have and could-have requirements get tests when they are planned into a sprint.
 
 \subsection{FR-01: Create account and subscription}
 \scenarioinfo{FR-01}
@@ -81,7 +105,7 @@ This section tests the must-have functional requirements in appendix 1.2, which 
 \hline
 2 & The customer registers with the e-mail address and a password. & The app opens again and shows the onboarding screen, which asks for name and address. & The app opened again and showed the onboarding screen with name, phone, street, postal code and city. & Pass \\
 \hline
-3 & The customer saves onboarding with an empty name. & The details are not saved, and a message says that the name is missing. & Nothing was saved. The app said: Could not save your details. Check that your postal code has 4 digits and your phone number has 8 digits. It does not mention the name. & Fail \\
+3 & The customer saves onboarding with an empty name. & The details are not saved, and a message says that the name is missing. & Run again on the server on 29-11-2026 with the app built from commit d60b21c. The app stayed on the onboarding screen and said: We could not save your details. Enter your name. In the first run on 12-11-2026 the message did not mention the name, and the step failed. & Pass \\
 \hline
 4 & The customer enters name and address and saves. & The app shows the home screen with the customer's name. & The home screen showed the name and the address. & Pass \\
 \hline
@@ -107,7 +131,7 @@ The test was run on 12-11-2026 against the system started locally with Docker (m
 \hline
 \end{steps}
 
-The test was run on 11-11-2026 against the system started locally with Docker (make up), with the calls made from the Postman collection. A sent order cannot be created through the API yet, so it is added to the test when the administrator can mark an order as sent (FR-06). The API runs the database migrations when it starts. In the first run both containers were restarted at the same time, and the API stopped because the database was not ready, so the tester started it again by hand. This is why the database is restarted first.
+The test was run on 11-11-2026 against the system started locally with Docker (make up), with the calls made from the Postman collection. When the test was run, an order could not yet be marked as sent, so the test only covers a planned order. The API runs the database migrations when it starts. In the first run both containers were restarted at the same time, and the API stopped because the database was not ready, so the tester started it again by hand. This is why the database is restarted first.
 
 \subsection{FR-03: Default package types}
 \scenarioinfo{FR-03}
@@ -115,29 +139,33 @@ The test was run on 11-11-2026 against the system started locally with Docker (m
   {The system has just been deployed with an empty database. No administrator has created a package type. One extra package type with the status replaced is put into the database as test data.}
   {None.}
 \begin{steps}
-1 & The tester signs in as ADM and opens the list of package types (or requests it through the API). & Exactly one package type for adults and one for children are listed. The name of each says that it is for a normal diet and for whom it is. The replaced package type is not listed. & & \\
+1 & The tester signs in as ADM and opens the list of package types (or requests it through the API). & Exactly one package type for adults and one for children are listed. The name of each says that it is for a normal diet and for whom it is. The replaced package type is not listed. & Two package types were listed: Normal - Adult and Normal - Child. The replaced package type was not listed. & Pass \\
 \hline
-2 & The tester opens each of the two package types. & Each package type contains at least one item with a quantity greater than 0. & & \\
+2 & The tester opens each of the two package types. & Each package type contains at least one item with a quantity greater than 0. & Each package type contained three items. Normal - Adult: canned food 4, crispbread 2 and water 6. Normal - Child: canned food 3, crispbread 2 and water 4. & Pass \\
 \hline
-3 & The tester tries to change the contents of one of the package types through the API with a PUT request. & The API does not accept the change and answers 404 or 405. & & \\
+3 & The tester tries to change the contents of one of the package types through the API with a PUT request. & The API does not accept the change and answers 404 or 405. & The API answered 404. & Pass \\
 \hline
-4 & The tester opens the same package type again. & The contents are the same as in step 2. & & \\
+4 & The tester opens the same package type again. & The contents are the same as in step 2. & The contents were the same as in step 2. & Pass \\
 \hline
 \end{steps}
+
+The test was run on 25-11-2026 against the system started locally with Docker (make up) on commit 55fe2c0, with the calls made from the Postman collection. The local database was deleted first, so the API created the two default package types when it started, and the replaced package type was added with the test data script. The tester signed in as an administrator.
 
 \subsection{FR-04: Expiry date of orders}
 \scenarioinfo{FR-04}
   {Main scenario: The system registers an expiry date for each order when it is sent.}
-  {Customer A has two planned orders, O1 and O2 (test data). ADM is signed in.}
+  {Customer A and customer B have signed up (FR-01), so each has one planned order, O1 for A and O2 for B. ADM is signed in.}
   {Each sent order has its own expiry date.}
 \begin{steps}
-1 & ADM marks O1 as sent (FR-06). & O1 is registered as sent with today's date. & & \\
+1 & ADM marks O1 as sent (FR-06). & O1 is registered as sent with today's date. & The list of planned orders answered 200 and marking O1 as sent answered 204. O1 got the sent date 25-11-2026. & Pass \\
 \hline
-2 & The tester looks up O1 through the API with ADM's token. & O1 has today's date as sent date and an expiry date exactly one year later. & & \\
+2 & The tester calls GET /subscription with A's token. & O1 has today's date as sent date and an expiry date exactly one year later. & The call answered 200. O1 had the sent date 25-11-2026 and the expiry date 25-11-2027. & Pass \\
 \hline
-3 & ADM marks O2 as sent, and the tester looks up both orders again. & O2 has its own expiry date. The expiry date of O1 is unchanged. & & \\
+3 & ADM marks O2 as sent. The tester calls GET /subscription with B's token and then with A's token. & O2 has its own expiry date. The expiry date of O1 is unchanged. & Marking O2 as sent answered 204. B's call answered 200 and O2 had the sent date 25-11-2026 and the expiry date 25-11-2027, a few minutes after O1's. A's call answered 200 and O1 had the same expiry date as in step 2. & Pass \\
 \hline
 \end{steps}
+
+The test was run on 25-11-2026 against the system started locally with Docker (make up) on commit 55fe2c0, with the calls made from the Postman collection. Customer A and customer B signed up in the customer app on an Android emulator in Expo Go, A with 2 adult packages and 1 child package and B with 1 adult package and 3 child packages. The tester signed in as an administrator, A and B in the order of the folders in the collection. The two expiry dates are exactly one year after the time each order was sent, so they differ by the minutes between the two orders being sent.
 
 \subsection{FR-05: See the next orders to send}
 \scenarioinfo{FR-05}
@@ -145,11 +173,13 @@ The test was run on 11-11-2026 against the system started locally with Docker (m
   {ADM is signed in. Test data: planned orders for customers A (send date today+9), B (today+2) and C (today+5), and one sent order for customer D.}
   {None.}
 \begin{steps}
-1 & ADM opens the list of orders to send. & The list shows exactly three orders, in the order B, C, A. The order for D is not shown. & & \\
+1 & ADM opens the list of orders to send. & The list shows exactly three orders, in the order B, C, A. The order for D is not shown. & The list showed three orders: B (planned 27-11-2026), C (30-11-2026) and A (04-12-2026). The order for D was not shown. & Pass \\
 \hline
-2 & ADM marks B's order as sent and reloads the list. & The list shows C, then A. & & \\
+2 & ADM marks B's order as sent and reloads the list. & The list shows C, then A. & Marking B's order as sent answered 204. The list then showed C (30-11-2026) and A (04-12-2026), in that order. & Pass \\
 \hline
 \end{steps}
+
+The test was run on 25-11-2026 against the system started locally with Docker (make up) on commit 55fe2c0, with the calls made from the Postman collection. The test data was loaded with the test data script for FR-05. Step 2 was made with two requests added by hand, a POST to mark B's order as sent and a GET of the list. As an extra check, the list was also requested with a customer's token, and the API answered 403.
 
 \subsection{FR-06: Register an order as sent}
 \scenarioinfo{FR-06}
@@ -157,13 +187,15 @@ The test was run on 11-11-2026 against the system started locally with Docker (m
   {ADM is signed in. A planned order for customer A is shown in the list of orders to send (FR-05).}
   {The order has a sent date and is no longer planned.}
 \begin{steps}
-1 & ADM marks the order as sent. & The order disappears from the list of orders to send. & & \\
+1 & ADM marks the order as sent. & The order disappears from the list of orders to send. & A's order was marked as sent. The list of orders to send then showed B and C, and A's order was not in it. & Pass \\
 \hline
-2 & ADM reloads the page. & The order is still gone from the list. & & \\
+2 & ADM reloads the page. & The order is still gone from the list. & The list was requested again and showed B and C only. & Pass \\
 \hline
-3 & The tester looks up the order through the API with ADM's token. & The order has today's date as sent date. & & \\
+3 & The tester looks up the order through the API with ADM's token. & The order has today's date as sent date. & A's order had the sent date 25-11-2026, read from the database. & Pass \\
 \hline
 \end{steps}
+
+The test was run on 25-11-2026 against the system started locally with Docker (make up) on commit 55fe2c0, with the calls made from the Postman collection and the same test data as FR-05. In step 3 the sent date was read from the database and not through the API. The collection also checked that marking A's order as sent a second time and marking an order that was already sent both answer 409, that an unknown order answers 404, that a request without a token answers 401, and that a request with a customer's token answers 403.
 
 \subsection{FR-19: Next order 14 days before expiry}
 \scenarioinfo{FR-19}
@@ -171,13 +203,15 @@ The test was run on 11-11-2026 against the system started locally with Docker (m
   {Test data: customers C15, C14 and CP each have one sent order with 2 adult packages and 1 child package, and no planned order. The order of C15 expires today+15, the orders of C14 and CP expire today+14. C15 and C14 have an active subscription, CP has a paused subscription. ADM is signed in.}
   {C14 has exactly one new planned order. C15 and CP have none.}
 \begin{steps}
-1 & The tester waits until the back-end has checked the expiry dates, and ADM opens the list of orders to send. & The list contains a planned order for C14 and none for C15 or CP. & & \\
+1 & The tester waits until the back-end has checked the expiry dates, and ADM opens the list of orders to send. & The list contains a planned order for C14 and none for C15 or CP. & The list answered 200 and contained a planned order for C14. There was none for C15 or CP. & Pass \\
 \hline
-2 & ADM opens the new order for C14. & The order contains 2 adult packages and 1 child package of the same package types as the previous order. & & \\
+2 & ADM opens the new order for C14. & The order contains 2 adult packages and 1 child package of the same package types as the previous order. & The call answered 200. The order for C14 contained 2 adult packages and 1 child package, the same package types as the previous order. & Pass \\
 \hline
-3 & The tester waits until the back-end has checked the expiry dates again, and ADM reloads the list. & C14 still has exactly one planned order. & & \\
+3 & The tester waits until the back-end has checked the expiry dates again, and ADM reloads the list. & C14 still has exactly one planned order. & The list answered 200 and C14 still had exactly one planned order. & Pass \\
 \hline
 \end{steps}
+
+The test was run on 25-11-2026 against the system started locally with Docker (make up) on commit 55fe2c0, with the calls made from the Postman collection. The test data was loaded with the test data script for FR-19. The back-end checks the expiry dates when it starts and every 5 minutes, so the tester restarted the API to make it check, once before step 1 and once before step 3.
 
 \section{Non-functional Requirements}
 This section tests the non-functional requirements in appendix 1.2. Each row repeats the requirement in short and says how the test is run. The last two columns are filled in when the test is run.
@@ -189,9 +223,9 @@ This section tests the non-functional requirements in appendix 1.2. Each row rep
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-01 & All text in the customer app and the administrator interface, including API error messages, is in English. & Set the language of the device and the browser to Danish. Review the login and registration pages, every screen in the customer app and the administrator interface, and the error messages from NFR-02. Confirm every visible string is English. & & \\
+NFR-01 & All text in the customer app and the administrator interface, including API error messages, is in English. & Set the language of the device and the browser to Danish. Review the login and registration pages, every screen in the customer app and the administrator interface, and the error messages from NFR-02. Confirm every visible string is English. & Run locally on commit 27b9a67. The language of a device was not changed. Instead the code of the customer app and the administrator interface was read for every visible string, and all of them are English. Dates use the fixed locale en-GB, so they do not follow the language of the device or browser, and there is no currency or number formatting. The login and registration pages of Keycloak were requested with the browser language set to Danish and came back in English, with no language selector. The names of the package types and items are English, and so are the messages written in the API code. & Pass \\
 \hline
-NFR-02 & Every error message is a complete sentence in English stating what went wrong and what the user can do, with no stack traces, HTTP status codes or exception names. & Trigger these errors and read the message shown: wrong password at login, onboarding with an empty name, the API stopped (NFR-03), a customer account in the administrator interface (NFR-10). For each message confirm that it is a complete sentence, says what went wrong and what to do, and contains no status code, exception name or stack trace. & & \\
+NFR-02 & Every error message is a complete sentence in English stating what went wrong and what the user can do, with no stack traces, HTTP status codes or exception names. & Trigger these errors and read the message shown: wrong password at login, onboarding with an empty name, the API stopped (NFR-03), a customer account in the administrator interface (NFR-10). For each message confirm that it is a complete sentence, says what went wrong and what to do, and contains no status code, exception name or stack trace. & Run locally on commit 27b9a67. Wrong password at login: Keycloak said ``Invalid username or password.'' It is a complete sentence that says what went wrong, but it does not say what to do. API stopped: the home screen said ``We could not load your profile. Check your internet connection and try again.'' (the run of NFR-03). Onboarding with an empty name: the code gives ``We could not save your details. Enter your name.'' Customer account in the administrator interface: the code gives ``This account does not have access to the admin panel. Sign out and sign in with an administrator account.'' The last three are complete sentences that say what went wrong and what to do, and none has a status code, exception name or stack trace. The messages for the empty name and the customer account were first read from the code. On 29-11-2026 both were triggered on the server and shown as written here. The profile and orders screens said only ``Could not load your profile.'' and ``Could not load your orders.'' next to a Try again button. We changed both messages and gave the login page its own message. On 29-11-2026 the test was run again on the server with a new build of the app from commit 1e2f07d. Wrong password at login: ``Invalid email or password. Check both and try again.'' With the network turned off on the emulator, the profile screen said ``We could not load your profile. Check your internet connection and try again.'' and the orders screen said ``We could not load your orders. Check your internet connection and try again.'' The API answers 401, 404 and 409 with no text or only a default title such as Conflict, but the apps do not show that text. & Pass \\
 \hline
 \end{tabular}
 \end{center}
@@ -205,7 +239,7 @@ NFR-02 & Every error message is a complete sentence in English stating what went
 \hline
 NFR-03 & If the back-end is unreachable, the customer app shows a connection error with an option to try again. It does not crash. & Sign in as A. Stop the API container and reload the home screen. Confirm an error message and a Try again button are shown and the app is still running. Start the API, tap Try again and confirm the screen loads. & Run locally. The home screen said ``We could not load your profile. Check your internet connection and try again.'' and showed Try again. The app kept running. After the API was started and Try again was tapped, the home screen loaded. & Pass \\
 \hline
-NFR-04 & If the database is unreachable while the API is running, the API returns HTTP 503 with an English error message. & With the API running, stop the database container. Call GET /user with A's token and confirm the response is HTTP 503 with a body that contains an English error message. & Run locally. The response was 503 with ``The database is unavailable.'' and ``PrepMeUp cannot reach its database right now. Please try again in a few minutes.'' After the database was started again, GET /user gave 200. & Pass \\
+NFR-04 & If the database is unreachable while the API is running, the API returns HTTP 503 with an English error message. & With the API running, stop the database container. Call GET /customer with A's token and confirm the response is HTTP 503 with a body that contains an English error message. & Run locally. The response was 503 with ``The database is unavailable.'' and ``PrepMeUp cannot reach its database right now. Please try again in a few minutes.'' After the database was started again, GET /user gave 200. The test was run before the endpoint was renamed to /customer. & Pass \\
 \hline
 \end{tabular}
 \end{center}
@@ -217,7 +251,7 @@ NFR-04 & If the database is unreachable while the API is running, the API return
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 second. & Run k6 from a machine outside the server against the deployed API, with 10 virtual users for 1 minute calling GET /user with a customer token. Confirm that the 90th percentile of the response time is under 1 second and that no request failed. Copy the k6 summary to the actual result. & & \\
+NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 second. & Run k6 from a machine outside the server against the deployed API, with 10 virtual users for 1 minute calling GET /customer with a customer token. Confirm that the 90th percentile of the response time is under 1 second and that no request failed. Copy the k6 summary to the actual result. & Run on 29-11-2026 from a computer outside the server, against the deployed API on commit 278ab8a. k6 sent 13889 requests in 1 minute with 10 virtual users, about 231 per second. http\_req\_duration: avg 43.06 ms, med 43.23 ms, max 330.89 ms, p(90) 47.29 ms, p(95) 49.12 ms. http\_req\_failed: 0.00\%, 0 out of 13889. Both thresholds were met. & Pass \\
 \hline
 \end{tabular}
 \end{center}
@@ -229,7 +263,7 @@ NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-06 & The customer app runs as an Android app built with Expo (React Native). & Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash. & & \\
+NFR-06 & The customer app runs as an Android app built with Expo (React Native). & Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash. & Run on 29-11-2026 with the APK from the EAS build of commit d60b21c, against the deployed system. The APK was installed on an Android emulator with Android 17 and on a group member's Android phone. On the emulator the app started, the login page opened with a link to register, a new customer registered, onboarding with an empty name was refused with a message, and with name and address the home screen showed the name. There was no crash. On the phone the app started and the customer could sign in. & Pass \\
 \hline
 \end{tabular}
 \end{center}
@@ -241,9 +275,9 @@ NFR-06 & The customer app runs as an Android app built with Expo (React Native).
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-07 & Outside development and test, the API refuses to start if the identity provider address or the database connection string is missing. & Start the API image with the environment set to Production, first without the identity provider address and then without the connection string. Confirm each time that the process stops with an error that names the missing value. & & \\
+NFR-07 & Outside development and test, the API refuses to start if the identity provider address or the database connection string is missing. & Start the API image with the environment set to Production, first without the identity provider address and then without the connection string. Confirm each time that the process stops with an error that names the missing value. & Run locally on commit 3d50f82. Without the identity provider address the API stopped with ``The configuration value 'Keycloak:Authority' is missing.'' Without the connection string it stopped with ``The configuration value 'ConnectionStrings:PrepMeUpDb' is missing.'' Both messages say which environment variable to set. & Pass \\
 \hline
-NFR-08 & Every API endpoint is covered by at least one automated test that runs in CI. & List every endpoint in the API's OpenAPI document. For each endpoint, name a test in the test projects that calls it, and confirm that the latest CI run on the main branch ran the tests and was green. & & \\
+NFR-08 & Every API endpoint is covered by at least one automated test that runs in CI. & List every endpoint in the API's OpenAPI document. For each endpoint, name a test in the test projects that calls it, and confirm that the latest CI run on the main branch ran the tests and was green. & GET /admin/ping: AdminEndpointTests. GET /admin/orders/planned: AdminPlannedOrdersEndpointTests. POST /admin/orders/\{orderId\}/shipment: AdminMarkOrderShippedEndpointTests. GET /items: ItemsEndpointTests. GET /package-types: PackageTypeEndpointTests. GET and POST /subscription: SubscriptionEndpointTests. GET and PUT /user: UserEndpointTests. The CI run on main for commit c7fdbd5 ran 139 unit tests and 136 integration tests, and all passed. The endpoint and the test class have since been renamed to /customer and CustomerEndpointTests. & Pass \\
 \hline
 \end{tabular}
 \end{center}
@@ -255,11 +289,11 @@ NFR-08 & Every API endpoint is covered by at least one automated test that runs 
 \hline
 \textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
 \hline
-NFR-09 & A customer can only see and change their own data. The API finds the customer from the access token, so no customer endpoint takes an id. & Go through the customer endpoints in the API's OpenAPI document and confirm that none of them takes an id for a customer, a subscription or an order. Call GET /user and GET /subscription with A's token and confirm that only A's data comes back. Do the same with B's token. & & \\
+NFR-09 & A customer can only see and change their own data. The API finds the customer from the access token, so no customer endpoint takes an id. & Go through the customer endpoints in the API's OpenAPI document and confirm that none of them takes an id for a customer, a subscription or an order. Call GET /customer and GET /subscription with A's token and confirm that only A's data comes back. Do the same with B's token. & Run locally on commit 55fe2c0, when the endpoint was still GET /user. In the OpenAPI document no customer endpoint takes an id. The only endpoint with an id is POST /admin/orders/\{orderId\}/shipment, which takes an order id and is reserved for administrators. GET /user and GET /subscription answered 200 with A's token and with B's token. The name was A's for A and B's for B, and the orders of B were not the orders of A. & Pass \\
 \hline
-NFR-10 & Endpoints reserved for administrators reject requests made with a customer's access token, with HTTP 403. & Call every administrator endpoint with A's token and confirm each response is HTTP 403. Call the same endpoints with ADM's token and confirm they succeed. & & \\
+NFR-10 & Endpoints reserved for administrators reject requests made with a customer's access token, with HTTP 403. & Call every administrator endpoint with A's token and confirm each response is HTTP 403. Call the same endpoints with ADM's token and confirm they succeed. & Run locally on commit 55fe2c0. With A's token GET /admin/ping, GET /admin/orders/planned and POST /admin/orders/\{orderId\}/shipment all answered 403. With ADM's token the first two answered 200, and the third answered 404 for an order that does not exist, so the request was let through. & Pass \\
 \hline
-NFR-11 & Any endpoint that requires a logged-in user rejects a request without a valid access token, with HTTP 401. & Call GET /user without an Authorization header, with a token that is not a JWT, and with an expired token. Confirm each response is HTTP 401. & & \\
+NFR-11 & Any endpoint that requires a logged-in user rejects a request without a valid access token, with HTTP 401. & Call GET /customer without an Authorization header, with a token that is not a JWT, and with an expired token. Confirm each response is HTTP 401. & Run locally on commit 55fe2c0, when the endpoint was still GET /user. Without an Authorization header the answer was 401. With the token not-a-jwt the answer was 401. With a token that was more than 15 minutes old the answer was 401. A call with curl without a header and with the token not-a-jwt also gave 401 on /subscription, /items, /package-types, /admin/ping and /admin/orders/planned. & Pass \\
 \hline
 \end{tabular}
 \end{center}

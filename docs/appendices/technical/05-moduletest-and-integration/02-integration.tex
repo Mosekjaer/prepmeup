@@ -621,7 +621,32 @@ The test only covers a subscription that is ready. That the planner logs a failu
 
 \subsection{Overview of the User Story Integration Plans}
 \label{sec:user-story-overview}
-A column shows the parts that are included in the user story integration plans.
+The user stories below are implemented and tested. A column in Table~\ref{tab:use-case-overview} shows the parts that are included in the user story integration plans.
+
+\begin{enumerate}
+  \item \textbf{Account}
+  \begin{enumerate}
+    \item As a new customer, I want to be able to create an account, so that my user data, subscription, and orders are saved between sessions.
+    \item As a customer, I want to log in with my e-mail and password on the PrepMeUp login page, so that only I can see and change my orders.
+  \end{enumerate}
+
+  \item \textbf{Order contents}
+  \begin{enumerate}
+    \item As a customer, I want to choose how many adult and child packages my order contains, so that my orders match the number of people I prepare for.
+  \end{enumerate}
+
+  \item \textbf{Subscription and orders}
+  \begin{enumerate}
+    \item As a customer, I want to automatically receive a new order before the old one expires, so that I don't have to keep track of the expiry date myself and have a chance to use the soon-to-expire items.
+  \end{enumerate}
+
+  \item \textbf{Dispatch}
+  \begin{enumerate}
+    \item As an administrator, I want to log in with an administrator account, so that only employees can see and send orders.
+    \item As an administrator, I want to see the orders that should be sent, sorted by which order should be sent first, so that orders are sent before the customer's previous order expires.
+    \item As an administrator, I want to mark an order as sent, so that the customer can see it is on its way.
+  \end{enumerate}
+\end{enumerate}
 
 \begin{table}[H]
 \centering

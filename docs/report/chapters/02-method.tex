@@ -269,13 +269,13 @@ consequence. The risks are described in Appendix 2.3.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}r|*{3}{>{\centering\arraybackslash}p{2.6cm}|}@{}}
-        \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{Probability 1}} & \multicolumn{1}{c}{\textbf{Probability 2}} & \multicolumn{1}{c}{\textbf{Probability 3}} \\
-        \cline{2-4}
+    \begin{tabular}{@{}l*{3}{>{\centering\arraybackslash}p{2.6cm}}}
+        \hline
+        & \textbf{Probability 1} & \textbf{Probability 2} & \textbf{Probability 3} \\
+        \hline
         \textbf{Consequence 10} &\cellcolor{hlred}T3 & \cellcolor{hlred}W3, W5 & \cellcolor{hlred}W1, W2 \\
-        \cline{2-4}
-        \textbf{Consequence 3} &\cellcolor{gray!15}R3, R4, T5 & \cellcolor{hlyellow}R1, R2, T4 & \cellcolor{hlred}W4, T1, T2 \\
-        \cline{2-4}
+        \textbf{Consequence 3} &\cellcolor{hlgray}R3, R4, T5 & \cellcolor{hlyellow}R1, R2, T4 & \cellcolor{hlred}W4, T1, T2 \\
+        \hline
     \end{tabular}
     \caption{Risk matrix from Appendix 2.3. W is how we work, R the requirements and T the technical risks. Red risks have a product of 9 or more and get a measure straight away.}
     \label{tab:risk-matrix}

@@ -60,17 +60,10 @@ household profile to package types, and when we decided on 28 October to build o
 the must-have requirements, the boundaries and priorities were already written down,
 so each decision was made at a single sprint planning instead of leading to a new plan.
 
-Keeping the report in the same repository as the code turned out to be one of the
-choices we were most pleased with. When a diagram changed, the report and every
-appendix that used it got the new version at the next build, and when the code
-changed, the text describing it could be changed in the same pull request and reviewed
-together with it. The same went for the velocity numbers, which are written once and
-drawn into both the burn-up chart and the tables. The cost was that everyone had to
-install LaTeX and draw.io and learn to build the documents locally, and a change to the
-report went through a pull request like a change to the code.
-
-Scrum fitted the project. The requirements changed, and with short sprints we could
-change the plan at every sprint planning instead of following a plan from September.
+Keeping the report in the same repository as the code worked well. A changed diagram
+or number reached the report and every appendix at the next build, and text about the
+code could be changed and reviewed in the same pull request. The cost was that
+everyone had to install LaTeX and draw.io and build the documents locally.
 
 The risk list (\autoref{sec:method-risk}) mattered most at the sprint planning on 28/10.
 The two largest risks were both about time. The must-have requirements might not be
@@ -84,7 +77,7 @@ Keycloak flow with claims, roles and admin login (Appendix 7.2), and two of the
 Keycloak tasks moved on to sprint 4 (Appendix 2.3). Keycloak was new to us, and much
 of the time went to understanding how realms, clients and redirect addresses fit
 together. Looking back, we should have tried Keycloak in a small test before we made
-it a sprint goal. Then the estimate would have been built on something we had tried. A login was needed
+it a sprint goal. A login was needed
 for the security requirements, but it is not something the customer asks for, and a
 hosted login service takes less work to set up (\autoref{sec:arch-choices}). That
 time could have gone to the should-haves.
@@ -100,9 +93,9 @@ one to three weeks, so the numbers are hard to compare.
 
 We wanted to write the tests before the code (\autoref{sec:method-methods}), and it
 took us two attempts. In the first sprints we wrote the code first. At the
-retrospective on 7 October we put it down to the fact that we had to understand the
-architecture before we could say what to test, and we decided that from sprint 3 every
-code task defines the tests, writes them and then implements (Appendix 10.5). At the
+retrospective on 7 October we put it down to having to understand the architecture
+first, and decided that from sprint 3 every code task writes its tests before the code
+(Appendix 10.5). At the
 retrospective on 28 October we noted that working test first had gone well
 (Appendix 10.6).
 
@@ -125,11 +118,9 @@ types. In version 1.7 we set the expiry date to one year after the sent date, so
 longer depends on the items in the order.
 
 In the first domain model, the customer described a household with members and a diet,
-and the system calculated the package from it. \autoref{sec:req-domain-model} shows the current model.
-
-We had already chosen packages with fixed contents, so the system did not need to know
-who lives in the house, only how many packages of each type to send. That made the model
-smaller. The diet became part of the package type, for example Vegetarian Adult. What the change cost the customer is discussed in \autoref{sec:disc-problem}.
+and the system calculated the package from it. We had already chosen packages with fixed
+contents, so the system only needed to know how many packages of each type to send, and
+the model became smaller (\autoref{sec:req-domain-model}). The diet became part of the package type, for example Vegetarian Adult. What the change cost the customer is discussed in \autoref{sec:disc-problem}.
 
 The MoSCoW priorities made it clear what to leave out. We dropped all the should-have
 and could-have requirements, among them changing a planned order (FR-07) and the
@@ -189,9 +180,7 @@ cost showed in two places. React Native cannot run in Vitest, so the tests rende
 screens with React Native for Web and do not show how a screen looks on a phone. We
 only checked that by hand. A web build (FR-16) was one of the reasons to choose Expo,
 but the app keeps the refresh token in SecureStore, which only exists on Android and
-iOS, so the app does not run on the web without another way to store it. With .NET MAUI
-the customer app would share its language with the backend instead, but the admin
-panel would still be React. We think Expo was the right choice for a group that works
+iOS, so the app does not run on the web without another way to store it. We think Expo was the right choice for a group that works
 across both apps, but the web did not come for free.
 
 Some design choices only hold while the system is small. The next order is planned
@@ -236,5 +225,6 @@ We take two lessons from this. The deployment platform is part of what we have t
 test, because it handles paths, networks and volumes in its own way. And a problem
 that does not crash anything is harder to find than one that does. We only saw it one
 layer up, when the API could not reach the realm that should have signed the tokens.
-Since then the expected issuer of the tokens is written in the API's configuration,
+Since then the expected issuer of the tokens \cite{openid-connect-discovery} is written
+in the API's configuration,
 so a mismatch gives an error with a clear cause.

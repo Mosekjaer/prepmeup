@@ -13,8 +13,7 @@ Here we only show an overview and the requirements that matter most.
 emergency stock at home. The customer signs up for a subscription in the customer
 app, composes the orders and receives them. The \emph{administrator} is an employee of
 PrepMeUp. The administrator sees the planned orders and marks them as sent.
-\autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
-moves between the users and the system.
+
 
 \drawiofig[\linewidth]{actor-context}{Actor-context diagram of PrepMeUp. The customer and the administrator use the system, and the identity provider is a system that PrepMeUp uses.}{fig:actor-context}
 
@@ -89,7 +88,8 @@ the Web API and Keycloak. The login itself is shown in \autoref{fig:login-flowch
 
 \drawiofig[0.8\linewidth]{dispatch-ssd}{System sequence diagram of the administrator sending planned orders (FR-05, FR-06).}{fig:dispatch-ssd}
 
-\autoref{tab:fully-dressed-send} describes the last of the three user stories in full,
+\autoref{tab:fully-dressed-send} describes the last of the three user stories in the
+fully dressed format \cite[ch.~6, p.~66]{larman-applying-uml-patterns},
 with the cases where it does not go as planned. The other stories are described in the
 same way in Appendix 1.2.
 
@@ -185,7 +185,8 @@ The requirements changed along the way, and we discuss the largest changes in
 
 \subsection{Elicitation and Analysis}\label{sec:req-nfr-analysis}
 
-The non-functional requirements are grouped by the categories in FURPS+. We have written
+The non-functional requirements are grouped by the categories in FURPS+
+\cite[ch.~5, pp.~56--57]{larman-applying-uml-patterns}. We have written
 each of them so it can be measured and not just judged, and Appendix 6.1 describes how
 each one is tested.
 We came up with them in the group in the same way as the functional requirements.
@@ -229,7 +230,8 @@ orders. How the architecture makes sure of that is described in
 \section{Domain Model}\label{sec:req-domain-model}
 
 \autoref{fig:domain-model} shows the domain model. It shows the concepts the
-requirements talk about and how they relate, without any technology. Appendix 2.2
+requirements talk about and how they relate, without any technology
+\cite[ch.~9, pp.~131--133]{larman-applying-uml-patterns}. Appendix 2.2
 describes it in more detail.
 
 \drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements and how they are associated, without technology.}{fig:domain-model}

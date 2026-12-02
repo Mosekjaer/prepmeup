@@ -1,12 +1,9 @@
 \chapter{System Architecture}\label{ch:architecture}
 
 With the requirements in place, the next question is which parts the system consists of.
-This chapter describes how PrepMeUp is built, from the outside and in. We start with
-the system and its surroundings, then the analysis behind the main choices, and
-finally the structure that came out of it: the containers, the code, the interfaces,
-the deployment and the data model. The details are in Appendix 2.1
-(technical analysis), Appendix 3.1, 3.2 and 3.3 (architecture) and Appendix 7.3
-(deployment).
+This chapter describes how PrepMeUp is built, from the outside and in: the system and
+its surroundings, the analysis behind the main choices, and the structure that came out
+of it. The details are in Appendix 2.1, 3.1 to 3.3 and 7.3.
 
 \section{System Context and Scope}\label{sec:arch-context}
 
@@ -17,9 +14,7 @@ system it depends on. We use the C4 model for this \cite{brown-c4-model}.
 
 The customer and the administrator are the users from \autoref{ch:requirements}.
 Keycloak is the identity provider. It runs in our own deployment, but we only configure
-it and do not program it, so we draw it outside the system. The arrow between PrepMeUp
-and Keycloak only points one way, because PrepMeUp always starts the exchange, and
-Keycloak only answers. There is no supplier and no payment provider in the figure,
+it and do not program it, so we draw it outside the system.  There is no supplier and no payment provider in the figure,
 because PrepMeUp does not integrate with either of them.
 
 \section{Analysis of the Architecture}\label{sec:arch-choices}
@@ -121,9 +116,7 @@ from the course or from the three choices above, so the reasons are short.
 
 \section{System Structure and Interfaces}\label{sec:arch-structure}
 
-This section shows the architecture that came out of the analysis: the containers, the
-packages in the code, how they talk to each other, how they are deployed and the data
-they share.
+
 
 \subsection{Containers}\label{sec:arch-containers}
 
@@ -148,8 +141,7 @@ Keycloak on its own and sends the token with every call to the Web API.
 \drawiofig[\linewidth]{package-diagram}{Package diagram of the backend, the clients and the tests.}{fig:package-diagram}
 
 The backend has the four layers from \autoref{sec:arch-choices}. The Api project
-receives the requests and uses Application, and Application uses Domain. The contracts
-in Api also map to and from Domain types, which Api reaches through Application. Infrastructure
+receives the requests and uses Application, and Application uses Domain. Infrastructure
 implements the interfaces from Application and uses Domain. Api only knows about
 Infrastructure at startup, where the implementations are registered for dependency
 injection. Domain refers to nothing, so the compiler stops anybody from using EF Core in
@@ -160,10 +152,8 @@ The apps only reach the backend through the API client, over HTTP. The unit test
 Application and Domain with fake repositories, and the integration tests start the whole
 API.
 
-The next order (FR-19) is created by a background service in the Api project. Every 5
-minutes it asks Application to plan the next orders, so it uses the same use case and
-repositories as the controllers. The rule for when an order is due, 14 days before the
-previous one expires, is in Domain and is tested without a database.
+The next order (FR-19) is planned by a background service in the Api project, which
+calls Application like a controller does (\autoref{sec:design-backend}).
 
 \subsection{Interfaces and Protocols}\label{sec:arch-interfaces}
 
@@ -174,9 +164,7 @@ that NSwag generates from the OpenAPI document, so we only write the contract on
 C\#. If the API changes in a way that breaks an app, the TypeScript compiler fails in CI
 before a user finds out. Appendix 3.2 describes the chain from the C\# code to the apps.
 
-The generated client is its own package in the npm workspace, and both apps use it. It
-is the only code the two apps share. Each app gives it a function that returns the
-current token, so the client adds the token to every call without knowing about Keycloak.
+Each app gives the generated client a function that returns the current token, so the client adds the token to every call without knowing about Keycloak.
 
 \autoref{tab:endpoints} shows the endpoints the API has today.
 
@@ -209,27 +197,24 @@ wrong. 404 means that something does not exist, for example a customer who has n
 saved their details yet, and 409 means that the customer already has a subscription.
 503 means that the database cannot be reached (NFR-04). The answers to 400 and 503 are
 JSON in the Problem Details format, which ASP.NET Core supports out of the box
-\cite{ietf-rfc9457-problem-details}, and the message is in English (NFR-01). The
-customer app does not show the API's message. It looks at the status code and writes
-its own message, which says what went wrong and what the user can do, with a button to
-try again (NFR-02, NFR-03).
+\cite{ietf-rfc9457-problem-details}, and the message is in English (NFR-01). The apps
+write their own messages from the status code (NFR-02, NFR-03).
 
 \subsection{Interaction Between Subsystems}\label{sec:arch-login}
 
 The login is the interaction that involves the most subsystems. Both apps log in with
-the Authorization Code flow with PKCE. Appendix 3.1 shows the messages between the
-user, the app and Keycloak as a sequence diagram.
-
-\autoref{fig:login-flowchart} shows the steps and the checks in the app and in
-Keycloak. Appendix 4.1 goes through each numbered step in detail.
+the Authorization Code flow \cite{ietf-rfc6749-oauth2} with PKCE
+\cite{ietf-rfc7636-pkce}. \autoref{fig:login-flowchart} shows the steps and the checks
+in the app and in Keycloak. Appendix 3.1 shows the messages as a sequence diagram, and
+Appendix 4.1 goes through each numbered step.
 
 \drawiofig[\linewidth]{keycloak-login-flowchart}{Login with Keycloak for the customer app and the admin panel. The numbers match the steps in Appendix 4.1.}{fig:login-flowchart}
 
 The user types the password on Keycloak's own page, so the apps and the API never see
 it. The app checks that the answer from Keycloak belongs to its own request, and
 Keycloak checks that the app that asks for the token is the one that started the login.
-Then the app gets a token from Keycloak and sends it with every call. The API checks the
-token on its own, using Keycloak's public signing keys, and does not ask Keycloak about
+Then the app gets a token from Keycloak, a JSON Web Token \cite{ietf-rfc7519-jwt}, and
+sends it with every call. The API checks the token on its own, using Keycloak's public signing keys, and does not ask Keycloak about
 each request. It then reads the user's roles from the token. A customer has the
 household role, an administrator has the admin role, and the admin endpoints answer 403
 to anybody without it (NFR-10).
@@ -248,31 +233,25 @@ two databases have no route from outside, so only the API reaches SQL Server, an
 Keycloak reaches its own PostgreSQL database. Keycloak keeps the users apart from the
 application data in that way.
 
-The customer app is not deployed on the server. It is built with Expo and installed on
-the phone, and it calls the API on its public address. GitHub Actions builds and tests
-everything on every pull request and every push to the main branch. On the main branch
-it also builds the images and tells Coolify to deploy them. Appendix 7.3 describes the
-pipeline.
+The customer app is not deployed on the server. It is built with Expo, installed on
+the phone and calls the API on its public address. On the main branch, GitHub Actions
+builds the images and tells Coolify to deploy them (Appendix 7.3).
 
 \subsection{Data Model}\label{sec:arch-data}
 
 \autoref{fig:er-diagram} shows the data model as an E/R diagram. It follows the domain
 model in \autoref{ch:requirements} and shows which entities we store and how they
-are related. The text in the diagram is small at this size, and a larger version is in
-\autoref{fig:er-diagram-large} on page~\pageref{fig:er-diagram-large}, at the end of
-the report.
+are related. A larger version is in \autoref{fig:er-diagram-large} on
+page~\pageref{fig:er-diagram-large}.
 
 \drawiofig[\linewidth]{er-diagram}{E/R diagram of the data model.}{fig:er-diagram}
 
 The tables are created from the entities in Domain with EF Core migrations, so the
-database schema is only changed through code. Passwords are not in the data model,
-because Keycloak stores them. A customer is linked to the account in Keycloak through
-the user's id from the token.
-
-Keycloak stores the accounts, but the customer table keeps a copy of the e-mail address.
-The API takes it from the token when the customer saves their details (Appendix 1.2).
-Administrators have
-no row in our database. They are only users with the admin role in Keycloak.
+schema only changes through code. Passwords are not in the data model, because
+Keycloak stores them. A customer is linked to the Keycloak account by the user's id
+from the token and keeps a copy of the e-mail address from the token (Appendix 1.2).
+Administrators have no row in our database. They are users with the admin role in
+Keycloak.
 
 An order holds its packages as order lines with a package type and a quantity. Some
 rules are kept by the database as well as by the code, for example that an order never
@@ -286,8 +265,7 @@ FR-14, FR-20).
 \section{Summary}\label{sec:arch-summary}
 
 PrepMeUp consists of two apps, a Web API and a database, with Keycloak beside them for
-the login. The Web API is the only way in to the data, so a rule for errors or access
-is written once. Inside the API the dependencies point towards Domain, so the rules of
+the login. The Web API is the only way in to the data. Inside the API the dependencies point towards Domain, so the rules of
 the order cycle can be tested without a database. The apps share one generated client,
 and the whole system runs from one compose file on one server. The next chapter
 describes how each application is built inside this structure.

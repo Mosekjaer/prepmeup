@@ -26,8 +26,8 @@ token that the API trusts.
 
 We combine three of the integration strategies from the course. The main one is
 sandwich integration, where the system is put together from the bottom and the top at
-the same time, and the two halves meet in the middle. In PrepMeUp the backend is
-integrated bottom-up, from the database to the controllers, and the apps are integrated
+the same time, and the two halves meet in the middle. It combines bottom-up and top-down integration
+\cite[pp.~181--182]{spu-struktureret-programudvikling}. In PrepMeUp the backend is integrated bottom-up, from the database to the controllers, and the apps are integrated
 top-down, from the screens to the API. The halves meet at the controllers. We chose it
 because the apps could be tested with a fake API client before the endpoints they need
 were finished, so the backend and the apps could be built in the same sprint.
@@ -41,8 +41,7 @@ in the plans for the apps.
 The backend plans start the API in memory with WebApplicationFactory, so the tests send
 real HTTP requests through the controllers. The database is SQLite, because it is fast,
 needs no server and lets each test start from an empty database. Keycloak is replaced by
-tokens that the tests sign themselves, and every test uses its own database or its own
-user id, so the tests do not depend on each other. One step runs against a real SQL
+tokens that the tests sign themselves. One step runs against a real SQL
 Server, and one step uses a real Keycloak.
 
 A user story plan follows one flow from an app down to the database, for one or more of
@@ -156,7 +155,8 @@ We fixed it, so the API now answers 401 (invalid token). We ran the test before 
 fix, and it failed, so we know that the test hits the actual problem.
 
 The plans have three limits. First, the backend tests use SQLite, and production uses
-SQL Server. The two behave differently, for example in how they compare dates
+SQL Server, a difference that EF Core's own documentation warns about
+\cite{microsoft-efcore-testing-strategy}. The two behave differently, for example in how they compare dates
 (\autoref{sec:design-backend}). We handled this with one step against a real SQL Server
 and with a query that works on both, but a difference in another place would not be
 found before the system is deployed. Second, Keycloak is faked in most steps, so only

@@ -4,7 +4,7 @@
 
 With the parts integrated, the last level of the V-model checks that the whole system
 does what the user needs. The acceptance test checks the finished system against the
-user requirements in \autoref{ch:requirements}. We test the seven must-have functional requirements and the
+user requirements in \autoref{ch:requirements} \cite[p.~187]{spu-struktureret-programudvikling}. We test the seven must-have functional requirements and the
 eleven non-functional requirements. The should-have and could-have requirements are
 not built, so they have no tests.
 
@@ -15,16 +15,12 @@ or fail. All the steps and results are in Appendix 6.1.
 
 \subsection{Setup}\label{sec:acc-setup}
 
-We ran the tests in two places. Most of them were run on the tester's own computer.
-The tester pulled the latest version of the main branch, started the whole system with
-docker compose and used the customer app on an Android emulator. The containers are
-the same as on the server, so the code behaves in the same way. The tester wrote down
-the commit that was tested next to each result.
-
-Some tests call the API directly. They are saved as Postman collections in the
-repository, so they can be run again. Tests that need orders with certain dates, such
-as an order that expires in 14 days, use test data from SQL scripts. The dates in the
-scripts are counted from the day the test is run.
+Most tests were run on the tester's own computer with the latest main branch, the
+whole system in docker compose and the customer app on an Android emulator. The
+containers are the same as on the server, and the tester wrote down the tested commit
+next to each result. Tests that call the API directly are saved as Postman collections
+in the repository, and tests that need orders with certain dates use SQL scripts with
+dates counted from the day of the test.
 
 A local run does not show that the deployed system works, and our system has behaved
 differently on the server before (\autoref{sec:deployment-assumptions}). On
@@ -34,11 +30,10 @@ server. The customer app (NFR-06) was installed from the build we hand in, on an
 emulator and on a group member's phone. Finally we checked that a new customer could
 sign up in the app, and that the order showed up in the admin panel.
 
-On 2 December we ran the tests again that can be run from outside the server: FR-01,
-FR-03, FR-04, NFR-01 and NFR-09 to NFR-11. The customer app was installed on a phone
-and driven by a script, and the Postman collections were run against the deployed
-API. All of them passed. The tests that need test data in the database or a stopped
-container (FR-02, FR-05, FR-06, FR-19, NFR-03, NFR-04 and NFR-07) have only been run
+On 2 December we ran the tests that can be run from outside the server again
+(FR-01, FR-03, FR-04, NFR-01 and NFR-09 to NFR-11), with the app driven by a script on
+a phone and the Postman collections against the deployed API. All passed. The tests
+that need test data in the database or a stopped container have only been run
 locally, because on the server they would mean changing the production database by
 hand and taking the system down.
 
@@ -50,8 +45,8 @@ outside the group.
 \autoref{tab:acceptance-results} shows the result for each requirement. All 18
 requirements passed. Nine of them were also run on the deployed system, and FR-03
 partly, because the test data for a replaced package type is not in the production
-database. The seven tests marked No have only been run locally. Two of them, FR-01 and NFR-02, failed in the first run and
-passed after we had changed the code.
+database. Two tests, FR-01 and NFR-02, failed in the first run and passed after we had
+changed the code.
 
 \begin{table}[H]
     \centering

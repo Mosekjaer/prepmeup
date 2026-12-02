@@ -11,7 +11,121 @@
 \begin{document}
 \maketitle
 
-% Referat af det interne møde 4/11: sprint review for sprint 4, retrospective og sprint planning for sprint 5.
-% Dagsordenen er bilag 9.8. Indhold indsættes her...
+\section*{Mødeinformation}
+
+\textbf{Dato:} 04-11-2026 (onsdag)
+
+\textbf{Tid:} 10:00
+
+\textbf{Sted:} Incuba
+
+\textbf{Referent:} Frederik
+
+\section*{Deltagere}
+
+\begin{itemize}
+    \item Alexander H
+    \item Alexander D
+    \item Frederik
+    \item Ida D
+    \item Ida F
+    \item Malthe
+    \item Marie
+    \item Oskar
+\end{itemize}
+
+\textbf{Fraværende:}
+
+\begin{itemize}
+    \item Ingen
+\end{itemize}
+
+\section*{Dagsorden}
+
+\begin{enumerate}
+    \item Opfølgning på vejledermødet 3/11
+    \item Sprint review -- sprint 4
+    \item Retrospective
+    \item Sprint planning -- sprint 5
+    \item Eventuelt
+\end{enumerate}
+
+\section*{Noter}
+\subsection*{1. Opfølgning på vejledermødet 3/11}
+
+\begin{itemize}
+    \item Vi gennemgik referatet fra vejledermødet 3/11 (bilag 10.7).
+    \item Michel lod det være op til os, hvor meget systemet skal kunne. Vi holder derfor fast i planen fra 28/10 og laver kun must-have-kravene.
+    \item Zombie-brugere håndterer vi ikke. Rapporten beskriver det, vi har fundet ud af.
+\end{itemize}
+
+\subsection*{2. Sprint review}
+
+\begin{itemize}
+    \item Vi viste login og onboarding sammen med diagrammerne. Demoen var udskudt fra 28/10.
+    \item Bagefter gennemgik vi login med Keycloak ud fra diagrammet, så alle ved, hvordan det hænger sammen med resten af systemet.
+    \item Alle kort i \emph{In Review} er godkendt og flyttet til \emph{Done}.
+    \item Velocity for sprint 4: committed 46,5 point, done 37,5 point, spillover 9 point, scope 129 point.
+    \item Fire kort er ikke færdige og går videre til sprint 5: databasen (5 point), integrationsplanen (2 point), netværksarkitekturen (1 point) og kortet med sprint goals og velocity (1 point).
+    \item Sprint goal for sprint 4 er kun delvist nået. Diagrammerne og de gennemskrevne dokumenter er lavet, men databasen og integrationsplanen fra sprint 3 er stadig ikke færdige.
+\end{itemize}
+
+\subsection*{3. Retrospective}
+
+\begin{itemize}
+    \item \textbf{Opfølgning:} Databasen var lovet til vejledermødet 3/11, men blev ikke færdig. Den går videre til sprint 5.
+    \item \textbf{Opfølgning:} Integrationsplanen og et dependency tree er merget, så vi har noget at skrive tests ud fra.
+    \item \textbf{Hvad ændrer vi?}
+    \begin{itemize}
+        \item Hvert valg, vi træffer, mens vi koder, skrives ned i det bilag, det hører til, i samme pull request som koden.
+        \item Vi deler os i fire hold på to personer i sprint 5, så hvert hold har sit eget område.
+    \end{itemize}
+\end{itemize}
+
+\subsection*{4. Sprint planning}
+
+\begin{itemize}
+    \item Sprint 5 varer to uger (4/11 -- 17/11). Det er den sidste sprint med nye funktioner, og vi planlægger kun must-have-krav. Sprint 6 bruges på accepttest og rapport.
+    \item \textbf{Sprint goal:} En kunde kan tilmelde sig med en første ordre, der indeholder pakker, den næste ordre oprettes, før den forrige udløber, og administratoren kan se og sende ordrer (FR-01 til FR-06 og FR-19).
+    \item \textbf{Committed:} 57 point.
+    \item De fire hold og deres områder:
+    \begin{itemize}
+        \item Katalog, abonnement og kunde-appen.
+        \item Admin-panelet og udløb af ordrer.
+        \item Kundedata og deployment.
+        \item Rapporten.
+    \end{itemize}
+    \item Hvert hold har sin egen label i Kaneo.
+    \item De fire kort fra sprint 4 beholder label \emph{Sprint 4} og får \emph{Sprint 5} oveni.
+\end{itemize}
+
+\subsection*{5. Eventuelt}
+
+\begin{itemize}
+    \item Ingen punkter.
+\end{itemize}
+
+\section*{Beslutninger}
+
+\begin{itemize}
+    \item Vi holder os til must-have-kravene. Færre funktioner gør, at vi kan aflevere noget, der virker, og som alle forstår, også teknologierne bag.
+    \item Hvert valg, vi træffer, mens vi koder, skrives ned i det bilag, det hører til, i samme pull request som koden.
+    \item I sprint 5 arbejder vi i fire hold på to personer med hver sit område.
+    \item Sprint goal for sprint 5 er, at en kunde kan tilmelde sig med en første ordre, at den næste ordre oprettes, før den forrige udløber, og at administratoren kan se og sende ordrer.
+\end{itemize}
+
+\section*{Opgaver}
+
+\begin{itemize}
+    \item \textbf{Ansvarlig:} Alle \textbf{Opgave:} Gør databasen, integrationsplanen og netværksarkitekturen færdige \textbf{Frist:} sprint 5
+    \item \textbf{Ansvarlig:} Alle \textbf{Opgave:} Skriv valg ned i det rigtige bilag i samme pull request som koden \textbf{Frist:} løbende
+    \item \textbf{Ansvarlig:} Ida D \textbf{Opgave:} Skriv velocity for sprint 4 og sprint goal for sprint 5 ind i bilag 7.2
+\end{itemize}
+
+\section*{Næste møde}
+
+\begin{itemize}
+    \item Onsdag 18/11: sprint review for sprint 5, retrospective og sprint planning for sprint 6.
+\end{itemize}
 
 \end{document}

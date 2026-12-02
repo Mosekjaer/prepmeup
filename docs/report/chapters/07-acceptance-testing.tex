@@ -35,6 +35,14 @@ server. The customer app (NFR-06) was installed from the build we hand in, on an
 emulator and on a group member's phone. Finally we checked that a new customer could
 sign up in the app, and that the order showed up in the admin panel.
 
+On 2 December we ran the tests again that can be run from outside the server: FR-01,
+FR-03, FR-04, NFR-01 and NFR-09 to NFR-11. The customer app was installed on a phone
+and driven by a script, and the Postman collections were run against the deployed
+API. All of them passed. The tests that need test data in the database or a stopped
+container (FR-02, FR-05, FR-06, FR-19, NFR-03, NFR-04 and NFR-07) have only been run
+locally, because on the server they would mean changing the production database by
+hand and taking the system down.
+
 The testers were members of the group. We had no customer or administrator from
 outside the group.
 
@@ -117,8 +125,10 @@ hold. It still means that no single version of the system has been through the w
 acceptance test. \beforehandin{run the whole acceptance test once on the commit we hand in, and write the commit in Appendix 6.1}
 
 Three tests were not run exactly as they were written. For NFR-01 we did not change
-the language of a phone. We read every text in the code of the two apps instead,
-which is weaker, because a text can be overlooked. For FR-19 the tester restarted the
+the language of a phone in the local run. We read every text in the code of the two
+apps instead, which is weaker, because a text can be overlooked. In the run on
+2 December the app and the browser on the phone were set to Danish, and all text on
+the screens was in English. For FR-19 the tester restarted the
 API to make it look for orders that were due, instead of waiting the five minutes
 between two checks. For FR-06 the sent date was read in the database and not through
 the API.

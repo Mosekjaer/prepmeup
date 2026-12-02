@@ -664,31 +664,33 @@ The user stories below are implemented and tested. A column in Table~\ref{tab:us
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \rowcolors{2}{gray!15}{white}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l C{2.4cm} C{2.4cm}@{}}
-\textbf{Component} & \textbf{Sign up and first order} & \textbf{Admin sends an order} \\
+\begin{tabular}{@{}l *{7}{C{0.9cm}}@{}}
+\textbf{Component} & \textbf{1.1} & \textbf{1.2} & \textbf{2.1} & \textbf{3.1} & \textbf{4.1} & \textbf{4.2} & \textbf{4.3} \\
 \hline
-mobile-app                       & T &   \\
-admin-panel                      &   & T \\
-api-client                       & X & X \\
-Controllers                      & X & X \\
-AdminOnly policy                 &   & X \\
-KeycloakRoleClaimsTransformation &   & X \\
-JwtBearer                        & X & X \\
-Services                         & X & X \\
-Repositories                     & X & X \\
-System clock                     & X & X \\
-DbContext                        & X & X \\
-Database                         & X & X \\
-Keycloak                         & X & X \\
+mobile-app                       & T & T & T &   &   &   &   \\
+admin-panel                      &   &   &   &   & T & T & T \\
+api-client                       & X & X & X &   & X & X & X \\
+Controllers                      & X & X & X &   & X & X & X \\
+AdminOnly policy                 &   &   &   &   & X & X & X \\
+KeycloakRoleClaimsTransformation &   &   &   &   & X & X & X \\
+JwtBearer                        & X & X & X &   & X & X & X \\
+NextOrderPlanner                 &   &   &   & X &   &   &   \\
+Services                         & X &   & X & X &   & X & X \\
+Repositories                     & X &   & X & X &   & X & X \\
+System clock                     & X &   & X & X &   & X & X \\
+DbContext                        & X &   & X & X &   & X & X \\
+Database                         & X &   & X & X &   & X & X \\
+Keycloak                         & X & X & X &   & X & X & X \\
 \end{tabular}
-\caption{Part 2: the user story integration plans. The last step runs against the deployed system, so Keycloak is real.}
+\caption{Part 2: the parts that take part in each user story, numbered as in the list above. T is the top module and X is a real part. The last step of the plans runs against the deployed system, so Keycloak is real.}
 \label{tab:use-case-overview}
 \end{table}
 
-Two user stories have no plan of their own, because all the connections they need are already tested in other plans, and a plan here would only repeat them:
+Some user stories have no plan of their own, because all the connections they need are already tested in other plans, and a plan here would only repeat them:
 \begin{itemize}
-  \item \textbf{Log in, for the customer and for the administrator (NFR-10).} The sign-in, the stored tokens and the answers of the API in both apps are tested in step 5 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), and the login with all parts real in step 6.
-  \item \textbf{Default package types (FR-03).} The package types in the database and the endpoint are tested in the plan for package types (Section~\ref{sec:package-types-backend-plan}), and the screens that show them in step 1 of the plan for sign up and first order (Section~\ref{sec:sign-up-plan}). Whether the default package types exist in a newly deployed system is checked by the acceptance test for FR-03 (appendix 6.1).
+  \item \textbf{Log in, for the customer and for the administrator (user stories 1.2 and 4.1, NFR-10).} The sign-in, the stored tokens and the answers of the API in both apps are tested in step 5 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), and the login with all parts real in step 6.
+  \item \textbf{Automatic next order (user story 3.1, FR-19).} The planner, the expiry dates and the next order in the database are tested in the plan for next order (Section~\ref{sec:next-order-backend-plan}). No screen or app takes part in creating it, so there is nothing for a user story plan to add.
+  \item \textbf{Default package types (FR-03).} The package types in the database and the endpoint are tested in the plan for package types (Section~\ref{sec:package-types-backend-plan}), and the frontend exposes them to the users is tested in step 1 of the plan for sign up and first order (Section~\ref{sec:sign-up-plan}).
 \end{itemize}
 
 \section{User story integration plan: Sign Up and First Order}

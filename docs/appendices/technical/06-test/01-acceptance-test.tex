@@ -51,6 +51,7 @@
   1.13 & 25-11-2026 & Group 3 & Ran the tests for FR-03 to FR-06, FR-19, NFR-01, NFR-02 and NFR-09 to NFR-11 \\
   1.14 & 29-11-2026 & Group 3 & Ran the tests on the server: NFR-05, NFR-06 and the short check. FR-01 step 3 run again \\
   1.15 & 29-11-2026 & Group 3 & NFR-02 run again on the server. Corrected a caption \\
+  1.16 & 02-12-2026 & Group 3 & Second run on the server: FR-01, FR-03, FR-04, NFR-01 and NFR-09 to NFR-11 \\
 \end{versionhistory}
 
 \section{Test Environment}
@@ -91,6 +92,25 @@ The results of NFR-05 and NFR-06 are in their tables below. The short check went
 \end{figure}
 
 NFR-03, NFR-04 and NFR-07 stop or start a single container. In the local run that is docker compose stop and start.
+
+\subsection{Second Run on the Server}\label{sec:acc-second-server-run}
+After the first run, most tests had still only been run locally. On 2 December 2026 we therefore ran every test again that can be run from outside the server: FR-01, FR-03, FR-04, NFR-01 and NFR-09 to NFR-11. We could not read the deployed commit from outside the server. The latest change to the code on main was commit 2d865ce.
+
+The customer app was the APK from the EAS build of commit 1e2f07d, installed on a OnePlus phone with Android 16. The phone was not operated by hand. A script sent the taps and the text to the phone over adb, one character at a time, and read the text on the screen after every step. The Postman collections were run with newman from a computer outside the server. A second script got the access tokens by signing in through the login page of the identity provider with the authorization code flow, the same way the apps do. The administrator interface was opened in Chrome on a computer.
+
+\begin{itemize}
+\item FR-01: Customer A registered as a new user and went through all six steps. With an empty name the app said: We could not save your details. Enter your name. With the name filled in, the home screen said Welcome, Acceptance A, and the profile screen showed the address. After signing up, the home screen said Active since 2 Dec 2026, and the orders screen showed a planned order with 2 adult packages and 1 child package. After the app was closed and opened again, it did not show onboarding, and the subscription, the order and the details were the same. The customer then signed out and signed in again and saw the same. Pass.
+\item FR-03: The API listed exactly the two default package types, both had contents, and a request to change the contents was answered with 404. The replaced package type from the test data is not in the database on the server, so that part of the test is only covered by the local run. Pass.
+\item FR-04: Customer B registered in the app and signed up with 1 adult package and 3 child packages. The administrator marked A's order as sent through the API, and B's order with the button in the administrator interface, where both orders then left the list. A's order was sent on 02-12-2026 at 11:04:25 UTC and B's at 11:04:37 UTC, and each expiry date was exactly one year after its own sent date. A's expiry date was the same after B's order was sent. Pass.
+\item NFR-01: The language of the customer app and of Chrome on the phone was set to Danish with the per-app language setting of Android. We could not change the language of the whole phone over adb. Every string on the login and registration pages and on the sign-in, onboarding, home, orders, profile and package screens was in English, and the dates were written as 2 Dec 2026. The administrator interface was opened in a browser that asks for Danish, and the sign-in page and the list of orders to send were in English. The page Package types in the administrator interface showed only its heading. Pass.
+\item NFR-09: With A's token GET /customer answered 200 with A's name, and with B's token with B's name, and the orders of B were not the orders of A. The OpenAPI document is not served on the server, so that part was not run again. Pass.
+\item NFR-10: With A's token GET /admin/ping, GET /admin/orders/planned and POST /admin/orders/\{orderId\}/shipment answered 403. With the administrator's token the first two answered 200, and the third answered 404 for an order that does not exist. Pass.
+\item NFR-11: GET /customer answered 401 without an Authorization header, with a token that is not a JWT, and with a token that was 16 minutes old. Pass.
+\end{itemize}
+
+Two things were different from the local run. After an order is sent, the orders screen in the app says No order planned, because it only lists planned orders. The sent date and the expiry date can only be read through the API. In the first run of the collections two checks failed, because the script had put a value in the wrong kind of Postman variable. The requests themselves got the expected answers, and both checks passed when they were run again with the value in the right place.
+
+FR-02, FR-05, FR-06, FR-19, NFR-03, NFR-04 and NFR-07 were not run on the server. They need test data put directly into the database, or a container that is stopped or restarted. On the server that means changing the production database by hand and taking the system down, and FR-05 also needs the list of planned orders to be empty first. Marking an order as sent (FR-06) was done on the server as part of FR-04, but not with the test data and the extra checks of the FR-06 test. The results of these tests are from the local run.
 
 \section{Functional Requirements}
 This section tests the must-have functional requirements in appendix 1.2, which are FR-01--06 and FR-19. Each test is a scenario that is run step by step against the system in the test environment above. The actual result and the verdict are filled in when the test is run. The should-have and could-have requirements get tests when they are planned into a sprint.

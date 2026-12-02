@@ -77,6 +77,16 @@ while IFS= read -r tex; do
   index+=("$num|$target")
 done < <(find "$DOCS/appendices" -name '*.tex' -not -path '*/build/*' | sort)
 
+form="$DOCS/appendices/process/08-team/03-ai-declaration-au-form.pdf"
+form_target="appendices/process/08-team/8.3-ai-declaration.pdf"
+if [[ -f "$form" ]]; then
+  mkdir -p "$OUT/$(dirname "$form_target")"
+  cp "$form" "$OUT/$form_target"
+  index+=("8.3|$form_target")
+else
+  failed+=("8.3 ai-declaration (export 03-ai-declaration-au-form.docx to PDF)")
+fi
+
 {
   echo "PrepMeUp - hand-in, SW4PRJ4 group 3"
   echo "Built $(date '+%Y-%m-%d %H:%M') from commit $(git -C "$DOCS" rev-parse --short HEAD 2>/dev/null || echo unknown)"

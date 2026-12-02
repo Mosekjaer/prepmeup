@@ -1,5 +1,6 @@
 \chapter{System Architecture}\label{ch:architecture}
 
+The requirements say what the system must do, but not which parts it consists of.
 This chapter describes how PrepMeUp is built, from the outside and in. We start with
 the system and its surroundings, then the analysis behind the main choices, and
 finally the structure that came out of it: the containers, the code, the interfaces,
@@ -91,6 +92,34 @@ So the risks are handled in the structure and not in each endpoint. Because the 
 is the only way in to the data, a rule for errors or for access only has to be written
 once.
 
+\autoref{tab:tech-stack} lists the rest of the technology stack. Most of it follows
+from the course or from the three choices above, so the reasons are short.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}p{2.6cm} p{4.2cm} p{7.4cm}@{}}
+        \hline
+        Area & Technology & Reason \\
+        \hline
+        Customer app & Expo with React Native, TypeScript and Expo Router & One code base for Android and, later, the web (FR-16). Expo builds the app without a local Android setup \\
+        Admin panel & React with Vite, TypeScript and React Router & Runs in the browser, which is all an administrator needs. Shares TypeScript and the API client with the customer app \\
+        Login in the apps & expo-auth-session and react-oidc-context & Standard OpenID Connect libraries for the Authorization Code flow with PKCE \\
+        Web API & ASP.NET Core on .NET 10 & The backend framework of the course. Validates the tokens with the built-in JWT bearer handler \\
+        Data access & EF Core with code-first migrations & The schema follows the entities in code, and every change to it is a migration in Git \\
+        Database & SQL Server in Docker & Works with EF Core and runs in the same compose file as the rest \\
+        API contract & OpenAPI and NSwag & The TypeScript client is generated from the C\# code, so the apps cannot drift from the API \\
+        Backend tests & NUnit, NSubstitute, WebApplicationFactory and SQLite in memory & Unit tests with fakes, and integration tests that start the whole API without a database server \\
+        Client tests & Vitest & Fast tests in TypeScript for both apps from the same workspace \\
+        Identity provider & Keycloak with PostgreSQL & See \autoref{tab:arch-choices} \\
+        Hosting & Docker Compose, Coolify and Cloudflare & See \autoref{tab:arch-choices}. Traffic from the internet goes through Cloudflare to Coolify's proxy (\autoref{sec:arch-deployment}) \\
+        CI & GitHub Actions & Builds and tests every pull request and deploys the main branch \\
+        \hline
+    \end{tabular}
+    \caption{The technology stack of PrepMeUp.}
+    \label{tab:tech-stack}
+\end{table}
+
 \section{System Structure and Interfaces}\label{sec:arch-structure}
 
 This section shows the architecture that came out of the analysis: the containers, the
@@ -120,7 +149,8 @@ Keycloak on its own and sends the token with every call to the Web API.
 \drawiofig[\linewidth]{package-diagram}{Package diagram of the backend, the clients and the tests.}{fig:package-diagram}
 
 The backend has the four layers from \autoref{sec:arch-choices}. The Api project
-receives the requests and uses Application, and Application uses Domain. Infrastructure
+receives the requests and uses Application, and Application uses Domain. The contracts
+in Api also map to and from Domain types, which Api reaches through Application. Infrastructure
 implements the interfaces from Application and uses Domain. Api only knows about
 Infrastructure at startup, where the implementations are registered for dependency
 injection. Domain refers to nothing, so the compiler stops anybody from using EF Core in
@@ -144,6 +174,10 @@ The apps do not have hand-written code for calling the API. They use a TypeScrip
 that NSwag generates from the OpenAPI document, so we only write the contract once, in
 C\#. If the API changes in a way that breaks an app, the TypeScript compiler fails in CI
 before a user finds out. Appendix 3.2 describes the chain from the C\# code to the apps.
+
+The generated client is its own package in the npm workspace, and both apps use it. It
+is the only code the two apps share. Each app gives it a function that returns the
+current token, so the client adds the token to every call without knowing about Keycloak.
 
 \autoref{tab:endpoints} shows the endpoints the API has today.
 
@@ -220,9 +254,9 @@ the Authorization Code flow with PKCE. Appendix 3.1 shows the messages between t
 user, the app and Keycloak as a sequence diagram.
 
 \autoref{fig:login-flowchart} shows the steps and the checks in the app and in
-Keycloak. Appendix 3.1 and 4.1 go through the flow in detail.
+Keycloak. Appendix 4.1 goes through each numbered step in detail.
 
-\drawiofig[0.82\linewidth]{keycloak-login-flowchart-detailed}{Login with Keycloak for the customer app and the admin panel. The red boxes are where the login stops, and the green boxes with a thick frame are where it succeeds.}{fig:login-flowchart}
+\drawiofig[\linewidth]{keycloak-login-flowchart}{Login with Keycloak for the customer app and the admin panel. The numbers match the steps in Appendix 4.1.}{fig:login-flowchart}
 
 The user types the password on Keycloak's own page, so the apps and the API never see
 it. The app checks that the answer from Keycloak belongs to its own request, and

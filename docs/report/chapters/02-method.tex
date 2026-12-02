@@ -1,22 +1,31 @@
 \chapter{Development Process and Method}\label{ch:method}
 
+The introduction ended with a problem statement, but not with how we would work to answer it.
 The project follows Scrum \cite{schwaber-scrum-guide-2016} in two-week sprints. In
 this chapter we describe the project model, where we deviate from the Scrum Guide,
-how we measure progress, the methods we use to develop and deploy, how we handle risks
-and how we use AI. The
+how we measure progress, the methods we use to develop and deploy and how we handle
+risks. The
 practical rules are in Appendix 7.1, and the decisions are logged with dates in
 Appendix 7.2.
 
 \section{Development Process}\label{sec:method-process}
 
-The project model is Scrum. The domain was new to us, and we expected the requirements
-to change along the way, as they did (\autoref{sec:disc-requirements}), so we wanted short iterations, where each sprint ends with
-a working part of the system that we can show and adjust. The work products follow
-the V-model in the reading guide: requirements, architecture, design and
+The project model is Scrum. We used a smaller version of Scrum last semester, and this
+project is an extension of it. Emergency preparedness, which the product is about, was
+new to us, and we expected the requirements to change along the way, as they did (\autoref{sec:disc-requirements}). We therefore wanted short iterations, where each sprint ends with
+a working part of the system that we can review and adjust. The report is organised after
+the V-model: requirements, architecture, design and
 implementation on the way down, and module test, integration test and acceptance test
-on the way up. In each sprint we go a bit further down and back up the V for the
-requirements in that sprint, instead of finishing one level for the whole system
-before the next.
+on the way up. We do not finish one level for the whole system before the next.
+Instead, each sprint takes the requirements in that sprint down and back up the V.
+
+Before the first sprint, from 2 to 16 September, we wrote the project thesis and the
+first version of the requirements specification (Appendix 1.1 and 1.2). Much of that
+time went to deciding the scope of the product. We chose packages with fixed contents
+instead of letting the customer swap single items, and after a review by another group
+on 16 September we added a clear line between what belongs in version 1.0 and what
+does not. The sprints therefore started from a product that was small enough to build,
+with the boundaries written down.
 
 \subsection{Roles}\label{sec:method-roles}
 
@@ -32,25 +41,83 @@ need. The idea came as advice from a previous exam.
 The downside of the deviation is that no single person settles a disagreement about
 priority. The MoSCoW priorities in the requirements specification (Appendix 1.2) are
 therefore the tie-breaker: a MUST requirement goes before a SHOULD, and a task that
-does not trace to a requirement has to be argued for.
+does not trace to a requirement has to be argued for and documented.
+
+\subsection{Work Distribution}\label{sec:method-work}
+
+\autoref{tab:work-distribution} shows who has worked on which parts of the project.
+A cross means that the person has done a substantial part of the work in the area.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}l *{8}{c}@{}}
+        \hline
+        Area & ADH & AKD & FMSP & IDH & IF & MW & MR & OJS \\
+        \hline
+        Requirements & & & & & & & & \\
+        Architecture & & & & & & & & \\
+        Backend & & & & & & & & \\
+        Customer app & & & & & & & & \\
+        Admin panel & & & & & & & & \\
+        Login with Keycloak & & & & & & & & \\
+        Deployment and CI & & & & & & & & \\
+        Tests & & & & & & & & \\
+        Acceptance test & & & & & & & & \\
+        Report & & & & & & & & \\
+        Scrum Master and process & & & & & & & & \\
+        \hline
+    \end{tabular}
+    \caption[Work distribution]{Work distribution. The initials refer to the authors on the title page. \beforehandin{fill in the table}}
+    \label{tab:work-distribution}
+\end{table}
 
 \subsection{Sprints}\label{sec:method-sprints}
 
-A sprint runs from a Wednesday to the Tuesday two weeks later. Four sprints
-deviate: sprint 2 was one week, so it could end with a demo, sprint 3 was three
-weeks, because the autumn break falls in the middle of it, sprint 4 is one week, and
-sprint 7 is the last days before the hand-in. Sprint 1 ran from 16 to 29 September,
-and sprint 7 ends when the report is handed in on 11 December. A sprint starts with sprint planning, where we pick the tasks
-for the sprint and write a sprint goal, and ends with a sprint review and a retrospective.
-Sprint 7 is the exception, because it ends with the hand-in.
-The sprint goal is one sentence that names the requirements the sprint delivers, so
-the tasks in a sprint belong together \cite[p.~10]{schwaber-scrum-guide-2016}. The
+A sprint runs from a Wednesday to the Tuesday two weeks later. Some sprints deviate,
+because of a demo, the autumn break or the hand-in. Wednesday is also the day we
+work together for a full day, so the sprint changes on the day with the most time for
+it. On that day we hold the sprint review and the retrospective for the sprint that
+ended, and the sprint planning for the next, where we pick the tasks and write a
+sprint goal. Sprint 7 is the exception, because it ends with the hand-in.
+Each sprint has a sprint goal that names the requirements that the sprint delivers.
+The goal gives the tasks in the sprint a common purpose
+\cite[p.~10]{schwaber-scrum-guide-2016}. The
 last two sprints are set aside for the full acceptance test and the report.
+\autoref{tab:sprint-goals} shows the sprint goals with the story points we committed
+to and finished. Appendix 7.2 has the full numbers.
+
+We only work together on Wednesdays, so we hold no daily stand-up, and we meet the
+supervisor about once a month. The retrospective asks what went well,
+what went badly and what we change. It led to a demo at every sprint review (30/9),
+tests written before the code from sprint 3 (7/10), and each person moving their own
+tasks on the board (28/10).
+
+\pgfplotstableread[col sep=comma]{assets/data/sprint-velocity.csv}\sprinttable
+\newcommand{\sprintcell}[2]{\pgfplotstablegetelem{#1}{#2}\of\sprinttable\pgfplotsretval}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}l l p{8.4cm} r r@{}}
+        \hline
+        Sprint & Period & Sprint goal & Committed & Done \\
+        \hline
+        1 & 16/9 -- 29/9 & No sprint goal. A first endpoint with a database, the first screens, unit tests and a pipeline & \sprintcell{0}{committed} & \sprintcell{0}{done} \\
+        2 & 30/9 -- 6/10 & Finish sprint 1, an E/R diagram and a UI mock-up & \sprintcell{1}{committed} & \sprintcell{1}{done} \\
+        3 & 7/10 -- 27/10 & Onboarding and the whole Keycloak flow with roles and admin login & \sprintcell{2}{committed} & \sprintcell{2}{done} \\
+        4 & 28/10 -- 3/11 & Finish sprint 3 and bring the report up to date with the code & \sprintcell{3}{committed} & \sprintcell{3}{done} \\
+        5 & 4/11 -- 17/11 & Sign-up with a first order, the next order before expiry, and dispatch (FR-01 to FR-06, FR-19) & \sprintcell{4}{committed} & \sprintcell{4}{done} \\
+        6 & 18/11 -- 1/12 & The whole acceptance test on the deployed system, fix what it finds, and chapters 5 to 9 of the report & \sprintcell{5}{committed} & \sprintcell{5}{done} \\
+        7 & 2/12 -- 11/12 & Read and correct the report, finish chapter 6, and hand in & \sprintcell{6}{committed} & \sprintcell{6}{done} \\
+        \hline
+    \end{tabular}
+    \caption[Sprint goals and story points per sprint]{Sprint goals and story points per sprint. The points are read from the same data as \autoref{fig:burnup}. \beforehandin{add the done points for sprint 7 to sprint-velocity.csv}}
+    \label{tab:sprint-goals}
+\end{table}
 
 \subsection{Product Backlog and Board}\label{sec:method-backlog}
 
-The backlog lives in a self-hosted Kaneo instance, which replaced Notion on
-9 September. Kaneo is an open-source alternative to Trello. It has what we need, a
+The backlog lives in a self-hosted Kaneo instance. Kaneo is an open-source alternative to Trello. It has what we need, a
 backlog, a board, labels and due dates, without the extra fields and configuration of
 larger tools such as Jira, so the board stays easy to read for everyone in the group.
 Kaneo's Backlog view is the product backlog, and the board with the columns
@@ -65,6 +132,18 @@ Guide calls an item ready when it can be done within one sprint
 labels follow the grouping of the user stories in the requirements specification, so
 every task can be traced back to a requirement.
 
+The definition of done has two levels. The first is the same for every task and is
+written in Appendix 7.1. A task is done when the build and all tests are green, the
+change is merged to the main branch through a pull request with green CI and one
+review, the Kaneo task is linked in the pull request, and the person who made the
+change can explain it. The second level is written on each task when it is
+created, and says what has to be true for that task, for example that it has been
+shown at the sprint review. When the pull request is merged, the task moves to
+\emph{In Review}, and it only moves to \emph{Done} when the group has approved it,
+after the demo if the task requires one. The definition is not fixed. We asked at a
+retrospective whether it should be adjusted, and when a part of a task is moved to a
+new task, the line about it moves along.
+
 \autoref{fig:sprint-flow} shows the way a task takes through a sprint. A task that is
 not done at the sprint review keeps its sprint label and gets the next one as well, so
 spillover is visible on the board.
@@ -78,9 +157,10 @@ Tasks are estimated in story points with planning poker, on the scale 0, \texton
 Scrum Guide prescribes, the people who do the work make the estimate
 \cite[p.~14]{schwaber-scrum-guide-2016}.
 
-At sprint planning we note the points committed to the sprint, and at the sprint
-review the points done. Together with the size of the whole backlog, the numbers are
-kept in one table (Appendix 7.2), which Figure~\ref{fig:burnup} is drawn from. The
+At sprint planning we write down how many points we commit to, and at the sprint
+review how many we have finished. We also write down the size of the whole backlog.
+The numbers are kept in one table (Appendix 7.2), and Figure~\ref{fig:burnup} is drawn
+from it. The
 Scrum Guide mentions both burn-down and burn-up charts as ways to forecast progress
 \cite[p.~14]{schwaber-scrum-guide-2016}. We use a burn-up chart. Most of the backlog
 was not estimated when the project started, so the total will grow. A burn-down chart
@@ -133,11 +213,27 @@ MoSCoW, and the non-functional requirements are sorted by FURPS+
 (\autoref{ch:requirements}). We model the system with UML and the C4 model, and all
 diagrams in the report are made in draw.io from files in the repository.
 
-The code is in one Git repository. We use GitHub Flow: every change is made on a
+Everything in the project is kept in one Git repository: the backend, the two apps, the
+tests, and the report with its appendices. The report and the appendices are written in
+LaTeX in their own folder, and each appendix is a document of its own that can be built
+separately. They share one list of references, one folder of draw.io diagrams and one
+folder of data, so a diagram or a number is only kept in one place, and both the report
+and the appendices are built from it. One command builds the report and all appendices
+into the folder we hand in.
+
+We use GitHub Flow: every change is made on a
 short-lived branch and merged to the main branch through a pull request
 \cite{chacon-github-flow-2011}. A pull request is only merged when the build and all
 tests pass in CI and another group member has reviewed it. The rules in Domain are
-covered by unit tests, and the levels we test on are described in Appendix 5.3.
+covered by unit tests, and the levels we test on are described in Appendix 5.3. We aim
+to write the tests for these rules before the code (test-driven development), because
+the rules for expiry and next orders are precise and a failing test makes us state them
+before we implement them. Test design is also a learning goal in the course, so the
+group approves the test cases before they are written. We have not always managed it
+(\autoref{sec:disc-process}).
+The development guidelines in Appendix 7.1 fix the rest: branch names and commit
+messages follow Conventional Commits and are checked by a Git hook, code and the report
+are in English, and secrets only come from environment variables.
 
 \subsection{Deployment Strategy}\label{sec:method-deployment}
 
@@ -168,63 +264,24 @@ consequence, and the product of the two decides how soon we act. A risk with a
 product of 9 or more gets a measure straight away, and the rest are assessed. The
 list has three kinds of risk: how we work, the requirements, and the technical
 choices. We go through it at every sprint planning, raise a risk that has happened,
-and add new ones.
+and add new ones. \autoref{tab:risk-matrix} places the risks by probability and
+consequence. The risks are described in Appendix 2.3.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}r|*{3}{>{\centering\arraybackslash}p{2.6cm}|}@{}}
+        \multicolumn{1}{c}{} & \multicolumn{1}{c}{Probability 1} & \multicolumn{1}{c}{Probability 2} & \multicolumn{1}{c}{Probability 3} \\
+        \cline{2-4}
+        Consequence 10 & T3 & W3, W5 & W1, W2 \\
+        \cline{2-4}
+        Consequence 3 & R3, R4, T5 & R1, R2, T4 & W4, T1, T2 \\
+        \cline{2-4}
+    \end{tabular}
+    \caption{Risk matrix from Appendix 2.3. W is how we work, R the requirements and T the technical risks.}
+    \label{tab:risk-matrix}
+\end{table}
 
 The risk list and the MoSCoW priorities in the requirements specification are used
 together when we plan a sprint. MoSCoW says what the product needs most, and the
 risk list says what could stop us from delivering it. How that worked in practice is discussed in
 \autoref{sec:disc-process}.
-
-\section{Use of AI}\label{sec:method-ai}
-
-We use AI tools in the project, mainly Claude Code and Antigravity. This section
-describes how, using the four competencies in the Framework for AI Fluency:
-delegation, description, discernment and diligence
-\cite{dakan-feller-ai-fluency}. The supervisor set the frame at the first meeting on
-15/9. AI is fine to use, as long as we understand everything we hand in.
-
-\subsection{Delegation}
-
-We let AI do work where we already know what the result should look like, and keep
-the work that is a learning goal for ourselves. Four agents look at the code for the
-layer rules, the API, test design and security. They can only read the code and report
-what they find, and the person who owns the code fixes it, so they can explain the fix
-at the exam. Test
-design is a learning goal in software testing, so it is split in two. An agent
-suggests the test cases and argues for them, and only after a person has approved the
-list are the tests written.
-
-The same goes for the board. AI may read, comment on and create tasks, and it moves
-and estimates tasks when a group member asks. It never assigns or deletes tasks, and
-which tasks go into a sprint is decided by the group, because planning the sprint is
-part of what we have to learn. AI also drafts text for the appendices and the report when a group
-member asks for it.
-
-\subsection{Description}
-
-The rules for the project are written down once, in a rules file in the repository,
-and every AI tool reads the same file. It has the layer rules, the language rules,
-the rules for sources and the definition of done, so we do not have to repeat them in
-every prompt. Tasks that we do often, such as adding a feature through all the
-layers, writing tests first or opening a pull request, are written as fixed workflows
-the tool follows step by step. For a larger task we can ask for a plan first, which a
-person reads before any code is written. When we correct the AI, the correction is written down as
-a rule in a lessons file in the repository, so the same mistake is not made again.
-
-\subsection{Discernment}
-
-Everything the AI makes goes through the same checks as our own work. A change is
-merged through a pull request, and only when the build and the tests pass in CI and
-another group member has reviewed it. When AI suggests code, it has to say which part
-of the course material the pattern comes from, or say that it is not in the course.
-Sources in the report are checked by opening them, because a source that looks right
-is not always there.
-
-\subsection{Diligence}
-
-The person who commits a change has to be able to explain it, also at the exam. Two
-of our workflows quiz a group member on their own commits and on the project, so we
-can practise that. Passwords and keys are never in a file the AI can read. They come
-from environment variables, and Claude Code is set up so it cannot open the files
-where they are kept. We declare our use of AI in the AI declaration in Appendix 8.3, which
-we fill in ourselves.

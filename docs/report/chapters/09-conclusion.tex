@@ -15,9 +15,23 @@ customer never has to look at a date.
 
 The seven must-have requirements and the eleven non-functional requirements all
 passed the acceptance test, and the parts that depend on the server were tested on
-the deployed system. The backend is split into four layers, so the rules for expiry
-and the next order are tested without a database. That choice held when the
-requirements changed.
+the deployed system. The three sub-questions from \autoref{sec:problem-statement}
+are answered as follows.
+
+\begin{enumerate}
+    \item The next order is created by a background service that looks for due
+    subscriptions every five minutes. A subscription with an order waiting to be sent is
+    never due, so the next order is only created once, and a check that is missed is
+    caught by the next one.
+    \item The rules for expiry and the next order are in Domain, which refers to nothing.
+    They are tested without a database, and the same rule is used in the database query,
+    so the query and the tests cannot disagree.
+    \item Both kinds of users log in at Keycloak, and the apps never see a password. The
+    API finds the customer from the token and never takes a customer id, so a customer
+    can only reach their own data (NFR-09).
+\end{enumerate}
+
+The four layers held when the requirements changed.
 
 The answer is only shown in software. No goods are sent, the customer is not told
 about the next order, and no household outside the group has tried the system. We

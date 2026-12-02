@@ -1,4 +1,32 @@
 \clearpage
+\begin{otherlanguage}{danish}
+{\hspace{-5.5mm}\Large Resumé}
+
+Beredskabsstyrelsen anbefaler, at alle husstande kan klare sig selv i tre døgn, men kun
+omkring en tredjedel af husstandene svarer, at de følger rådet. Rapporten undersøger,
+hvordan en abonnementsservice kan give en kunde et nødlager, der følger anbefalingen,
+og holde det inden for holdbarheden, uden at kunden selv skal holde øje med
+udløbsdatoer eller huske at bestille igen.
+
+Vi har udviklet PrepMeUp i en gruppe af softwareteknologistuderende på Aarhus
+Universitet. Vi arbejdede med Scrum i sprints på for det meste to uger, skrev kravene
+som user stories og prioriterede dem med MoSCoW. Systemet består af en kunde-app til
+Android, et admin-panel i browseren og et Web API i fire lag med en database, og
+brugerne logger ind gennem Keycloak. Systemet er testet med unittests,
+integrationstests og en accepttest.
+
+Version 1.0 lader en kunde tilmelde sig og vælge et antal voksen- og børnepakker med
+fast indhold. Når en administrator markerer en ordre som sendt, får den en udløbsdato
+ét år senere, og systemet planlægger den næste ordre 14 dage før den dato. Alle syv
+must-have-krav og alle elleve ikke-funktionelle krav bestod accepttesten.
+
+Vi konkluderer, at den løkke, der holder lageret inden for holdbarheden, kan bygges og
+virker som specificeret. Leverandøren er simuleret, og systemet er ikke afprøvet af
+rigtige husstande, så det er endnu ikke vist, at det fjerner de barrierer, der holder
+husstande fra at have et nødlager. De næste skridt er notifikationer, ændring af en
+ordre og betaling.
+\end{otherlanguage}
+\clearpage
 {\hspace{-5.5mm}\Large Abstract}
 
 The Danish Emergency Management Agency recommends that every household can manage on

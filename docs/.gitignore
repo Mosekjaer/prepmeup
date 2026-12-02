@@ -38,6 +38,8 @@ _minted*
 # Compiled PDFs are build output. assets/drawio/*.pdf is rebuilt
 # automatically by the drawio rule in latexmkrc.
 *.pdf
+# The AU AI declaration form is filled in by hand in Word and exported to PDF
+!appendices/process/08-team/03-ai-declaration-au-form.pdf
 
 # DrawIO temp files
 *.drawio.bkp

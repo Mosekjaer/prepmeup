@@ -70,4 +70,6 @@ Rapportens brødtekst fra `report/chapters/01-introduction.tex` til og med `09-c
 
 ## AI-deklaration
 
-`appendices/process/08-team/03-ai-declaration.tex` udfyldes **i hånden** før aflevering og **skal** med som bilag, når AI er brugt i projektet. Claude skriver den ikke.
+Bilag 8.3 er AU's officielle skema, `appendices/process/08-team/03-ai-declaration-au-form.docx`. Det udfyldes **i hånden** i Word før aflevering og **skal** med som bilag, når AI er brugt i projektet. Claude skriver det ikke. Der er ingen `.tex`-version.
+
+Eksportér skemaet til `appendices/process/08-team/03-ai-declaration-au-form.pdf` og commit den. `hand-in.sh` kopierer PDF'en til `build/hand-in/` som bilag 8.3 og melder en fejl, hvis den mangler. Eksportér igen, hver gang `.docx`-filen ændres.

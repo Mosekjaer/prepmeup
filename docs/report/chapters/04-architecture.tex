@@ -144,10 +144,8 @@ the Authorization Code flow with PKCE, as \autoref{fig:login-sequence} shows.
 
 \drawiofig[0.7\linewidth]{keycloak-login_sequence_diagram}{System sequence diagram of the login. The user types the password at Keycloak, and the app gets a token in return.}{fig:login-sequence}
 
-\autoref{fig:login-flowchart} shows the steps and the checks in the app and in
-Keycloak. Appendix 3.1 and 4.1 go through the flow in detail.
-
-\drawiofig[0.82\linewidth]{keycloak-login-flowchart-detailed}{Login with Keycloak for the customer app and the admin panel. The red boxes are where the login stops, and the green boxes with a thick frame are where it succeeds.}{fig:login-flowchart}
+Appendix 3.1 and 4.1 go through the steps and the checks in the app and in Keycloak in
+detail.
 
 The user types the password on Keycloak's own page, so the apps and the API never see
 it. The app checks that the answer from Keycloak belongs to its own request, and

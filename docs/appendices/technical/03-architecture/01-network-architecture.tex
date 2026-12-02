@@ -21,6 +21,7 @@
   1.5 & 04-11-2026 & Group 3 & Local and production setup moved to appendix 7.3, session lengths and token validation corrected \\
   1.6 & 11-11-2026 & Group 3 & A token without a user id gives 401 \\
   1.7 & 28-11-2026 & Group 3 & How the API fetches the keys in production \\
+  1.8 & 02-12-2026 & Group 3 & What was checked, updated after the acceptance test. Sequence diagram of the login moved here from the report \\
 \end{versionhistory}
 
 \section{Overview}
@@ -49,6 +50,10 @@ The numbers below match the arrows in the figure.
 
 \paragraph{8. Check the token and answer.} The API checks the token on its own: the signature, who issued it, that it is meant for our API, and that it has not expired \cite{ietf-rfc7519-jwt}. It then reads the user's roles from the token. A missing or invalid token gives 401. So does a valid token without a user id, because the API cannot tell who the user is. A valid token without the admin role gives 403 on admin endpoints.
 
+Figure~\ref{fig:login-sequence} shows the same login as a sequence diagram, with the user, the app and Keycloak.
+
+\drawiofig[0.7\linewidth]{keycloak-login_sequence_diagram}{Sequence diagram of the login. The user types the password at Keycloak, and the app gets a token in return.}{fig:login-sequence}
+
 So the password only travels between the user and Keycloak, and the API only ever sees the token. This is what the supervisor asked us to show at the meeting on 6/10.
 
 \subsection{Customer App and Admin Panel}
@@ -59,7 +64,11 @@ Both clients renew the access token in the background with a refresh token, so t
 The app's address scheme is just the word prepmeup. The standard for native apps says the scheme should be a reversed domain name that we own \cite[sec.~7.1]{ietf-rfc8252-native-apps}. With a plain word, another app could register the same scheme and receive the code. PKCE stops that app from using the code \cite[sec.~8.1]{ietf-rfc8252-native-apps}, but we should still change the scheme.
 
 \subsection{What Was Checked}
-We checked the first half of the flow in the browser against the local stack. The request to the login page asked for a code with an S256 challenge, and the redirect back carried the code and the state. The token request and the API call in the figure are drawn from the client code and the API's setup, and have not been checked in the browser's developer tools yet. For the admin panel we have also seen the end of the flow in the API's log, when the panel ran as a container on the local stack. An admin got 200 on the admin ping, and a customer got 403.
+We first checked the first half of the flow in the browser against the local stack. The request to the login page asked for a code with an S256 challenge, and the redirect back carried the code and the state.
+
+The whole flow has since been checked in the acceptance test (appendix 6.1). On 29/11 a new customer registered and signed in in the app installed from the latest EAS build, against the deployed system, and the app could then call the API with the token. The administrator signed in to the admin panel in a browser and saw the orders to send, and a customer who signed in to the admin panel was told that the account has no access. The tests of NFR-10 and NFR-11 showed that the admin endpoints answer 403 to a customer's token, and that a request without a valid token gets 401.
+
+We have not looked at the token request itself in the browser's developer tools. The steps in the figure are drawn from the client code and the API's setup, but the acceptance test shows that they work together.
 
 \section{Token Validation}
 The browser and the phone reach Keycloak on a public address, but the API reaches it on an internal address inside the Docker network. In the local setup these are port 8082 on localhost and the service name keycloak on port 8080. The token says it was issued by the public address, so the API is configured with two addresses. The first is the public address, which must match the issuer in the token. The second is the internal address, where the API fetches Keycloak's configuration and signing keys.

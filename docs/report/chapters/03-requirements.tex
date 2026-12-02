@@ -12,8 +12,8 @@ Here we only show an overview and the requirements that matter most.
 \autoref{fig:actor-context} shows the actors around PrepMeUp. PrepMeUp has two kinds of users. The \emph{customer} is a person who wants an
 emergency stock at home. The customer signs up for a subscription in the customer
 app, composes the orders and receives them. The \emph{administrator} is an employee of
-PrepMeUp. The administrator maintains the package types the customers choose from and
-sends the orders. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
+PrepMeUp. The administrator sees the planned orders and marks them as sent.
+\autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
 moves between the users and the system.
 
 \drawiofig[\linewidth]{actor-context}{Actor-context diagram of PrepMeUp. The customer and the administrator use the system, and the identity provider is a system that PrepMeUp uses.}{fig:actor-context}
@@ -230,9 +230,11 @@ package types into a new order before the previous one expires.
 A customer lives at one address and has at most one subscription, and the subscription
 schedules the orders. An order contains one or more packages. Each package is
 described by a package type, for example an adult package or a child package, and the
-administrator maintains the package types and sends the orders. A package type lists
+administrator marks the orders as sent. The package types are the two default types,
+and the administrator cannot change them in version 1.0. A package type lists
 its contents, which are items with a quantity. An item is either food or equipment, so
-a flashlight is offered in the same way as food and water.
+a flashlight could be offered in the same way as food and water, although version 1.0
+has no equipment packages.
 
 An order's status is not stored. It follows from whether the order has a sent date, so
 an order is either planned or sent. The expiry date is stored on the order. It is one

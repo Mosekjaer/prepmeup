@@ -2,21 +2,21 @@
 
 The project follows Scrum \cite{schwaber-scrum-guide-2016} in two-week sprints. In
 this chapter we describe the project model, where we deviate from the Scrum Guide,
-how we measure progress, the methods we use to develop and deploy, how we handle risks
-and how we use AI. The
+how we measure progress, the methods we use to develop and deploy and how we handle
+risks. The
 practical rules are in Appendix 7.1, and the decisions are logged with dates in
 Appendix 7.2.
 
 \section{Development Process}\label{sec:method-process}
 
-The project model is Scrum. The domain was new to us, and we expected the requirements
-to change along the way, as they did (\autoref{sec:disc-requirements}), so we wanted short iterations, where each sprint ends with
-a working part of the system that we can show and adjust. The work products follow
-the V-model in the reading guide: requirements, architecture, design and
+The project model is Scrum. We used a smaller version of Scrum last semester, and this
+project is an extension of it. Emergency preparedness, which the product is about, was
+new to us, and we expected the requirements to change along the way, as they did (\autoref{sec:disc-requirements}). We therefore wanted short iterations, where each sprint ends with
+a working part of the system that we can review and adjust. The report is organised after
+the V-model: requirements, architecture, design and
 implementation on the way down, and module test, integration test and acceptance test
-on the way up. In each sprint we go a bit further down and back up the V for the
-requirements in that sprint, instead of finishing one level for the whole system
-before the next.
+on the way up. We do not finish one level for the whole system before the next.
+Instead, each sprint takes the requirements in that sprint down and back up the V.
 
 \subsection{Roles}\label{sec:method-roles}
 
@@ -32,25 +32,24 @@ need. The idea came as advice from a previous exam.
 The downside of the deviation is that no single person settles a disagreement about
 priority. The MoSCoW priorities in the requirements specification (Appendix 1.2) are
 therefore the tie-breaker: a MUST requirement goes before a SHOULD, and a task that
-does not trace to a requirement has to be argued for.
+does not trace to a requirement has to be argued for and documented.
 
 \subsection{Sprints}\label{sec:method-sprints}
 
-A sprint runs from a Wednesday to the Tuesday two weeks later. Four sprints
-deviate: sprint 2 was one week, so it could end with a demo, sprint 3 was three
-weeks, because the autumn break falls in the middle of it, sprint 4 is one week, and
-sprint 7 is the last days before the hand-in. Sprint 1 ran from 16 to 29 September,
-and sprint 7 ends when the report is handed in on 11 December. A sprint starts with sprint planning, where we pick the tasks
-for the sprint and write a sprint goal, and ends with a sprint review and a retrospective.
-Sprint 7 is the exception, because it ends with the hand-in.
-The sprint goal is one sentence that names the requirements the sprint delivers, so
-the tasks in a sprint belong together \cite[p.~10]{schwaber-scrum-guide-2016}. The
+A sprint runs from a Wednesday to the Tuesday two weeks later. Some sprints deviate,
+because of a demo, the autumn break or the hand-in. Wednesday is also the day we
+work together for a full day, so the sprint changes on the day with the most time for
+it. On that day we hold the sprint review and the retrospective for the sprint that
+ended, and the sprint planning for the next, where we pick the tasks and write a
+sprint goal. Sprint 7 is the exception, because it ends with the hand-in.
+Each sprint has a sprint goal that names the requirements that the sprint delivers.
+The goal gives the tasks in the sprint a common purpose
+\cite[p.~10]{schwaber-scrum-guide-2016}. The
 last two sprints are set aside for the full acceptance test and the report.
 
 \subsection{Product Backlog and Board}\label{sec:method-backlog}
 
-The backlog lives in a self-hosted Kaneo instance, which replaced Notion on
-9 September. Kaneo is an open-source alternative to Trello. It has what we need, a
+The backlog lives in a self-hosted Kaneo instance. Kaneo is an open-source alternative to Trello. It has what we need, a
 backlog, a board, labels and due dates, without the extra fields and configuration of
 larger tools such as Jira, so the board stays easy to read for everyone in the group.
 Kaneo's Backlog view is the product backlog, and the board with the columns
@@ -65,6 +64,18 @@ Guide calls an item ready when it can be done within one sprint
 labels follow the grouping of the user stories in the requirements specification, so
 every task can be traced back to a requirement.
 
+The definition of done has two levels. The first is the same for every task and is
+written in Appendix 7.1. A task is done when the build and all tests are green, the
+change is merged to the main branch through a pull request with green CI and one
+review, the Kaneo task is linked in the pull request, and the person who made the
+change can explain it. The second level is written on each task when it is
+created, and says what has to be true for that task, for example that it has been
+shown at the sprint review. When the pull request is merged, the task moves to
+\emph{In Review}, and it only moves to \emph{Done} when the group has approved it,
+after the demo if the task requires one. The definition is not fixed. We asked at a
+retrospective whether it should be adjusted, and when a part of a task is moved to a
+new task, the line about it moves along.
+
 \autoref{fig:sprint-flow} shows the way a task takes through a sprint. A task that is
 not done at the sprint review keeps its sprint label and gets the next one as well, so
 spillover is visible on the board.
@@ -78,9 +89,10 @@ Tasks are estimated in story points with planning poker, on the scale 0, \texton
 Scrum Guide prescribes, the people who do the work make the estimate
 \cite[p.~14]{schwaber-scrum-guide-2016}.
 
-At sprint planning we note the points committed to the sprint, and at the sprint
-review the points done. Together with the size of the whole backlog, the numbers are
-kept in one table (Appendix 7.2), which Figure~\ref{fig:burnup} is drawn from. The
+At sprint planning we write down how many points we commit to, and at the sprint
+review how many we have finished. We also write down the size of the whole backlog.
+The numbers are kept in one table (Appendix 7.2), and Figure~\ref{fig:burnup} is drawn
+from it. The
 Scrum Guide mentions both burn-down and burn-up charts as ways to forecast progress
 \cite[p.~14]{schwaber-scrum-guide-2016}. We use a burn-up chart. Most of the backlog
 was not estimated when the project started, so the total will grow. A burn-down chart
@@ -137,7 +149,12 @@ The code is in one Git repository. We use GitHub Flow: every change is made on a
 short-lived branch and merged to the main branch through a pull request
 \cite{chacon-github-flow-2011}. A pull request is only merged when the build and all
 tests pass in CI and another group member has reviewed it. The rules in Domain are
-covered by unit tests, and the levels we test on are described in Appendix 5.3.
+covered by unit tests, and the levels we test on are described in Appendix 5.3. We aim
+to write the tests for these rules before the code (test-driven development), because
+the rules for expiry and next orders are precise and a failing test makes us state them
+before we implement them. Test design is also a learning goal in the course, so the
+group approves the test cases before they are written. We have not always managed it
+(\autoref{sec:disc-process}).
 
 \subsection{Deployment Strategy}\label{sec:method-deployment}
 
@@ -174,57 +191,3 @@ The risk list and the MoSCoW priorities in the requirements specification are us
 together when we plan a sprint. MoSCoW says what the product needs most, and the
 risk list says what could stop us from delivering it. How that worked in practice is discussed in
 \autoref{sec:disc-process}.
-
-\section{Use of AI}\label{sec:method-ai}
-
-We use AI tools in the project, mainly Claude Code and Antigravity. This section
-describes how, using the four competencies in the Framework for AI Fluency:
-delegation, description, discernment and diligence
-\cite{dakan-feller-ai-fluency}. The supervisor set the frame at the first meeting on
-15/9. AI is fine to use, as long as we understand everything we hand in.
-
-\subsection{Delegation}
-
-We let AI do work where we already know what the result should look like, and keep
-the work that is a learning goal for ourselves. Four agents look at the code for the
-layer rules, the API, test design and security. They can only read the code and report
-what they find, and the person who owns the code fixes it, so they can explain the fix
-at the exam. Test
-design is a learning goal in software testing, so it is split in two. An agent
-suggests the test cases and argues for them, and only after a person has approved the
-list are the tests written.
-
-The same goes for the board. AI may read, comment on and create tasks, and it moves
-and estimates tasks when a group member asks. It never assigns or deletes tasks, and
-which tasks go into a sprint is decided by the group, because planning the sprint is
-part of what we have to learn. AI also drafts text for the appendices and the report when a group
-member asks for it.
-
-\subsection{Description}
-
-The rules for the project are written down once, in a rules file in the repository,
-and every AI tool reads the same file. It has the layer rules, the language rules,
-the rules for sources and the definition of done, so we do not have to repeat them in
-every prompt. Tasks that we do often, such as adding a feature through all the
-layers, writing tests first or opening a pull request, are written as fixed workflows
-the tool follows step by step. For a larger task we can ask for a plan first, which a
-person reads before any code is written. When we correct the AI, the correction is written down as
-a rule in a lessons file in the repository, so the same mistake is not made again.
-
-\subsection{Discernment}
-
-Everything the AI makes goes through the same checks as our own work. A change is
-merged through a pull request, and only when the build and the tests pass in CI and
-another group member has reviewed it. When AI suggests code, it has to say which part
-of the course material the pattern comes from, or say that it is not in the course.
-Sources in the report are checked by opening them, because a source that looks right
-is not always there.
-
-\subsection{Diligence}
-
-The person who commits a change has to be able to explain it, also at the exam. Two
-of our workflows quiz a group member on their own commits and on the project, so we
-can practise that. Passwords and keys are never in a file the AI can read. They come
-from environment variables, and Claude Code is set up so it cannot open the files
-where they are kept. We declare our use of AI in the AI declaration in Appendix 8.3, which
-we fill in ourselves.

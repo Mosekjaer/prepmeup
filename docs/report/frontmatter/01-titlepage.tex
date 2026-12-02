@@ -2,15 +2,16 @@
 	%	Edit titles in report/meta.sty
 	\renewcommand{\sfdefault}{phv}
 	\sffamily\color{prepgreen}
-	\raggedright
+	\centering
 
+	\includegraphics[width=1.3cm]{assets/images/ausegl_blaa.png}\\[0.3cm]
 	{\small\textsc{Aarhus University}\quad\textperiodcentered\quad Department of Electrical and Computer Engineering}
 
-	\vspace*{6.5cm}
+	\vspace{1.6cm}
 
-	{\fontsize{80}{80}\selectfont\bfseries PrepMeUp}
+	{\fontsize{72}{72}\selectfont\bfseries PrepMeUp}
 
-	\vspace{0.9cm}
+	\vspace{0.8cm}
 
 	{\Large \DocTitle}
 
@@ -18,26 +19,22 @@
 
 	{\large\color{prepgreen!70} \DocSubtitle\quad\textperiodcentered\quad Semester project report}
 
+	\vspace{1.1cm}
+
+	\includegraphics[width=0.8\linewidth]{\DocTitlePicture}
+
 	\vfill
 
-	\rule{\linewidth}{0.4pt}
+	\rule{0.8\linewidth}{0.4pt}
 
 	\vspace{0.5cm}
 
-	\begin{minipage}[t]{0.62\linewidth}
-		{\small\bfseries Authors}\\[0.25cm]
-		\small\DocAuthor
-	\end{minipage}%
-	\begin{minipage}[t]{0.38\linewidth}
-		{\small\bfseries Supervisor}\\[0.25cm]
-		\small\DocSupervisor\\[0.6cm]
-		{\small\bfseries Hand-in}\\[0.25cm]
-		\small 11 December 2026\\[0.6cm]
-		{\small\bfseries Characters}\\[0.25cm]
-		\small\DocNbrCharacters{} of 72,000
-	\end{minipage}
+	\small\DocAuthor
 
-	\vspace{1cm}
+	\vspace{0.6cm}
 
-	\includegraphics[width=1.6cm]{assets/images/ausegl_blaa.png}
+	{\bfseries Supervisor}\quad \DocSupervisor
+	\quad\textperiodcentered\quad
+	{\bfseries Hand-in}\quad 11 December 2026\\[0.15cm]
+	{\bfseries Characters}\quad \DocNbrCharacters{} of 72,000
 \end{titlepage}

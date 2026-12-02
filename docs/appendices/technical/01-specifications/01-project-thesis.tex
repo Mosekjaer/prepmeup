@@ -59,23 +59,23 @@ Figure~\ref{fig:rich-picture} shows the actors around the system and what flows 
 
 \subsection*{System Components}
 \begin{itemize}[nosep]
-  \item In the customer app, the customer signs up, composes and changes orders, and sees the subscription status and notifications.
-  \item In the administrator interface, the administrator maintains the package types and sees and sends upcoming orders. In version 1.0 the package types are created by the system, and the administrator only sees and sends orders.
-  \item The PrepMeUp system stores customers, subscriptions, orders and package types. It plans the next order before the previous one expires and notifies customers.
+  \item In the customer app, the customer signs up, subscribes their household for the prepping subscription, and sees the subscription status.
+  \item In the administrator interface, the administrator maintain the package types and sees and sends upcoming orders. In version 1.0 the package types are created by the system, and the administrator only sees and sends orders (so no maintaining of package types).
+  \item The PrepMeUp system stores customers, subscriptions, orders and package types. It automatically plans the next order \textit{before} the previous one expires and notifies customers. In version 1.0 customer doesn't receive a notification.
   \item The supplier and the payment are simulated with a product catalogue and a fake card payment. No real supplier or payment provider is connected.
 \end{itemize}
 
 \subsection*{Core Flow}
 \begin{enumerate}[nosep]
   \item The customer creates an account and signs up for a subscription.
-  \item The customer composes the order from package types. The customer chooses how many adult and child packages it contains and of which type, for example \emph{Vegetarian -- Adult}. Equipment such as a flashlight is its own package type and can be added too.
+  \item The customer composes the order from package types. The customer chooses how many adult and child packages it contains and of which type, for example \emph{Vegetarian -- Adult}. Equipment such as a flashlight is its own package type and can be added too. In version 1.0 the customer only chooses the number of standard adult and child packages, and there are no equipment packages.
   \item The administrator sends the order, and the system records the order's expiry date.
   \item Before the order expires, the system plans the next order as a copy of the previous one and notifies the customer.
   \item While the next order is planned, the customer can change it, or pause or cancel the subscription. Changing a planned order, pausing and cancelling are not part of version 1.0.
 \end{enumerate}
 
 \subsection*{Scope}
-The system covers food, water and simple equipment such as a flashlight. There is no
+The system covers food, water and simple equipment such as a flashlight. In version 1.0 the packages only contain water and food. There is no
 real grocery supplier or payment provider. Both are simulated. Medicine, other
 prescription or regulated goods, and packages made for allergies are out of scope.
 

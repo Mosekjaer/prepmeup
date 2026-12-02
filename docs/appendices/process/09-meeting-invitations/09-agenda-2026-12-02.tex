@@ -1,0 +1,53 @@
+% Standalone appendix document - compiles on its own:
+%   latexmk -pdf -outdir=build 09-agenda-2026-12-02.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[danish]{babel}
+\usepackage{../../appendix-style}
+
+\title{9.9 Dagsorden -- 02-12}
+\author{SW4PRJ4 -- Group 3}
+\date{02-12-2026}
+
+\begin{document}
+\maketitle
+
+\section*{Mødeinformation}
+
+\textbf{Dato:} 02-12-2026 (onsdag)
+
+\textbf{Tid:} 11:00
+
+\textbf{Sted:} Incuba, lokale 147
+
+\textbf{Deltagere:} Gruppe 3 (internt møde)
+
+\section*{Dagsordenspunkter}
+
+\begin{enumerate}
+    \item \textbf{Sprint review for sprint 6 (18/11 til 1/12)}
+    \begin{itemize}
+        \item Sprint goal var at køre hele accepttesten mod det deployede system, rette de fejl, den fandt, og skrive kapitel 5 til 9 i rapporten. Nåede vi det?
+        \item 10 kort venter på godkendelse i \emph{In Review}, i alt 17 point. Vi gennemgår dem og flytter dem, vi godkender, til \emph{Done}.
+        \item Accepttesten (3 point) er kun kørt lokalt for de fleste tests. På serveren er kun NFR-02, NFR-05, NFR-06 og et kort tjek af login og tilmelding kørt. Er kortet færdigt, eller mangler kørslen på produktion?
+        \item Kapitel 7 om accepttesten og referatet fra 4/11 er skrevet og sættes i \emph{In Review}.
+        \item Ikke færdigt: integrationsplanen og kapitel 6, konklusionen, samarbejdsaftalen, hullerne i referaterne, pakningen af bilagene og selve afleveringen.
+        \item Vi committede 84,5 point i sprint 6. Godkender vi alt i \emph{In Review}, er vi færdige med 53,5 point, og 31 point går videre. Går accepttesten videre, er tallene 50,5 og 34. Tallene skrives i velocity-filen.
+    \end{itemize}
+    \item \textbf{Retrospective}
+    \begin{itemize}
+        \item Hvad gik godt?
+        \item Hvad gik skidt?
+        \item Hvad gør vi anderledes i de sidste dage før afleveringen?
+    \end{itemize}
+    \item \textbf{Sprint planning for sprint 7 (2/12 til 11/12)}
+    \begin{itemize}
+        \item Sprint 7 er kun rettelser og det sidste. Der kommer ingen nye opgaver ud over dem, nærlæsningen finder.
+        \item Rapporten er delt i otte dele til nærlæsning, én til hver af os (1 point pr. del). De erstatter de tre gamle kort om gennemlæsning. Hvem tager hvilken del? Ingen læser det, de selv har skrevet mest af.
+        \item Kort, der går videre fra sprint 6, beholder label \emph{Sprint 6} og får \emph{Sprint 7} oveni.
+        \item Vi skriver et sprint goal på én sætning.
+        \item Frister: nærlæsningen er færdig mandag 7/12, rapport og bilag er pakket torsdag 10/12, og vi afleverer fredag 11/12 kl. 13.00.
+    \end{itemize}
+    \item \textbf{Eventuelt}
+\end{enumerate}
+
+\end{document}

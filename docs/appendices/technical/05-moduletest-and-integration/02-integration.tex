@@ -93,7 +93,7 @@ The sandwich is "completed" in the middle around the API controllers in the last
 \end{itemize}
 
 \subsection{Overview of the Backend Plans}
-A column shows the parts that are included at the last step of the feature.
+A column shows the parts that are included at the \textit{last} step of the feature.
 
 \begin{table}[H]
 \centering
@@ -126,7 +126,7 @@ Keycloak                         &   & X & S & S & S & S & S &   \\
 \end{table}
 
 
-\subsection{Database in the Backend Tests}
+\subsection{Mostly using SQLite in the Backend Tests}
 We use SQLite in the tests as much as possible, because:
 \begin{itemize}
   \item The tests are fast.
@@ -140,7 +140,7 @@ We use a real SQL Server only when SQLite cannot show what we need, for example 
 \label{sec:db-plan}
 
 \subsubsection{Local strategy}
-Bottom-up: first the repositories with the DbContext against SQLite, then the same parts against a real SQL Server.
+\textbf{Bottom-up}: first the repositories with the DbContext against SQLite, then the same parts against a real SQL Server.
 
 \subsubsection{Plan}
 \begin{table}[H]
@@ -180,7 +180,7 @@ So for this step, we use a real SQL Server in Docker, so we can check the constr
 This plan covers authentication and authorization in the API and the clients. The login flow against a real Keycloak is only tested manually in the final step. Onboarding is not part of this plan.
 
 \subsubsection{Local strategy}
-Sandwich: authentication and authorization are tested in isolation, from both ends.
+\textbf{Sandwich}: authentication and authorization are tested in isolation, from both ends.
 \begin{itemize}
   \item Steps 1--3: Bottom-up, from JwtBearer to the API.
   \item Steps 4--5: Top-down, from the apps to the API.
@@ -269,7 +269,7 @@ Keycloak is no longer stubbed, nor is any other component. This is the final ste
 \label{sec:items-plan}
 
 \subsubsection{Local strategy}
-Bottom-up: first the controller with the service, repository and database, then JwtBearer on top through HTTP.
+\textbf{Bottom-up}: first the controller with the service, repository and database, then JwtBearer on top through HTTP.
 
 \subsubsection{Plan}
 \begin{table}[H]
@@ -311,7 +311,7 @@ How the access token is validated is tested by the authentication and integratio
  it is only checked that the user in the token is the user whose profile is saved and read.
 
 \subsubsection{Local strategy}
-Bottom-up:
+\textbf{Bottom-up}:
 \begin{itemize}
   \item Step 1: The service is tested with the real repository and database.
   \item Step 2: Controller is added to the tests.
@@ -376,7 +376,7 @@ The test for the missing token is only a quick check that CustomerController has
 This plan tests how a logged-in customer signs up through \texttt{POST /subscription} and reads the subscription through \texttt{GET /subscription}. Token validation is covered by the authentication and authorization plan (Section~\ref{sec:auth-plan}).
 
 \subsubsection{Local strategy}
-Bottom-up: first the database, then SubscriptionService, then SubscriptionController.
+\textbf{Bottom-up}: first the database, then SubscriptionService, then SubscriptionController.
 
 \subsubsection{Rules}
 \begin{itemize}
@@ -445,7 +445,7 @@ Now the tests send HTTP requests, so SubscriptionController is T, JwtBearer is X
 This plan tests how a logged-in user reads the active package types through \texttt{GET /package-types}. The customer uses the list when choosing the order lines of a subscription, and the subscription plan (Section~\ref{sec:subscription-plan}) uses the same package types when it checks an order. Token validation is covered by the authentication and authorization plan (Section~\ref{sec:auth-plan}).
 
 \subsubsection{Local strategy}
-Bottom-up: first the repository against the database, then the controller with the service on top.
+\textbf{Bottom-up}: first the repository against the database, then the controller with the service on top.
 
 \subsubsection{Rules}
 \begin{itemize}
@@ -506,7 +506,7 @@ The last two checks look at the response itself. The ordering by item name is te
 This plan tests how an admin reads the planned orders through \texttt{GET /admin/orders/planned} (FR-05) and marks an order as sent through \texttt{POST /admin/orders/\{orderId\}/shipment} (FR-06). The rule that only a planned order can be sent is tested in the unit tests of Order and OrderService. This plan tests the connections around it. Token validation and the admin role are covered by the authentication and authorization plan (Section~\ref{sec:auth-plan}).
 
 \subsubsection{Local strategy}
-Bottom-up: first the repository against the database, then the controller.
+\textbf{Bottom-up}: first the repository against the database, then the controller.
 
 \subsubsection{Rules}
 \begin{itemize}
@@ -573,7 +573,7 @@ Two requests at the very same time are not tested through HTTP. That case is cov
 This plan tests how the system creates the next order for a subscription 14 days before its latest sent order expires (FR-19). The expiry date is set when an order is sent (FR-04). The rules for when a subscription is ready are tested in the unit tests of Subscription and SubscriptionService. This plan tests the connections around them.
 
 \subsubsection{Local strategy}
-Bottom-up: first the query against the database, then the background service.
+\textbf{Bottom-up}: first the query against the database, then the background service.
 
 \subsubsection{Rules}
 \begin{itemize}
@@ -691,7 +691,7 @@ Some user stories have no plan of their own, because all the connections they ne
 This plan follows the user stories of the customer in the epics Account, Household and Subscription: to create a profile, to choose the package types of the first order, and to sign up for the subscription. The backend of the stories is tested in the plans for onboarding (Section~\ref{sec:onboarding-plan}), package types (Section~\ref{sec:package-types-backend-plan}) and subscription (Section~\ref{sec:subscription-plan}), and the login in the authentication and authorization plan (Section~\ref{sec:auth-plan}). This plan tests the mobile app on top of them.
 
 \subsubsection{Local strategy}
-Top-down: first the screens of the mobile app with a fake api-client, then the mobile app together with the real API.
+\textbf{Top-down}: first the screens of the mobile app with a fake api-client, then the mobile app together with the real API.
 
 \subsubsection{Rules}
 \begin{itemize}
@@ -751,7 +751,7 @@ The login with a real Keycloak is already checked in step 6 of the authenticatio
 This plan follows the user stories of the administrator in the epic Dispatch: to see the orders that should be sent (FR-05) and to mark an order as sent (FR-06). The backend of the two stories is tested in the plan for admin orders (Section~\ref{sec:admin-orders-plan}), and the login in the authentication and authorization plan (Section~\ref{sec:auth-plan}). This plan tests the admin panel on top of them.
 
 \subsubsection{Local strategy}
-Top-down: first the admin panel with a fake api-client, then the admin panel together with the real API.
+\textbf{Top-down}: first the admin panel with a fake api-client, then the admin panel together with the real API.
 
 \subsubsection{Rules}
 \begin{itemize}

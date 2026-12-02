@@ -9,7 +9,7 @@ eleven non-functional requirements. The should-have and could-have requirements 
 not built, so they have no tests.
 
 A functional requirement is tested as a scenario. The tester follows the steps, and
-each step has an expected result that the actual result is held up against. A
+each step has an expected result that the actual result is compared with. A
 non-functional requirement is tested with a measurement or a check that can only pass
 or fail. All the steps and results are in Appendix 6.1.
 
@@ -26,7 +26,7 @@ A local run does not show that the deployed system works, and our system has beh
 differently on the server before (\autoref{sec:deployment-assumptions}). On
 29 November we therefore ran three things against the deployed system. The response
 time (NFR-05) was measured with the load test tool k6 from a computer outside the
-server. The customer app (NFR-06) was installed from the build we hand in, on an
+server. The customer app (NFR-06) was installed from an EAS build, on an
 emulator and on a group member's phone. Finally we checked that a new customer could
 sign up in the app, and that the order showed up in the admin panel.
 
@@ -66,9 +66,9 @@ changed the code.
         NFR-02 & Four errors are triggered, and the messages are read & Each message said what went wrong and what to do & \cellcolor{hlyellow}Pass* & Yes \\
         NFR-03 & The API is stopped while the app is open & The app showed an error with a button to try again & \cellcolor{hlgreen}Pass & No \\
         NFR-04 & The database is stopped while the API runs & The API answered 503 with an English message & \cellcolor{hlgreen}Pass & No \\
-        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47 ms, none failed & \cellcolor{hlgreen}Pass & Yes \\
+        NFR-05 & 10 simulated users call the deployed API for one minute & 13,889 requests, 90\% answered within 47.3 ms, none failed & \cellcolor{hlgreen}Pass & Yes \\
         NFR-06 & The Android build is installed on an emulator and a phone & The app started, and a customer could register and sign in & \cellcolor{hlgreen}Pass & Yes \\
-        NFR-07 & The API is started without the address of the identity provider, and without the database & The API stopped and named the missing value both times & \cellcolor{hlgreen}Pass & No \\
+        NFR-07 & The API is started without the address of the identity provider, and without the connection string & The API stopped and named the missing value both times & \cellcolor{hlgreen}Pass & No \\
         NFR-08 & Each endpoint is matched with an automated test & Every endpoint had a test, and the tests passed in CI & \cellcolor{hlgreen}Pass & CI \\
         NFR-09 & Two customers call the customer endpoints & Each customer only got their own data & \cellcolor{hlgreen}Pass & Yes \\
         NFR-10 & A customer calls the administrator endpoints & The API answered 403 & \cellcolor{hlgreen}Pass & Yes \\
@@ -136,8 +136,7 @@ and ran both tests again on the server, where they passed. The flows themselves 
 not fail. A customer could sign up, and an order could be sent, from the first run.
 
 The tests were run over three weeks, from 11 November to 2 December, and not on the
-same commit. Some results are from before we renamed an endpoint in the API. We did
-not run those tests again by hand. The automated tests run on every change to the
+same commit. Some results are from before we renamed an endpoint in the API. We did not run all of them again by hand. The automated tests run on every change to the
 main branch and cover the same endpoints (NFR-08), so we judge that the results still
 hold. It still means that no single version of the system has been through the whole
 acceptance test. \beforehandin{run the whole acceptance test once on the commit we hand in, and write the commit in Appendix 6.1}

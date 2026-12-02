@@ -5,8 +5,7 @@
 The architecture splits the system into containers and layers, but leaves open how each
 of them works inside.
 This chapter describes how the three applications from \autoref{fig:c4-containers} are
-designed and built: the Web API, the customer app and the admin panel. We go from the
-top and down, so each section starts with the parts of the subsystem and how they work
+designed and built: the Web API, the customer app and the admin panel. We go from the top down, so each section starts with the parts of the subsystem and how they work
 together, and then goes into the parts where the important decisions are. A subsystem
 only knows the others through the interfaces in \autoref{sec:arch-interfaces}. The
 database is described as a component of the Web API, because no other container uses it.
@@ -79,7 +78,7 @@ not planned. The controller turns it into 204, 404 or 409.
 
 When the customer signs up, the subscription starts with a planned order. The order
 stays planned until an administrator marks it as sent. Then the order gets its sent date
-and an expiry date one year later.  14 days before the expiry date, the subscription
+and an expiry date one year later. Fourteen days before the expiry date, the subscription
 is ready for its next order, which copies the package types and quantities of the
 previous one.
 
@@ -227,14 +226,12 @@ When the customer opens the app, the home screen asks for the customer with GET
 /customer. If the API answers 404, the user is new, and the app goes to onboarding. After
 the name and address are saved, the customer builds the first order from the package
 types from GET /package-types, confirms it, and the app sends it with POST
-/subscription. \autoref{fig:signup-ssd} in \autoref{ch:requirements} shows the same
-flow as a system sequence diagram.
+/subscription. \autoref{fig:signup-ssd} in \autoref{ch:requirements} shows the same flow as a sequence diagram.
 
 \subsection{Implementation}
 
 The app has no business rules. It does not calculate expiry dates or when the next order
-comes, but shows the dates the API sends. The rules then only exist in the backend, and a
-change of a rule does not need a new version of the app.
+comes, but shows the dates the API sends. The rules then only exist in the backend, and a changed rule does not need a new version of the app.
 
 Every screen that loads data has four states: loading, error, empty and data. An error
 has a button to try again. A screen therefore never shows a blank page when the network

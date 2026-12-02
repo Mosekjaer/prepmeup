@@ -8,8 +8,7 @@ and the decisions are logged with dates in Appendix 7.2.
 
 The project model is Scrum \cite{schwaber-scrum-guide-2016}, which we also used last
 semester. Emergency preparedness was new to us, and we expected the requirements to
-change, as they did (\autoref{sec:disc-requirements}), so we wanted sprints of mostly
-two weeks that each end with a working part of the system. Within the sprints we
+change, as they did (\autoref{sec:disc-requirements}), so we wanted short sprints that each end with a working part of the system. Within the sprints we
 follow the V-model \cite[sec.~6.3]{vinje-projektledelse}, which is also how the report
 is organised: requirements, architecture, design and implementation on the way down,
 and module, integration and acceptance test on the way up. Each sprint takes its
@@ -69,8 +68,7 @@ A cross means that the person has done a substantial part of the work in the are
 
 \subsection{Sprints}\label{sec:method-sprints}
 
-A sprint runs from a Wednesday to the Tuesday two weeks later, with exceptions for a
-demo, the autumn break and the hand-in. Wednesday is our full day together, so on that
+A sprint normally runs from a Wednesday to the Tuesday two weeks later, but they ran from one to three weeks. Wednesday is our full day together, so on that
 day we hold the review and the retrospective of the sprint that ended and the planning
 of the next. There we pick the tasks and write a sprint goal that names the
 requirements the sprint delivers and gives the tasks a common purpose
@@ -118,7 +116,7 @@ A task moves from the backlog to \emph{To Do} only at sprint planning, and only 
 it is ready: its description starts with the requirements it covers, it has a
 definition of done, a story point estimate, an epic label and an owner. The Scrum
 Guide calls an item ready when it can be done within one sprint
-\cite[p.~14]{schwaber-scrum-guide-2016}. The list above is how we check that. The epic
+\cite[p.~14]{schwaber-scrum-guide-2016}. The criteria above are how we check that. The epic
 labels follow the grouping of the user stories in the requirements specification, so
 every task can be traced back to a requirement.
 
@@ -129,11 +127,11 @@ the change can explain it. The second is written on each task, for example that 
 been shown at the sprint review. A merged task moves to \emph{In Review} and only moves
 to \emph{Done} when the group has approved it.
 
-\autoref{fig:sprint-flow} shows the way a task takes through a sprint. A task that is
+\autoref{fig:sprint-flow} shows the path a task takes through a sprint. A task that is
 not done at the sprint review keeps its sprint label and gets the next one as well, so
 spillover is visible on the board.
 
-\drawiofig[0.6\linewidth]{sprint-flow}{The way a task takes from the product backlog through a sprint.}{fig:sprint-flow}
+\drawiofig[0.6\linewidth]{sprint-flow}{The path a task takes from the product backlog through a sprint.}{fig:sprint-flow}
 
 \subsection{Estimation and Progress}\label{sec:method-progress}
 
@@ -143,10 +141,10 @@ Scrum Guide prescribes, the people who do the work make the estimate
 \cite[p.~14]{schwaber-scrum-guide-2016}.
 
 At sprint planning we write down how many points we commit to, and at the sprint
-review how many we have finished. We also write down the size of the whole backlog.
+review how many we have finished. We also write down the points of all tasks that have been in a sprint.
 \autoref{fig:burnup} is drawn from the numbers in Appendix 7.2. The Scrum Guide mentions both burn-down and burn-up charts as ways to forecast progress
 \cite[p.~14]{schwaber-scrum-guide-2016}. We use a burn-up chart. Most of the backlog
-was not estimated when the project started, so the total will grow. A burn-down chart
+was not estimated when the project started, so the total grew. A burn-down chart
 would show that growth as missing progress, while a burn-up chart keeps the two apart.
 
 \begin{figure}[H]
@@ -221,10 +219,9 @@ The server part is deployed every time a pull request is merged to the main bran
 and the tests pass, not once per sprint. We use GitHub Flow, where the main branch
 should always be deployable \cite{chacon-github-flow-2011}, so there is nothing to gain
 from waiting until the sprint ends. When each merge is deployed on its own, a problem
-in production points to one pull request, and a rollback to the image before takes
-seconds. Scrum asks that the increment is usable at the end of every sprint
+in production points to one pull request, and a rollback to the previous image takes seconds. Scrum asks that the increment is usable at the end of every sprint
 \cite[p.~15]{schwaber-scrum-guide-2016}, and with this setup it always is. At the
-sprint review we tag the version we show on the main branch, and we build a new
+sprint review we tag the demonstrated version on the main branch, and we build a new
 version of the customer app, because it is installed on the phone and the pipeline
 cannot deploy it.
 
@@ -242,7 +239,7 @@ from Vinje \cite[sec.~5.4]{vinje-projektledelse}. Each risk gets a probability a
 consequence, and the product of the two decides how soon we act. A risk with a
 product of 9 or more gets a measure straight away, and the rest are assessed. The
 list has three kinds of risk: how we work, the requirements, and the technical
-choices. We go through it at every sprint planning, raise a risk that has happened,
+choices. Since 28 October we go through it at sprint planning, raise a risk that has happened,
 and add new ones. \autoref{tab:risk-matrix} places the risks by probability and
 consequence.
 

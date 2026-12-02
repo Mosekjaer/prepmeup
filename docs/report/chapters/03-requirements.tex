@@ -83,12 +83,12 @@ Together they describe the loop that keeps the stock in date. The system plans t
 order, the administrator sends it, and the clock starts again.
 
 \autoref{fig:signup-ssd} and \autoref{fig:dispatch-ssd} show the two halves of the loop
-as system sequence diagrams: what the user does, and which calls go between the app,
+as sequence diagrams: what the user does, and which calls go between the app,
 the Web API and Keycloak. The login itself is shown in \autoref{fig:login-flowchart}.
 
-\drawiofig[0.8\linewidth]{signup-ssd}{System sequence diagram of the customer signing up (FR-01). Onboarding only happens the first time.}{fig:signup-ssd}
+\drawiofig[0.8\linewidth]{signup-ssd}{Sequence diagram of the customer signing up (FR-01). Onboarding only happens the first time.}{fig:signup-ssd}
 
-\drawiofig[0.8\linewidth]{dispatch-ssd}{System sequence diagram of the administrator sending planned orders (FR-05, FR-06).}{fig:dispatch-ssd}
+\drawiofig[0.8\linewidth]{dispatch-ssd}{Sequence diagram of the administrator sending planned orders (FR-05, FR-06).}{fig:dispatch-ssd}
 
 \autoref{tab:fully-dressed-send} describes the last of the three user stories in the
 fully dressed format \cite[ch.~6, p.~66]{larman-applying-uml-patterns},
@@ -137,7 +137,7 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
         \textbf{Number} & \textbf{Requirement} & \textbf{Epic} \\
         \hline
         FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account, Subscription \\
-        FR-02 & The back-end stores the customers, their subscriptions and their orders. & All \\
+        FR-02 & The backend stores the customers, their subscriptions and their orders. & All \\
         FR-03 & There are default package types for a normal diet, one for adults and one for children. & Package catalogue \\
         FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription \\
         FR-05 & The administrator can see all planned orders, sorted by planned send date, earliest first. & Dispatch \\
@@ -194,7 +194,7 @@ each one is tested.
 We came up with them in the group in the same way as the functional requirements.
 Where the functional requirements describe the flow when it works, most of the
 non-functional requirements describe what happens when something goes wrong: an
-error the user meets, a back-end or a database that is down, a setting that is
+error the user meets, a backend or a database that is down, a setting that is
 missing on the server, or a request for data that belongs to somebody else. The
 platform in NFR-06 was decided with the supervisor at the first meeting.
 
@@ -209,7 +209,7 @@ platform in NFR-06 was decided with the supervisor at the first meeting.
         \hline
         Usability & NFR-01 & All text in the apps is in English, also error messages from the API. \\
                   & NFR-02 & An error message says what went wrong and what the user can do, without technical details. \\
-        Reliability & NFR-03 & The customer app shows a connection error with an option to try again if the back-end cannot be reached. \\
+        Reliability & NFR-03 & The customer app shows a connection error with an option to try again if the backend cannot be reached. \\
                     & NFR-04 & The API answers 503 with an English message if the database cannot be reached. \\
         Performance & NFR-05 & With 10 users at the same time, 90\% of requests are answered in under 1 second. \\
         Portability & NFR-06 & The customer app runs as an Android app. \\
@@ -262,4 +262,4 @@ Version 1.0 must let a customer sign up with a first order (FR-01), let an
 administrator see and send the planned orders (FR-05, FR-06), and plan the next order
 14 days before the previous one expires (FR-19). The non-functional requirements say
 how safe, robust and testable the system must be. Every requirement can be tested,
-and \autoref{ch:acceptance-testing} tests all of them.
+and \autoref{ch:acceptance-testing} tests those in version 1.0.

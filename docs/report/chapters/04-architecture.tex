@@ -3,7 +3,7 @@
 \section{Introduction}\label{sec:arch-introduction}
 
 With the requirements in place, the next question is which parts the system consists of.
-This chapter describes how PrepMeUp is built, from the outside and in: the system and
+This chapter describes how PrepMeUp is built, from the outside in: the system and
 its surroundings, the analysis behind the main choices, and the structure that came out
 of it. The details are in Appendix 2.1, 3.1 to 3.3 and 7.3.
 
@@ -74,8 +74,8 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
         \hline
         \textbf{Requirement or risk} & \textbf{Why it matters for the architecture} & \textbf{What the architecture does} \\
         \hline
-        NFR-04: if the database is down, the API answers 503 with an English message & Every endpoint uses the database, so every endpoint can fail in the same way & Only the Web API talks to the database, so one error handler in the Api project turns every database error into 503 with an English message \\[6pt]
-        NFR-05: with 10 users at once, 90\% of the requests are answered in under 1 second. Risk R3: NFR-05 fails, because everything runs on one server & The API, both databases and Keycloak share one server & We measured instead of guessing. With 10 users calling GET /customer on the deployed API, 90\% of the requests were answered in 47 ms, far under the limit of 1 second (Appendix 6.1) \\[6pt]
+        NFR-04: if the database is down, the API answers 503 with an English message & Almost every endpoint uses the database, so almost every endpoint can fail in the same way & Only the Web API talks to the database, so one error handler in the Api project turns every database error into 503 with an English message \\[6pt]
+        NFR-05: with 10 users at once, 90\% of the requests are answered in under 1 second. Risk R3: NFR-05 fails, because everything runs on one server & The API, both databases and Keycloak share one server & We measured instead of guessing. With 10 users calling GET /customer on the deployed API, 90\% of the requests were answered in about 47 ms, far under the limit of 1 second (Appendix 6.1) \\[6pt]
         NFR-07: outside development, the API refuses to start without the address of Keycloak or the database. Risk T2: the deployed system behaves differently from the local one & A missing setting on the server is only found when a user gets an error & The API checks its settings once, when it starts, so a missing setting stops the deployment straight away instead of reaching a user. T2 still happened in another form (\autoref{sec:deployment-assumptions}) \\[6pt]
         Risk T5: the apps stop working, because the API changes and the apps are not updated & The API and the two apps share one contract & The apps use a client generated from the API (\autoref{sec:arch-interfaces}) \\
         \hline
@@ -85,7 +85,7 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
 \end{table}
 
 So the risks are handled in the structure and not in each endpoint. Because the Web API
-is the only way in to the data, a rule for errors or for access only has to be written
+is the only way to the data, a rule for errors or for access only has to be written
 once.
 
 \autoref{tab:tech-stack} lists the rest of the technology stack. Most of it follows
@@ -101,7 +101,7 @@ from the course or from the three choices above, so the reasons are short.
         Customer app & Expo with React Native, TypeScript and Expo Router & One code base for Android and, later, the web (FR-16). Expo builds the app without a local Android setup \\
         Admin panel & React with Vite, TypeScript and React Router & Runs in the browser, which is all an administrator needs. Shares TypeScript and the API client with the customer app \\
         Login in the apps & expo-auth-session and react-oidc-context & Standard OpenID Connect libraries for the Authorization Code flow with PKCE \\
-        Web API & ASP.NET Core on .NET 10 & The backend framework of the course. Validates the tokens with the built-in JWT bearer handler \\
+        Web API & ASP.NET Core on .NET 10 & The backend framework of the course. Validates the tokens with Microsoft's JWT bearer handler \\
         Data access & EF Core with code-first migrations & The schema follows the entities in code, and every change to it is a migration in Git \\
         Database & SQL Server in Docker & Works with EF Core and runs in the same compose file as the rest \\
         API contract & OpenAPI and NSwag & The TypeScript client is generated from the C\# code, so the apps cannot drift from the API \\
@@ -163,7 +163,7 @@ The apps and the Web API talk through a REST API with JSON over HTTPS. The OpenA
 document that ASP.NET Core builds from the controllers is the contract between them.
 The apps do not have hand-written code for calling the API. They use a TypeScript client
 that NSwag generates from the OpenAPI document, so we only write the contract once, in
-C\#. If the API changes in a way that breaks an app, the TypeScript compiler fails in CI
+C\#. If a regenerated client breaks an app, the TypeScript compiler fails in CI
 before a user finds out. Appendix 3.2 describes the chain from the C\# code to the apps.
 
 Each app gives the generated client a function that returns the current token, so the client adds the token to every call without knowing about Keycloak.
@@ -196,7 +196,7 @@ All endpoints use the same status codes for errors. 401 means a missing or inval
 token (NFR-11), and 403 means that the user does not have the admin role (NFR-10). 400
 means invalid input, for example a quantity of 0, and the answer says which field is
 wrong. 404 means that something does not exist, for example a customer who has not
-saved their details yet, and 409 means that the customer already has a subscription.
+saved their details yet, and 409 means a conflict, for example a second subscription or an order that is already sent.
 503 means that the database cannot be reached (NFR-04). The answers to 400 and 503 are
 JSON in the Problem Details format, which ASP.NET Core supports out of the box
 \cite{ietf-rfc9457-problem-details}, and the message is in English (NFR-01). The apps
@@ -228,12 +228,9 @@ server. Appendix 7.3 also shows the local setup.
 
 \drawiofig[\linewidth]{deployment-production}{Deployment diagram of the production setup. Traffic from the internet goes through Cloudflare to the Coolify proxy.}{fig:deployment-production}
 
-All containers run on one server with Coolify, from one compose file. No container
-publishes a port. A request from an app goes to Cloudflare, then to Coolify's proxy,
+All containers run on one server with Coolify, from one compose file. None of our containers publishes a port. A request from an app goes to Cloudflare, then to Coolify's proxy,
 which sends it on to the API, Keycloak or the admin panel inside the Docker network. The
-two databases have no route from outside, so only the API reaches SQL Server, and only
-Keycloak reaches its own PostgreSQL database. Keycloak keeps the users apart from the
-application data in that way.
+two databases have no route from outside, so only the API connects to SQL Server, and only Keycloak to its own PostgreSQL database. In that way, the users are kept apart from the application data.
 
 The customer app is not deployed on the server. It is built with Expo, installed on
 the phone and calls the API on its public address. On the main branch, GitHub Actions
@@ -260,14 +257,13 @@ rules are kept by the database as well as by the code, for example that an order
 gets two lines with the same package type, and that an order is only sent once. They
 are described in \autoref{sec:design-backend}.
 
-The diagram shows the whole design, and version 1.0 only builds part of it. Payments
-and notifications are drawn but not built, because they are not must-haves (FR-10,
+The diagram shows the whole design, and version 1.0 only builds part of it. Payments, prices and notifications are drawn but not built, because they are not must-haves (FR-10,
 FR-14, FR-20).
 
 \section{Summary}\label{sec:arch-summary}
 
 PrepMeUp consists of two apps, a Web API and a database, with Keycloak beside them for
-the login. The Web API is the only way in to the data. Inside the API the dependencies point towards Domain, so the rules of
+the login. The Web API is the only way to the data. Inside the API the dependencies point towards Domain, so the rules of
 the order cycle can be tested without a database. The apps share one generated client,
 and the whole system runs from one compose file on one server. The next chapter
 describes how each application is built inside this structure.

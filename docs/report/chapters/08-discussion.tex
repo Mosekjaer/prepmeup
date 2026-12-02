@@ -65,7 +65,7 @@ or number reached the report and every appendix at the next build, and text abou
 code could be changed and reviewed in the same pull request. The cost was that
 everyone had to install LaTeX and draw.io and build the documents locally.
 
-The risk list (\autoref{sec:method-risk}) mattered most at the sprint planning on 28/10.
+The risk list (\autoref{sec:method-risk}) mattered most at the sprint planning on 28 October.
 The two largest risks were both about time. The must-have requirements might not be
 done, and the report was behind the code. We therefore used sprint 4 for the report and
 decided that sprint 5 only plans must-have requirements, so the should and could
@@ -82,7 +82,7 @@ for the security requirements, but it is not something the customer asks for, an
 hosted login service takes less work to set up (\autoref{sec:arch-choices}). That
 time could have gone to the should-haves.
 
-We did not use the velocity as well as we measured it. \autoref{fig:burnup} is drawn
+We measured the velocity but did not use it. \autoref{fig:burnup} is drawn
 from the points we committed to and the points we finished. In sprint 1 we committed
 to 57 points and finished 34. In sprint 5 we committed to 57 again, although we had
 never finished more than 37.5 in a sprint, and we finished 45. In sprint 6 we
@@ -100,7 +100,7 @@ retrospective on 28 October we noted that working test first had gone well
 (Appendix 10.6).
 
 We had no real Product Owner (\autoref{sec:method-roles}). The MoSCoW priorities
-settled what to build first, as they did on 28/10. The downside is that nobody
+settled what to build first, as they did on 28 October. The downside is that nobody
 outside the group questioned the requirements.
 
 \beforehandin{when the work distribution in \autoref{tab:work-distribution} is filled in, write a few sentences on how the split into sub-teams from sprint 5 worked, and what we would divide differently}
@@ -120,11 +120,11 @@ longer depends on the items in the order.
 In the first domain model, the customer described a household with members and a diet,
 and the system calculated the package from it. We had already chosen packages with fixed
 contents, so the system only needed to know how many packages of each type to send, and
-the model became smaller (\autoref{sec:req-domain-model}). The diet became part of the package type, for example Vegetarian Adult. What the change cost the customer is discussed in \autoref{sec:disc-problem}.
+the model became smaller (\autoref{sec:req-domain-model}). The diet became part of the package type, for example Vegetarian -- Adult. What the change cost the customer is discussed in \autoref{sec:disc-problem}.
 
 The MoSCoW priorities made it clear what to leave out. We dropped all the should-have
 and could-have requirements, among them changing a planned order (FR-07) and the
-notification before the next order (FR-20). On 4/11 we agreed that fewer features
+notification before the next order (FR-20). On 4 November we agreed that fewer features
 that work, and that everyone in the group understands, were worth more than more
 features (Appendix 7.2). The product is thinner because of it. A customer can sign
 up, but can do very little afterwards.
@@ -140,7 +140,7 @@ we set for ourselves.
 All the automated tests and all the acceptance tests pass (\autoref{ch:design},
 \autoref{ch:acceptance-testing}). The levels found different kinds of mistakes. The
 unit tests check the rules in Domain. The integration tests found a token without a
-user id that gave 500 instead of 401 (\autoref{sec:int-discussion}). The acceptance
+user id that gave 404 or 500 instead of 401 (\autoref{sec:int-discussion}). The acceptance
 test found the error messages that did not help the user, which no automated test
 looked at. The mistakes that cost us the most time were found by none of them. They
 were in the deployment and are described in \autoref{sec:deployment-assumptions}.
@@ -169,9 +169,7 @@ that the rules for the next order should be tested without a database
 amount of structure. A new endpoint touches all four projects, and for a system with
 seven endpoints that is many files for little behaviour.
 
-The generated API client paid off when we renamed the customer endpoint. We generated
-the client again, and the four files in the customer app that called the endpoint
-followed. No app was left calling an address that no longer existed.
+The generated API client paid off when we renamed the customer endpoint. We generated the client again, and the type check showed the four files in the customer app that had to follow. No app was left calling an address that no longer existed.
 
 We chose Expo for the customer app, so both apps use the same React, hooks and
 TypeScript (Appendix 2.1). That paid off in part. At least four of us have committed to

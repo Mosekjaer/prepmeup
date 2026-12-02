@@ -24,57 +24,36 @@
 \end{versionhistory}
 
 \section{Purpose}
-An integration test checks that parts of the system work together through their interfaces. This appendix gives us one strategy for all our integration tests, so we can plan them and build them in a fixed order. We start integrating a class when its unit tests pass.
+This document describes the plan and strategy for integration tests of the PrepMeUp system.
+The purpose of the plan is to step-by-step ensure that all parts of the system work together through their interfaces.
 
 \section{Dependency Tree}
-Figure~\ref{fig:dependency-tree} shows which parts of the system depend on which. It is used to decide the order in which the parts are integrated and tested together. A part can be integrated when the parts below it are in place.
+The dependency tree on Figure~\ref{fig:dependency-tree} shows all parts of the system and which parts of the system depend on which.
+It is used as a tool to decide the order in which the parts are integrated and tested together.
 
-\drawiofig[\linewidth]{dependency-tree}{Dependency tree of the system as it is built today. Keycloak is marked (F) because the integration tests sign their own tokens and never use the real Keycloak.}{fig:dependency-tree}
+\drawiofig[\linewidth]{dependency-tree}{Dependency tree of the PrepMeUp system.}{fig:dependency-tree}
 
 At the bottom are the database and the DbContext. The repositories in Infrastructure use the DbContext, the services in Application use the repositories, and the controllers in the API use the services. SubscriptionService also uses CustomerRepository and SystemClock, which gives it the current date. The two apps call the controllers through the generated api-client.
 
-Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API's authentication validates the tokens. The controllers do not call Keycloak, but they need the request to be authenticated, so integration tests of the controllers need either Keycloak or test tokens.
+Keycloak is a separate branch of the tree.
+The apps log in at Keycloak, and the API's authentication validates the tokens.
+The controllers do not call Keycloak, but they \textit{depend} on the request being authenticated, so integration tests of the controllers need either Keycloak or test tokens signed with a test ket that the API trusts.
 
 \section{Integration Overview}
 
 \subsection{Strategy}
-We use collaboration integration. A feature or a user story is integrated with the parts that it needs. Each has a column in an overview table and its own integration plan. The backend features are built from the bottom of the dependency tree: when a class has another real class below it, we first test the two together, and then the whole feature through the endpoint. The user story integration plans are built from the top: first an app with a fake api-client, and then the app with the real API. Authentication and authorization is built in both directions (Section~\ref{sec:auth-plan}). Each step adds one part, so if a test fails, we know which connection is wrong.
+The \textit{overall} integration test strategy for the system is the \textit{Sandwich Strategy}: First testing back-end bottom-up (part 1) and then front-end top-down (part 2).
+Note that sub-plans might use other strategies locally.
 
-\subsection{Structure of This Appendix}
+\subsection{How the strategy is carried out}
 
-\textbf{Sandwich strategy}
+\textbf{Part 1} has the backend plans, where backend is tested bottom-up. They test the backend from the database up to the controllers, and the controllers are tested through HTTP with test tokens. The authentication and authorization plan is the exception.
 
-The \textit{overall} integration test strategy for the system is the \textit{Sandwich Strategy}.
-Integration plans are in two parts:
-\begin{enumerate}
-  \item Part 1 has the backend plans, where backend is tested bottom-up. They test the backend from the database up to the controllers, and the controllers are tested through HTTP with test tokens. The authentication and authorization plan is the exception.
-  \item Part 2 has the user story plans, where the apps (mobile-app and admin panel) are tested top-down. A user story plan is a flow through the system that realises one or more of the user stories in the requirements specification, for example signing up and getting a first order. It follows the flow from an app to the database. The top part is the customer app or the admin panel, and the backend is the one that part 1 already tested, so a user story plan does not test it again.
-\end{enumerate}
-The sandwich is "completed" in the middle in the last step of each user story integration plan.
+\textbf{Part 2} has the user story plans, where the apps (mobile-app and admin panel) are tested top-down. A user story plan is a flow through the system that realises one or more of the user stories in the requirements specification, for example signing up and getting a first order. It follows the flow from an app to the database. The top part is the customer app or the admin panel, and the backend is the one that part 1 already tested, so a user story plan does not test it again.
 
+\textbf{The two parts meet at the API controllers}
 
-Table~\ref{tab:backend-overview} shows part 1, and Table~\ref{tab:use-case-overview} shows part 2. Table~\ref{tab:use-case-trace} shows which backend plans each user story plan builds on. The user story integration plans are:
-\begin{enumerate}
-  \item Sign up and first order (FR-01, FR-03).
-  \item Admin sends an order (FR-05, FR-06, NFR-10).
-\end{enumerate}
-Two user stories have no plan of their own, because they are already integrated in other plans (Section~\ref{sec:user-story-overview}).
-
-\begin{table}[H]
-\centering
-\footnotesize
-\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
-\rowcolors{2}{gray!15}{white}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l C{2.4cm} C{1.9cm} C{1.9cm} C{1.6cm} C{1.6cm}@{}}
-\textbf{User story} & \textbf{Authentication and authorization} & \textbf{Onboarding} & \textbf{Subscription} & \textbf{Package types} & \textbf{Admin orders} \\
-\hline
-Sign up and first order  & X & X & X & X & \\
-Admin sends an order     & X &   &   &   & X \\
-\end{tabular}
-\caption{The backend plans that each user story integration plan builds on.}
-\label{tab:use-case-trace}
-\end{table}
+The sandwich is "completed" in the middle around the API controllers in the last step of each user story's integration plan.
 
 \subsection{General Rules}
 \begin{itemize}

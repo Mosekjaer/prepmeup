@@ -1,47 +1,38 @@
-\begin{titlepage} % Suppresses the page number on the title page
-	\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
-	\center
+\begin{titlepage}
+	%	Edit titles in report/meta.sty
+	\renewcommand{\sfdefault}{phv}
+	\begin{tikzpicture}[remember picture, overlay]
+		\fill[prepgreen] (current page.north west) rectangle ([yshift=-8.2cm]current page.north east);
+		\fill[prepmint] ([yshift=-8.2cm]current page.north west) rectangle ([yshift=-8.45cm]current page.north east);
+		\node[anchor=west] (logo) at ([xshift=2cm, yshift=-3.1cm]current page.north west) {\PrepMeUpLogo[1.45]};
+		\node[anchor=west, text=white, font=\sffamily\bfseries\fontsize{46}{50}\selectfont] (name) at ([xshift=0.5cm]logo.east) {PrepMeUp};
+		\node[anchor=north west, text=prepmint, font=\sffamily\Large] at ([xshift=2cm, yshift=-5.2cm]current page.north west) {\DocTitle};
+		\node[anchor=north west, text=prepmint, font=\sffamily\large] at ([xshift=2cm, yshift=-6.2cm]current page.north west) {\DocSubtitle\quad\textbullet\quad Semester project report};
+		\fill[prepgreen] (current page.south west) rectangle ([yshift=0.6cm]current page.south east);
+	\end{tikzpicture}
 
-	%------------------------------------------------
-	%	Headings. Edit titles in report/meta.sty
-	%------------------------------------------------
-	\textsc{\LARGE Aarhus University}\\
-	\vspace{0.4cm}
-	\large{\LARGE Department of Electrical and Computer Engineering}\\
-	\vspace{1.5cm}
-	{\huge\bfseries \DocTitle}\\
-	\vspace{0.4cm}
-	{\large\bfseries \DocSubtitle}\\
-	\vspace{0.4cm}
+	\vspace*{7.4cm}
+	\centering
 
-	%------------------------------------------------
-	%	Picture illustrating your project (optional)
-	%------------------------------------------------
-	\includegraphics[width=0.9\linewidth]{\DocTitlePicture}
-	\vspace{1cm}
+	\includegraphics[width=0.82\linewidth]{\DocTitlePicture}
 
-	%------------------------------------------------
-	%	Authors / Supervisor(s)
-	%------------------------------------------------
-	{\large\textit{Authors and student numbers}}\\[0.2cm]
-	\DocAuthor
-	\vspace{1cm}
+	\vspace{0.8cm}
+	\begin{minipage}[t]{0.6\linewidth}
+		{\sffamily\bfseries\color{prepgreen} Authors and student numbers}\\[0.2cm]
+		\small\DocAuthor
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.32\linewidth}
+		{\sffamily\bfseries\color{prepgreen} Supervisor}\\[0.2cm]
+		\DocSupervisor\\[0.6cm]
+		{\sffamily\bfseries\color{prepgreen} Hand-in}\\[0.2cm]
+		11 December 2026\\[0.6cm]
+		{\sffamily\bfseries\color{prepgreen} Characters}\\[0.2cm]
+		\DocNbrCharacters{} of 72,000
+	\end{minipage}
 
-	{\large\textit{Supervisor}}\\
-	\DocSupervisor
 	\vfill
-
-	%------------------------------------------------
-	%	AU Logo
-	%------------------------------------------------
-	\vfill\vfill
-	\includegraphics[width=.15\textwidth]{assets/images/ausegl_blaa.png}
-
-	%------------------------------------------------
-	%	Number of characters (max 72,000)
-	%------------------------------------------------
-	\vspace{0.4cm}
-	{\small\textsc{Number of characters: \DocNbrCharacters}}\\
-	\textsc{\small \DocDate}
-
+	\includegraphics[width=.13\textwidth]{assets/images/ausegl_blaa.png}\\[0.2cm]
+	{\sffamily\small\textsc{Aarhus University}\\
+	Department of Electrical and Computer Engineering}
 \end{titlepage}

@@ -41,6 +41,17 @@
 \definecolor{hlred}{RGB}{255,225,225}
 \definecolor{hlgray}{RGB}{238,238,238}
 \definecolor{captionblue}{RGB}{0,61,115}
+\definecolor{prepgreen}{HTML}{173330}
+\definecolor{prepmint}{HTML}{E8F0EE}
+
+\newcommand{\PrepMeUpLogo}[1][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}]
+    \fill[prepmint, rounded corners=5pt] (0,0) rectangle (1.6,1.6);
+    \fill[prepgreen, rounded corners=1.5pt] (0.52,0.40) rectangle (1.08,0.84);
+    \fill[prepgreen, rounded corners=1.5pt] (0.47,0.88) rectangle (1.13,1.02);
+    \fill[prepmint] (0.76,0.40) rectangle (0.84,1.02);
+    \draw[prepgreen, line width=1.6pt, -{Latex[length=2.4mm,width=2.6mm]}] ({0.8+0.6*cos(-35)},{0.72+0.6*sin(-35)}) arc[start angle=-35, end angle=215, radius=0.6];
+  \end{tikzpicture}}
 
 % Captions for figures, tables and code listings
 \captionsetup{font=small, labelfont={bf,color=captionblue}, labelsep=period, margin=0.6cm, skip=8pt}

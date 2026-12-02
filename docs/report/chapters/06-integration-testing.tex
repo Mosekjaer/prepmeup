@@ -10,14 +10,22 @@ Note that Keycloak is a separate branch of the tree. The apps log in at Keycloak
 \section{Test Strategy}\label{sec:int-strategy}
 
 The integration plan uses multiple integration strategies for the system.
-The primary strategy is for the whole system, and it is the sandwich strategy: the backend is tested bottom-up, and the user stories and client apps are tested top-down.
 
-Within the backend strategy and user story strategy, the tests use collaboration, where the system parts are divided by functionality. Each testing strategy also has local strategies, and they may deviate from the primary and secondary strategies.
+\subsection*{Primary strategy: Sandwich}
+The primary strategy is for the whole system, and it is the sandwich strategy:
+\begin{itemize}
+    \item The backend is tested (mostly) bottom-up
+    \item The client apps are tested top-down focusing around user stories.
+\end{itemize}
 
+\subsection*{Secondary strategy: Collaboration}
+Within the backend strategy and user story strategy, the tests use collaboration, where the system parts are divided by functionality.
+
+\subsection*{Local Strategy per integration plan}
+Each testing strategy also has local strategies, and they may deviate from the primary and secondary strategies.
+
+\subsection*{Backend integration plans}
 Backend integration is designed with bottom-up tests. They test from the database to the controllers, and then the controllers are tested through HTTP with test tokens.
-
-User story integration is designed top-down. It starts with the client apps tested against a fake api-client. A user story integration plan is based on the flow through the system, for one or more user stories, as described in the requirements specification (Appendix 1.2).
-Lastly, the user stories are tested through the whole flow, with all component dependencies, Keycloak and a SQL database.
 
 The backend tests use the following set-up:
 \begin{itemize}
@@ -27,9 +35,13 @@ The backend tests use the following set-up:
   \item Every test uses its own database or its own user id, so the tests do not depend on each other.
 \end{itemize}
 
+\subsection*{User story integration plans}
+User story integration (using client apps) is designed top-down. It starts with the client apps tested against a fake api-client. A user story integration plan is based on the flow through the system, for one or more user stories, as described in the requirements specification (Appendix 1.2).
+Lastly, the user stories are tested through the whole flow, with all component dependencies, Keycloak and a SQL database.
+
 The last step of each user story plan runs against the deployed system, with a real Keycloak and SQL Server. We run it by hand, and the API part can be run with the Postman collections from the acceptance test (\autoref{ch:acceptance-testing}).
 
-\section{Integration Test of Sending an Order}\label{sec:int-send-order}
+\section{Example: Integration Test of Sending an Order}\label{sec:int-send-order}
 As an example of the method, the integration test of sending an order is reviewed below. The rest of the integration plans and tests are in Appendix 5.2.
 The user story is that the administrator sees the planned orders, sorted by which should be sent first, and marks one of them as sent (FR-05, FR-06). The flow goes through the admin panel, the api-client, the \texttt{AdminController} with the \texttt{AdminOnly} policy, \texttt{OrderService}, the repository and the database. The backend part is tested by the backend plan for admin orders, and the login is tested in the authentication and authorization plan. This plan therefore tests the admin panel on top of them.
 

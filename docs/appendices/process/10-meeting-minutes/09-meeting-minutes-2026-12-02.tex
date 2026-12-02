@@ -1,0 +1,120 @@
+% Standalone appendix document - compiles on its own:
+%   latexmk -pdf -outdir=build 09-meeting-minutes-2026-12-02.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[danish]{babel}
+\usepackage{../../appendix-style}
+
+\title{10.9 Mødereferat -- 02-12}
+\author{SW4PRJ4 -- Group 3}
+\date{02-12-2026}
+
+\begin{document}
+\maketitle
+
+\section*{Mødeinformation}
+
+\textbf{Dato:} 02-12-2026 (onsdag)
+
+\textbf{Tid:} 11:00
+
+\textbf{Sted:} Incuba, lokale 147
+
+\textbf{Referent:} Frederik
+
+\section*{Deltagere}
+
+\begin{itemize}
+    \item Alexander H
+    \item Alexander D
+    \item Frederik
+    \item Ida D
+    \item Ida F
+    \item Malthe
+    \item Marie
+    \item Oskar
+\end{itemize}
+
+\textbf{Fraværende:}
+
+\begin{itemize}
+    \item Ingen
+\end{itemize}
+
+\section*{Dagsorden}
+
+\begin{enumerate}
+    \item Sprint review -- sprint 6
+    \item Retrospective
+    \item Sprint planning -- sprint 7
+    \item Eventuelt
+\end{enumerate}
+
+\section*{Noter}
+\subsection*{1. Sprint review}
+
+\begin{itemize}
+    \item Sprint 6 sluttede 1/12, men mødet blev holdt i dag, fordi Scrum Master var syg i sidste uge.
+    \item Velocity for sprint 6: committed 84,5 point, done 50,5 point, spillover 34 point, scope 249,5 point.
+    \item Ni kort i \emph{In Review} er godkendt og flyttet til \emph{Done}, i alt 14 point. Det er blandt andet rettelserne efter accepttesten, det nye build af kunde-appen, forsiden, tidsplanen og logbogen, AI-deklarationen og opdateringen af det deployede system.
+    \item Accepttesten (3 point) er ikke godkendt. De fleste tests er kun kørt lokalt. På serveren er kun NFR-02, NFR-05, NFR-06 og et kort tjek af login og tilmelding kørt. Kortet går videre til sprint 7.
+    \item Kapitel 7 om accepttesten og referatet fra 4/11 er skrevet og står nu i \emph{In Review}.
+    \item Ikke færdigt: integrationsplanen og kapitel 6, konklusionen, samarbejdsaftalen, hullerne i referaterne, pakningen af bilagene og selve afleveringen.
+    \item Sprint goal for sprint 6 er delvist nået. Fejlene fra accepttesten er rettet, og kapitel 5, 7 og 8 er skrevet. Accepttesten mangler på produktion, og kapitel 6 er ikke skrevet.
+\end{itemize}
+
+\subsection*{2. Retrospective}
+
+\begin{itemize}
+    \item \textbf{Hvad gik godt?}
+    \begin{itemize}
+        \item Sammenholdet har været godt, mens vi har skrevet rapport.
+        \item Scrum Master var syg i sidste uge og kom ikke. Vi fik alligevel lavet det, vi skulle, uden at nogen holdt øje med boardet. Det må vi gerne rose os selv for.
+    \end{itemize}
+    \item \textbf{Hvad gik skidt?}
+    \begin{itemize}
+        \item Uden Scrum Master sejlede det i sidste uge. Sprint review blev ikke holdt 1/12, som det var planlagt.
+    \end{itemize}
+\end{itemize}
+
+\subsection*{3. Sprint planning}
+
+\begin{itemize}
+    \item Sprint 7 går fra 2/12 til afleveringen 11/12. Den er kun rettelser og det sidste. Der kommer ingen nye opgaver ud over dem, nærlæsningen finder.
+    \item \textbf{Sprint goal:} Rapporten er nærlæst og rettet, kapitel 6 med integrationsplanen og konklusionen er færdige, og rapport og bilag er afleveret 11/12.
+    \item \textbf{Committed:} 32 point.
+    \item Rapporten er delt i otte dele til nærlæsning, én til hver af os (1 point pr. del). De erstatter de tre gamle kort om gennemlæsning (10 point). Vi fordeler selv delene på boardet, og ingen læser det, de selv har skrevet mest af.
+    \item Accepttesten køres på det deployede system. Vi skal beslutte, om de tests, der stopper en container (NFR-03, NFR-04 og NFR-07), også køres på serveren.
+    \item Kort, der går videre fra sprint 6, beholder label \emph{Sprint 6} og får \emph{Sprint 7} oveni.
+    \item Frister: nærlæsningen er færdig mandag 7/12, rapport og bilag er pakket torsdag 10/12, og vi afleverer fredag 11/12 kl. 13.00.
+\end{itemize}
+
+\subsection*{4. Eventuelt}
+
+\begin{itemize}
+    \item Ingen punkter.
+\end{itemize}
+
+\section*{Beslutninger}
+
+\begin{itemize}
+    \item De ni godkendte kort tæller som done i sprint 6. Accepttesten går videre, fordi den mangler kørslen på produktion.
+    \item Gennemlæsningen deles i otte dele, så hver del af rapporten har én person, der har nærlæst den og står inde for den.
+    \item Sprint 7 har ingen nye opgaver ud over rettelser og slutter med afleveringen uden sprint review.
+\end{itemize}
+
+\section*{Opgaver}
+
+\begin{itemize}
+    \item \textbf{Ansvarlig:} Alle \textbf{Opgave:} Tag en del af rapporten på boardet og nærlæs den \textbf{Frist:} mandag 7/12
+    \item \textbf{Ansvarlig:} Frederik \textbf{Opgave:} Kør accepttesten på det deployede system \textbf{Frist:} sprint 7
+    \item \textbf{Ansvarlig:} Ida F \textbf{Opgave:} Gør integrationsplanen og kapitel 6 færdige \textbf{Frist:} sprint 7
+    \item \textbf{Ansvarlig:} Alle \textbf{Opgave:} Pak rapport og bilag \textbf{Frist:} torsdag 10/12
+\end{itemize}
+
+\section*{Næste møde}
+
+\begin{itemize}
+    \item Der er ikke aftalt flere møder. Sprint 7 slutter med afleveringen fredag 11/12 kl. 13.00.
+\end{itemize}
+
+\end{document}

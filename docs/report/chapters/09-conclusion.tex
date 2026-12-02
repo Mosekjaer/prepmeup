@@ -8,14 +8,14 @@ date without the customer having to track expiry dates or remember to reorder
 Our answer is PrepMeUp. It consists of a customer app for Android, an admin panel in
 the browser and a Web API with a database, and both kinds of users log in through
 Keycloak. The customer signs up and chooses a number of adult and child packages. The
-contents of the packages are decided beforehand and follow the agency's guidelines.
+contents of the packages are decided beforehand and follow the agency's guideline.
 When the administrator marks the order as sent, it gets an expiry date one year
 later, and 14 days before that date the system plans the next order by itself. The
 customer never has to look at a date.
 
 The seven must-have requirements and the eleven non-functional requirements all
 passed the acceptance test. Ten of the tests were also run on the deployed system,
-while sending an order and planning the next one were only tested locally, because
+while the tests of sending an order (FR-06) and planning the next one (FR-19) were only run locally, because
 they need test data in the production database. The three sub-questions from \autoref{sec:problem-statement}
 are answered as follows.
 

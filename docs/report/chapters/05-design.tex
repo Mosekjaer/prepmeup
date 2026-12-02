@@ -1,10 +1,11 @@
 \chapter{Design and Implementation}\label{ch:design}
 
+\section{Introduction}\label{sec:design-introduction}
+
 The architecture splits the system into containers and layers, but leaves open how each
 of them works inside.
 This chapter describes how the three applications from \autoref{fig:c4-containers} are
-designed and built: the Web API, the customer app and the admin panel. We go from the
-top and down, so each section starts with the parts of the subsystem and how they work
+designed and built: the Web API, the customer app and the admin panel. We go from the top down, so each section starts with the parts of the subsystem and how they work
 together, and then goes into the parts where the important decisions are. A subsystem
 only knows the others through the interfaces in \autoref{sec:arch-interfaces}. The
 database is described as a component of the Web API, because no other container uses it.
@@ -54,9 +55,8 @@ example is the onboarding screen, where the customer saves a name and an address
 
 \drawiofig[\linewidth]{save-customer-flow}{Saving a customer's name and address, from the app through the layers of the API to the database.}{fig:save-customer-flow}
 
-ASP.NET Core checks the token before the controller runs, and a request without a
-valid token gets 401. The controller takes the customer's id and e-mail from the token,
-not from the request body, so a customer can only change their own data (NFR-09). The
+The controller takes the customer's id and e-mail from the token, not from the
+request body (NFR-09). The
 service looks the customer up by the id. If none exists, it creates a new customer, and
 otherwise it updates the old one. The rules for the name, phone number and address are
 in the Customer and Address classes, so they apply no matter which use case changes a
@@ -68,8 +68,7 @@ not planned. The controller turns it into 204, 404 or 409.
 
 \drawiofig[\linewidth]{mark-as-sent-sequence}{Sequence diagram of marking an order as sent. The inner alt fragment is the case where two administrators send the same order at the same time.}{fig:mark-as-sent-sequence}
 
- We chose a result value over exceptions, because Application must not know
-HTTP, and the controller should not have to guess what an exception means.
+ 
 
 \subsection{Design of the Order Cycle}
 
@@ -79,8 +78,7 @@ HTTP, and the controller should not have to guess what an exception means.
 
 When the customer signs up, the subscription starts with a planned order. The order
 stays planned until an administrator marks it as sent. Then the order gets its sent date
-and an expiry date one year later. The expiry date is calculated with AddYears in .NET,
-so a leap year does not move the date. 14 days before the expiry date, the subscription
+and an expiry date one year later. Fourteen days before the expiry date, the subscription
 is ready for its next order, which copies the package types and quantities of the
 previous one.
 
@@ -111,23 +109,16 @@ and the rule in the tests cannot drift apart. The check uses ``less than or equa
 run plans it.
 
 If two administrators mark the same order as sent at the same time, only one of them
-must succeed. The sent date is a concurrency token in EF Core, so the second save finds
-that the row has changed and fails. The repository turns the EF Core exception into its
+must succeed. The sent date is a concurrency token in EF Core \cite{microsoft-efcore-concurrency},
+so the second save finds that the row has changed and fails. The repository turns the EF Core exception into its
 own exception, which the service turns into the result not planned, and the second administrator
 gets 409.
 
-A replaced package type cannot be ordered, and the next order uses the same package
-types as the previous one. Version 1.0 has no way to replace a package type, because
-new versions of a package type (FR-15) are a could-have, so the case never occurs. If it
-is built, the next order has to choose the new version instead.
 
-If the database cannot be reached, a shared exception handler answers 503 with a
-message the apps can show, instead of a 500 without an explanation.
 
 \subsection{Database}
 
-The tables are made from the entities with EF Core migrations
-(\autoref{sec:arch-data}). The mapping is in the DbContext, so Domain does not know about
+The mapping is in the DbContext, so Domain does not know about
 tables. Some rules are in both Domain and the database. A quantity of at least one is a
 check constraint on the order lines and the package contents. A package type can only
 appear once in an order, and a Keycloak account can only have one customer.
@@ -170,8 +161,7 @@ The design also decides what is easy to change. A new package type is data and n
 no code, because the order lines refer to package types and not to fixed products. A
 new endpoint touches all four projects, but follows the same pattern every time. A
 notification before the next order (FR-20) can be sent from the use case that plans
-the next orders, without changing Domain. A third app would use the same API client
-and get the same rules, because no rule is in the apps.
+the next orders, without changing Domain. 
 
 \subsection{Tests and Results}
 
@@ -236,14 +226,12 @@ When the customer opens the app, the home screen asks for the customer with GET
 /customer. If the API answers 404, the user is new, and the app goes to onboarding. After
 the name and address are saved, the customer builds the first order from the package
 types from GET /package-types, confirms it, and the app sends it with POST
-/subscription. \autoref{fig:signup-ssd} in \autoref{ch:requirements} shows the same
-flow as a system sequence diagram.
+/subscription. \autoref{fig:signup-ssd} in \autoref{ch:requirements} shows the same flow as a sequence diagram.
 
 \subsection{Implementation}
 
 The app has no business rules. It does not calculate expiry dates or when the next order
-comes, but shows the dates the API sends. The rules then only exist in the backend, and a
-change of a rule does not need a new version of the app.
+comes, but shows the dates the API sends. The rules then only exist in the backend, and a changed rule does not need a new version of the app.
 
 Every screen that loads data has four states: loading, error, empty and data. An error
 has a button to try again. A screen therefore never shows a blank page when the network

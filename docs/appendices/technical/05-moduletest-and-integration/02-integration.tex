@@ -23,6 +23,11 @@
   1.8 & 25-11-2026 & Group 3 & The onboarding endpoint is now /customer and its controller CustomerController \\
 \end{versionhistory}
 
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
 \section{Purpose}
 This document describes the plan and strategy for integration tests of the PrepMeUp system.
 The purpose of the plan is to step-by-step ensure that all parts of the system work together through their interfaces.
@@ -47,9 +52,9 @@ Note that sub-plans might use other strategies locally.
 
 \subsection{How the strategy is carried out}
 
-\textbf{Part 1} has the backend plans, where backend is tested bottom-up. They test the backend from the database up to the controllers, and the controllers are tested through HTTP with test tokens. The authentication and authorization plan is the exception.
+\textbf{Backend Integration} has the backend plans, where backend is tested bottom-up. They test the backend from the database up to the controllers, and the controllers are tested through HTTP with test tokens. The authentication and authorization plan is the exception.
 
-\textbf{Part 2} has the user story plans, where the apps (mobile-app and admin panel) are tested top-down. A user story plan is a flow through the system that realises one or more of the user stories in the requirements specification, for example signing up and getting a first order. It follows the flow from an app to the database. The top part is the customer app or the admin panel, and the backend is the one that part 1 already tested, so a user story plan does not test it again.
+\textbf{User Story Integration} has the user story plans and integrates the front-end. Here, the apps (mobile-app and admin panel) are tested top-down. A user story plan is a flow through the system that realises one or more of the user stories in the requirements specification, for example signing up and getting a first order. It follows the flow from an app to the database. The top part is the customer app or the admin panel, and the backend is the one that part 1 already tested, so a user story plan does not test it again.
 
 \textbf{The two parts meet at the API controllers}
 
@@ -599,7 +604,7 @@ The test starts NextOrderPlanner on the whole API, with the real service, reposi
 
 The test only covers a subscription that is ready. That the planner logs a failure and keeps running is not tested.
 
-\section{User Story Integration Plans}
+\section{User Story Integration}
 
 \subsection{Rules for the User Story Plans}
 \begin{itemize}

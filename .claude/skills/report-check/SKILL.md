@@ -26,7 +26,7 @@ Vis både totalen, tallet pr. kapitel og hvor mange tegn der er tilbage. Tæller
 
 ## 2. Struktur mod AU-ECE-skabelonen
 
-Læs kapitelrækkefølgen i `context/projekt/markdown/13-rapport/rapportskabelon-au-ece.md` og hold den op mod `docs/report/chapters/`. Rapporten har i dag: 01 introduction, 02 method, 03 requirements, 04 architecture, 05 design, 06 integration-testing, 07 acceptance-testing, 08 discussion, 09 conclusion. Rapportér afvigelser: manglende afsnit fra skabelonen, afsnit i forkert kapitel, tomme sektioner.
+Læs kapitelrækkefølgen i `context/projekt/markdown/13-rapport/rapportskabelon-au-ece.md` og hold den op mod `docs/report/chapters/`. Rapporten har i dag: 01 introduction, 02 method, 03 requirements, 04 architecture, 05 design, 06 integration-testing, 07 acceptance-testing, 08 discussion, 09 conclusion. Rapportér afvigelser: manglende afsnit fra skabelonen, afsnit i forkert kapitel, tomme sektioner. Undtagelse: skabelonens afsnit 2.4 (Brug af AI) er bevidst udeladt, fordi AI-brugen står i bilag 8.3 (AU's skema). Rapportér det ikke som manglende.
 
 ## 3. Fund
 
@@ -48,14 +48,13 @@ Aldrig omskrevet tekst. Tjek:
 
 Mind altid om til sidst:
 
-- `docs/appendices/process/08-team/03-ai-declaration.tex` **skal** afleveres som bilag, når AI er brugt. Den udfyldes manuelt af gruppen.
-- Rapportens afsnit om brug af AI (kapitel 2) skal dække alle fire: **Delegation** (hvad blev uddelegeret), **Description** (hvordan blev værktøjet brugt - prompts, workflow), **Discernment** (hvordan blev outputtet bedømt og verificeret) og **Diligence** (ansvarlighed og transparens - hvem står inde for koden).
+- `docs/appendices/process/08-team/03-ai-declaration-au-form.pdf` (eksporteret fra AU's skema, `03-ai-declaration-au-form.docx`) **skal** afleveres som bilag 8.3, når AI er brugt. Skemaet udfyldes manuelt af gruppen. Tjek at PDF'en findes og er eksporteret efter sidste ændring i `.docx`-filen.
 
 ## Kilder
 
 Afslut svaret med en **Kilder**-sektion med markdown-links i formatet `[sti:linjer](sti#Lx-Ly)`. Slå op via `context/INDEX.md` før du læser kursusmateriale. Findes et krav ikke i materialet, skriv `⚠ Ikke i kursusmaterialet: <begrundelse>`.
 
-- [context/projekt/markdown/13-rapport/rapportskabelon-au-ece.md](context/projekt/markdown/13-rapport/rapportskabelon-au-ece.md) - kapitelstruktur, AI-afsnittet
+- [context/projekt/markdown/13-rapport/rapportskabelon-au-ece.md](context/projekt/markdown/13-rapport/rapportskabelon-au-ece.md) - kapitelstruktur
 - [context/projekt/markdown/13-rapport/god-rapportskrivning.md](context/projekt/markdown/13-rapport/god-rapportskrivning.md) - skriveregler
 - [context/projekt/markdown/13-rapport/l27-projektrapport.md](context/projekt/markdown/13-rapport/l27-projektrapport.md) - krav til projektrapporten
 - [context/projekt/markdown/13-rapport/lean-dokumentation.md](context/projekt/markdown/13-rapport/lean-dokumentation.md) - omfang og dokumentationsniveau

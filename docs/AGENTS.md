@@ -61,6 +61,7 @@ Agenter tegner og retter diagrammer med skill'en `drawio-skill` (`.claude/skills
 - `latexmk` køres fra `docs/`, ikke fra repo-roden. Det er dér `main.tex` og `latexmkrc` ligger.
 - `latexmkrc` er lokal og **må ikke committes** — den har maskinspecifikke stier (fx draw.io-binærens placering). Hver bruger kopierer `latexmkrc.example`.
 - `build/` er gitignored og kan altid slettes; alt i den genskabes.
+- **Aflevering:** `bash docs/scripts/hand-in.sh` (eller `make hand-in`) bygger rapporten og alle bilag og samler dem i `build/hand-in/` med bilagsnummeret i filnavnet, fx `appendices/technical/01-specifications/1.1-project-thesis.pdf`. `INDEX.txt` lister alle filer, og `build/PrepMeUp-hand-in.zip` er klar til upload, hvis `zip` findes. Skabelonerne 9.1 og 10.1 springes over. Kræver en lokal `latexmkrc`. På Windows med msys64-`make` fejler MiKTeX's `latexmk`; kør scriptet direkte i Git Bash.
 - Bilag er standalone-dokumenter og kompilerer hver for sig: `latexmk -r ../../../latexmkrc -pdf -outdir=build <fil>.tex` i bilagets egen mappe. `-r` indlæser `docs/latexmkrc`, så draw.io-reglen kører, og et ændret diagram eksporteres i samme build. Uden `-r` bruger bilaget den PDF, der i forvejen ligger i `assets/drawio/`. Alle bilag ligger tre mapper under `docs/`. VS Code's recipe i `.vscode/settings.json` sender samme `-r` med og kræver derfor en lokal `docs/latexmkrc`. `-outdir=build` er obligatorisk: `latexmkrc` læses kun fra `docs/`, og uden flaget lægges `.aux`/`.bbl` ved siden af `.tex`-filen, hvorefter VS Code's build kører `bibtex` i stedet for `biber` og fejler.
 
 ## Længde
@@ -69,4 +70,6 @@ Rapportens brødtekst fra `report/chapters/01-introduction.tex` til og med `09-c
 
 ## AI-deklaration
 
-`appendices/process/08-team/03-ai-declaration.tex` udfyldes **i hånden** før aflevering og **skal** med som bilag, når AI er brugt i projektet. Claude skriver den ikke.
+Bilag 8.3 er AU's officielle skema, `appendices/process/08-team/03-ai-declaration-au-form.docx`. Det udfyldes **i hånden** i Word før aflevering og **skal** med som bilag, når AI er brugt i projektet. Claude skriver det ikke. Der er ingen `.tex`-version.
+
+Eksportér skemaet til `appendices/process/08-team/03-ai-declaration-au-form.pdf` og commit den. `hand-in.sh` kopierer PDF'en til `build/hand-in/` som bilag 8.3 og melder en fejl, hvis den mangler. Eksportér igen, hver gang `.docx`-filen ændres.

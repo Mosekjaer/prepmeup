@@ -1,5 +1,7 @@
 \chapter{Design and Implementation}\label{ch:design}
 
+The architecture splits the system into containers and layers, but leaves open how each
+of them works inside.
 This chapter describes how the three applications from \autoref{fig:c4-containers} are
 designed and built: the Web API, the customer app and the admin panel. We go from the
 top and down, so each section starts with the parts of the subsystem and how they work
@@ -60,9 +62,13 @@ otherwise it updates the old one. The rules for the name, phone number and addre
 in the Customer and Address classes, so they apply no matter which use case changes a
 customer.
 
-Marking an order as sent takes the same path. OrderService answers with a value that
-says what happened: sent, not found or not planned. The controller turns it into 204,
-404 or 409. We chose a result value over exceptions, because Application must not know
+Marking an order as sent takes the same path, as \autoref{fig:mark-as-sent-sequence}
+shows. OrderService answers with a value that says what happened: sent, not found or
+not planned. The controller turns it into 204, 404 or 409.
+
+\drawiofig[\linewidth]{mark-as-sent-sequence}{Sequence diagram of marking an order as sent. The inner alt fragment is the case where two administrators send the same order at the same time.}{fig:mark-as-sent-sequence}
+
+ We chose a result value over exceptions, because Application must not know
 HTTP, and the controller should not have to guess what an exception means.
 
 \subsection{Design of the Order Cycle}
@@ -79,7 +85,11 @@ is ready for its next order, which copies the package types and quantities of th
 previous one.
 
 Nobody starts the next order by hand. NextOrderPlanner runs every 5 minutes and asks
-SubscriptionService to plan the next orders. The rule for when a subscription is ready
+SubscriptionService to plan the next orders, as \autoref{fig:next-order-planner-sequence}
+shows.
+
+\drawiofig[\linewidth]{next-order-planner-sequence}{Sequence diagram of the background service that plans the next orders. The rule from Subscription becomes the WHERE clause of the query.}{fig:next-order-planner-sequence}
+ The rule for when a subscription is ready
 is written once, as an expression in Subscription (\autoref{lst:next-order-rule}).
 
 \begin{code}[H]
@@ -131,25 +141,58 @@ ticks in UTC when the provider is SQLite, and the same query works on both datab
 The standard package types follow the guidelines from the Danish Emergency Management
 Agency \cite{brs-forberedt}. They are added automatically when the database is set up.
 
+\subsection{Design Decisions}
+
+\autoref{tab:design-decisions} collects the decisions from this section with the
+alternative we did not choose.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
+        \hline
+        \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\
+        \hline
+        The service returns a result value & Throw exceptions and map them in a middleware & Application does not know HTTP, and the controller does not have to guess what an exception means \\
+        The rule for the next order is one expression & A C\# method in Domain and a separate query in the repository & The query and the unit tests use the same rule, so they cannot drift apart \\
+        A background service inside the API & A separate worker or a scheduler such as cron & Nothing extra to deploy. It only works while the API runs in one copy (\autoref{sec:disc-architecture}) \\
+        The sent date is a concurrency token & Lock the row while it is sent & Two administrators never wait for each other, and the second gets 409 \\
+        The status of an order is derived from the sent date & A status column & The status and the sent date can never disagree \\
+        The time comes from IClock & Read the system clock directly & A test can set the time, so the 14 days can be tested without waiting \\
+        Expiry with AddYears & Add 365 days & A leap year does not move the date \\
+        \hline
+    \end{tabular}
+    \caption{Design decisions in the backend.}
+    \label{tab:design-decisions}
+\end{table}
+
+The design also decides what is easy to change. A new package type is data and needs
+no code, because the order lines refer to package types and not to fixed products. A
+new endpoint touches all four projects, but follows the same pattern every time. A
+notification before the next order (FR-20) can be sent from the use case that plans
+the next orders, without changing Domain. A third app would use the same API client
+and get the same rules, because no rule is in the apps.
+
 \subsection{Tests and Results}
 
-The backend has 139 unit tests and 139 integration tests, and they all pass on the main
+\beforehandin{check the test numbers in this chapter: 139, 139, 82 and 41 on 2 December} The backend has 139 unit tests and 139 integration tests, and they all pass on the main
 branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. Appendix
 5.1 lists all the module tests, and Appendix 5.2 has the integration plans.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}p{5.6cm} p{6.6cm} l@{}}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm} >{\raggedright\arraybackslash}p{6.6cm} l}
         \hline
-        Test class & What it checks & Result \\
+        \textbf{Test class} & \textbf{What it checks} & \textbf{Result} \\
         \hline
-        OrderTests, OrderExpiryTests & An order is planned until it is sent, and expires one year after & Pass \\
-        SubscriptionNextOrderShouldBePlannedTests & The next order is only due for an active subscription with nothing waiting, 14 days before expiry & Pass \\
-        SubscriptionPlanNextOrderTests & The next order copies the previous one & Pass \\
-        OrderServiceTests & Marking as sent uses the clock and answers not found or not planned & Pass \\
-        SubscriptionReadyForNextOrderTests & The rule works as an SQL query & Pass \\
-        NextOrderPlannerTests & The background service plans the next order & Pass \\
-        AdminMarkOrderShippedEndpointTests & The endpoint answers 204, 401, 403, 404 and 409 & Pass \\
+        OrderTests, OrderExpiryTests & An order is planned until it is sent, and expires one year after & \cellcolor{hlgreen}Pass \\
+        SubscriptionNextOrder\allowbreak ShouldBePlannedTests & The next order is only due for an active subscription with nothing waiting, 14 days before expiry & \cellcolor{hlgreen}Pass \\
+        SubscriptionPlanNextOrderTests & The next order copies the previous one & \cellcolor{hlgreen}Pass \\
+        OrderServiceTests & Marking as sent uses the clock and answers not found or not planned & \cellcolor{hlgreen}Pass \\
+        SubscriptionReadyForNextOrderTests & The rule works as an SQL query & \cellcolor{hlgreen}Pass \\
+        NextOrderPlannerTests & The background service plans the next order & \cellcolor{hlgreen}Pass \\
+        AdminMarkOrderShippedEndpointTests & The endpoint answers 204, 401, 403, 404 and 409 & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
     \caption{Tests of the order cycle in the backend.}
@@ -179,9 +222,13 @@ follows the orders. The screens follow the mockups in Appendix 4.2.
 The app uses Expo Router, so each screen is a file, and the folders decide the
 navigation. The home screen, the orders and the profile are tabs. Onboarding, building
 the order, confirming it and the details of a package type are screens on top of the
-tabs. Two modules are shared by all screens. One sets up the clients generated from the
-OpenAPI document, and the other handles the login with Keycloak and keeps the token in
-the phone's secure storage.
+tabs. \autoref{fig:customer-app-navigation} shows how the customer moves between them.
+
+\drawiofig[\linewidth]{customer-app-navigation}{Navigation in the customer app. The dashed box is Keycloak's page, and the dashed arrow goes back.}{fig:customer-app-navigation}
+
+ Two modules are shared by all screens. One sets up the clients generated from the
+OpenAPI document, and the other handles the login with Keycloak. It keeps the access
+token in memory and the refresh token in the phone's secure storage.
 
 \subsection{Interaction Between Components}
 
@@ -199,13 +246,48 @@ change of a rule does not need a new version of the app.
 
 Every screen that loads data has four states: loading, error, empty and data. An error
 has a button to try again. A screen therefore never shows a blank page when the network
-or the API fails.
+or the API fails. \autoref{fig:app-home-screenshot} shows the home screen of a customer
+with a subscription.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\linewidth]{assets/images/acceptance/app-home-subscribed.png}
+    \caption{The home screen of the customer app on Android after the customer has signed up.}
+    \label{fig:app-home-screenshot}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][6cm][c]{0.3\linewidth}{\centering\textcolor{red}{\textbf{PLACEHOLDER}\\ Screenshot of the Build order screen with package types and quantities}}}
+    \caption{The build order screen, where the customer chooses the number of each package type.}
+    \label{fig:app-build-order-screenshot}
+\end{figure}
 
 \subsection{Tests and Results}
 
 The app has 82 tests with Vitest, which all pass. A test renders a screen with
 react-native-web and a fake API client, and checks what the user sees in each of the four
 states. The login and the navigation are tested in the same way.
+\autoref{tab:design-app-tests} shows what the tests cover.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.6cm} r l}
+        \hline
+        \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
+        \hline
+        Login & Sign in, sign out, renewing the token and keeping the login after a restart & 20 & \cellcolor{hlgreen}Pass \\
+        Home & The four states and the subscription summary & 15 & \cellcolor{hlgreen}Pass \\
+        Building the order & Choosing quantities, the package contents and confirming the order & 22 & \cellcolor{hlgreen}Pass \\
+        Orders & The next order with its date, status and packages & 7 & \cellcolor{hlgreen}Pass \\
+        Onboarding and profile & Saving name and address and showing them & 10 & \cellcolor{hlgreen}Pass \\
+        Navigation & The tabs that only show when signed in & 5 & \cellcolor{hlgreen}Pass \\
+        API setup & The address of the API and a new token after a 401 & 3 & \cellcolor{hlgreen}Pass \\
+        \hline
+    \end{tabular}
+    \caption[Tests of the customer app]{Tests of the customer app. \beforehandin{update the numbers if tests are added}}
+    \label{tab:design-app-tests}
+\end{table}
 
 \subsection{Summary}
 
@@ -225,6 +307,9 @@ The admin panel uses React Router. A login gate surrounds all pages. It logs the
 in with Keycloak and calls GET /admin/ping to check that the user has the admin role.
 The dispatch queue is the main page. Its calls to the API are in two hooks, one that
 loads the planned orders and one that marks an order as sent.
+\autoref{fig:admin-panel-navigation} shows the login gate and the pages behind it.
+
+\drawiofig[0.7\linewidth]{admin-panel-navigation}{Navigation in the admin panel. Only a user with the admin role gets past the login gate.}{fig:admin-panel-navigation}
 
 \subsection{Interaction Between Components}
 
@@ -232,6 +317,14 @@ The dispatch queue loads the planned orders, sorted by the API with the earliest
 shows the customer, the address and the contents. When the administrator marks an order
 as sent, the button is disabled until the API answers, so the same order is not sent
 twice by a double click. After 204, the list is loaded again, and the order is gone.
+\autoref{fig:admin-dispatch-screenshot} shows the dispatch queue with one planned order.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{assets/images/acceptance/admin-dispatch-queue.png}
+    \caption{The dispatch queue in the admin panel.}
+    \label{fig:admin-dispatch-screenshot}
+\end{figure}
 
 \subsection{Design and Implementation}
 
@@ -244,7 +337,26 @@ of its own and only reacts to the status codes.
 \subsection{Tests and Results}
 
 The admin panel has 41 tests with Vitest, which all pass. They cover the login gate, the
-router, the four states of the dispatch queue and the answers to marking an order as sent.
+router, the four states of the dispatch queue and the answers to marking an order as sent,
+as \autoref{tab:design-admin-tests} shows.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.6cm} r l}
+        \hline
+        \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
+        \hline
+        Login gate & Sign in, the admin check, no access and errors & 10 & \cellcolor{hlgreen}Pass \\
+        Dispatch queue & The four states and the list of planned orders & 10 & \cellcolor{hlgreen}Pass \\
+        Marking as sent & The answers 204, 404, 409 and other errors & 6 & \cellcolor{hlgreen}Pass \\
+        Loading planned orders & Loading, an empty list and errors & 5 & \cellcolor{hlgreen}Pass \\
+        Router and layout & The pages, the menu and unknown addresses & 7 & \cellcolor{hlgreen}Pass \\
+        Configuration & The addresses of the API and Keycloak & 3 & \cellcolor{hlgreen}Pass \\
+        \hline
+    \end{tabular}
+    \caption[Tests of the admin panel]{Tests of the admin panel. \beforehandin{update the numbers if tests are added}}
+    \label{tab:design-admin-tests}
+\end{table}
 
 \subsection{Summary}
 

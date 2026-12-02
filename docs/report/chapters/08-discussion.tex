@@ -1,5 +1,7 @@
 \chapter{Discussion}\label{ch:discussion}
 
+The tests show that the system does what the requirements say, but not whether the
+choices behind it were right.
 In this chapter we look back at the problem, the process, the requirements, the tests
 and the architecture, and at what our choices led to.
 
@@ -31,6 +33,23 @@ and that time could have gone to the should-haves.
 
 \section{Process and Method}\label{sec:disc-process}
 
+The work on scope before the first sprint paid off through the whole project. At the
+first retrospective on 30 September we noted that the scope was small enough for
+everyone to see the whole system and still go into their own tasks (Appendix 10.3).
+Later decisions were easier for the same reason. When the orders changed from a
+household profile to package types, and when we decided on 28 October to build only
+the must-have requirements, the boundaries and priorities were already written down,
+so each decision was made at a single sprint planning instead of leading to a new plan.
+
+Keeping the report in the same repository as the code turned out to be one of the
+choices we were most pleased with. When a diagram changed, the report and every
+appendix that used it got the new version at the next build, and when the code
+changed, the text describing it could be changed in the same pull request and reviewed
+together with it. The same went for the velocity numbers, which are written once and
+drawn into both the burn-up chart and the tables. The cost was that everyone had to
+install LaTeX and draw.io and learn to build the documents locally, and a change to the
+report went through a pull request like a change to the code.
+
 Scrum fitted the project. The requirements changed, and with short sprints we could
 change the plan at every sprint planning instead of following a plan from September.
 
@@ -59,6 +78,8 @@ one to three weeks, so the numbers are hard to compare.
 We had no real Product Owner (\autoref{sec:method-roles}). The MoSCoW priorities
 settled what to build first, as they did on 28/10. The downside is that nobody
 outside the group questioned the requirements.
+
+\beforehandin{when the work distribution in \autoref{tab:work-distribution} is filled in, write a few sentences on how the split into sub-teams from sprint 5 worked, and what we would divide differently}
 
 The rules for AI also changed along the way. We changed what AI may do on the board
 three times (Appendix 7.2). We also learned that text written by AI tends to be too
@@ -126,6 +147,18 @@ The generated API client paid off when we renamed the customer endpoint. We gene
 the client again, and the four files in the customer app that called the endpoint
 followed. No app was left calling an address that no longer existed.
 
+We chose Expo for the customer app, so both apps use the same React, hooks and
+TypeScript (Appendix 2.1). That paid off in part. At least four of us have committed to
+both apps, and the API client, the TypeScript setup and the test tool are shared. The
+cost showed in two places. React Native cannot run in Vitest, so the tests render the
+screens with React Native for Web and do not show how a screen looks on a phone. We
+only checked that by hand. A web build (FR-16) was one of the reasons to choose Expo,
+but the app keeps the refresh token in SecureStore, which only exists on Android and
+iOS, so the app does not run on the web without another way to store it. With .NET MAUI
+the customer app would share its language with the backend instead, but the admin
+panel would still be React. We think Expo was the right choice for a group that works
+across both apps, but the web did not come for free.
+
 Some design choices only hold while the system is small. The next order is planned
 by a background service inside the API that looks every five minutes. That is simple
 and enough for us, but we have not looked at what happens if the API runs in more
@@ -162,6 +195,9 @@ The first letter, d, means directory, so the realm file had become an empty
 directory. Keycloak found nothing to import and started normally. Each part did what
 its documentation says. The mistake was ours. We had assumed that a relative path
 means the same thing on a developer machine and on the server.
+\autoref{fig:realm-import-failure} shows the two paths side by side.
+
+\drawiofig[\linewidth]{realm-import-failure}{The same compose file locally and on the first deployment to Coolify. Nothing failed with an error, so the problem was first seen in the API.}{fig:realm-import-failure}
 
 We fixed it by not depending on how the platform handles paths. We now build a small
 image on top of the Keycloak image with the realm file copied in, so the file is part

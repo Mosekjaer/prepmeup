@@ -1,16 +1,16 @@
 \begin{titlepage}
 	%	Edit titles in report/meta.sty
-	\renewcommand{\sfdefault}{phv}
+	\renewcommand{\sfdefault}{Inter-LF}
 	\sffamily
 	\begin{tikzpicture}[remember picture, overlay]
 		\fill[preppaper] (current page.south west) rectangle (current page.north east);
 		\fill[prepgreen] (current page.north west) rectangle ([yshift=-10.6cm]current page.north east);
 
-		\node[anchor=north, text=prepmuted, font=\small] at ([yshift=-2.2cm]current page.north)
+		\node[anchor=north, text=prepmuted, font=\footnotesize\fontseries{m}\selectfont] at ([yshift=-2.2cm]current page.north)
 			{SEMESTER PROJECT REPORT\quad\textperiodcentered\quad SW4PRJ4 -- GROUP 3};
 		\node[anchor=north, font=\fontsize{80}{80}\selectfont] at ([yshift=-3.1cm]current page.north)
-			{\textcolor{prepmuted}{Prep}\textcolor{white}{\bfseries MeUp}};
-		\node[anchor=north, text=prepmint, font=\Large] at ([yshift=-6.5cm]current page.north)
+			{\textcolor{prepmuted}{\fontseries{l}\selectfont Prep}\textcolor{white}{\fontseries{sb}\selectfont MeUp}};
+		\node[anchor=north, text=prepmint, font=\Large\fontseries{l}\selectfont] at ([yshift=-6.5cm]current page.north)
 			{\DocTitle};
 
 		\begin{scope}
@@ -21,12 +21,17 @@
 
 		\node[anchor=south, text=prepgreen, align=center, font=\small] at ([yshift=1.6cm]current page.south) {%
 			\DocAuthor\\[0.6cm]
-			{\bfseries Supervisor}\enspace\DocSupervisor
+			{\fontseries{sb}\selectfont Supervisor}\enspace\DocSupervisor
 			\quad\textperiodcentered\quad
-			{\bfseries Hand-in}\enspace 11 December 2026
+			{\fontseries{sb}\selectfont Hand-in}\enspace 11 December 2026
 			\quad\textperiodcentered\quad
-			{\bfseries Characters}\enspace\DocNbrCharacters{} of 72,000\\[0.9cm]
-			\includegraphics[width=1.3cm]{assets/images/ausegl_blaa.png}\\[0.3cm]
-			{\footnotesize AARHUS UNIVERSITY\quad\textperiodcentered\quad Department of Electrical and Computer Engineering}};
+			{\fontseries{sb}\selectfont Characters}\enspace\DocNbrCharacters{} of 72,000\\[0.9cm]
+			\begin{tabular}{@{}c@{\hspace{0.45cm}}l@{}}
+				\raisebox{-0.5\height}{\includegraphics[width=2cm]{assets/images/ausegl_blaa.png}} &
+				\begin{tabular}{@{}l@{}}
+					{\fontseries{sb}\selectfont AARHUS UNIVERSITY}\\[0.1cm]
+					{\footnotesize Department of Electrical and Computer Engineering}
+				\end{tabular}
+			\end{tabular}};
 	\end{tikzpicture}
 \end{titlepage}

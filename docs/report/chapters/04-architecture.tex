@@ -76,7 +76,7 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
     \centering
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
         \hline
-        Requirement or risk & Why it matters for the architecture & What the architecture does \\
+        \textbf{Requirement or risk} & \textbf{Why it matters for the architecture} & \textbf{What the architecture does} \\
         \hline
         NFR-04: if the database is down, the API answers 503 with an English message & Every endpoint uses the database, so every endpoint can fail in the same way & Only the Web API talks to the database, so one error handler in the Api project turns every database error into 503 with an English message \\[6pt]
         NFR-05: with 10 users at once, 90\% of the requests are answered in under 1 second. Risk R3: NFR-05 fails, because everything runs on one server & The API, both databases and Keycloak share one server & We measured instead of guessing. With 10 users calling GET /customer on the deployed API, 90\% of the requests were answered in 47 ms, far under the limit of 1 second (Appendix 6.1) \\[6pt]

@@ -7,17 +7,17 @@ The unit tests in \autoref{ch:design} show that each class works on its own. An 
 The integration tests is planned from the dependency tree of the system (Appendix 5.2). 
 \drawiofig[\linewidth]{dependency-tree}{Dependency tree of the system.}{fig:dependency-tree}
 
-Note that, Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API's authentication validates the tokens. The controllers do not call Keycloak, but they need the request to be authenticated, so integration tests of the controllers need either Keycloak or test tokens.
+Note that, Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API's authentication validates the tokens. The controllers do not call Keycloak, but they need the request to be authenticated, so integration tests of the controllers need either Keycloak or test tokens.\\
 
-The integration plan is split into 2 parts Backend integration and User story integration. Combined they result in a sandwich approach to system integration. As the backend integration builds the system from the bottom-up, testing the database first up to the controllers.
-The user story plan builds from the client app, 
-A part is integrated when its unit tests pass and the parts below it are in place. The plans are in two groups. The backend plans follow each feature from the database up to the controllers, for example onboarding and the next order. The user story plans follow a flow from an app to the database, and they use the backend that the first group has already tested. We have two user story plans: signing up with a first order (FR-01, FR-03), and the administrator sending an order (FR-05, FR-06, NFR-10). The login of the customer and of the administrator, and the automatic next order (FR-19), are tested in the backend plans and have no user story plan of their own.
+The integration plan is split into 2 parts Backend integration and User story integration. Combined they result in a sandwich approach to system integration. As the backend integration builds the system from the bottom-up, testing the database first up to the controllers.\\
+
+The user story plans integrates the frontend. Here the client apps are tested top-down. The user story plans follow a flow from an client app to the database, and they use the backend that the first part of the integration plan has already tested. We have two user story plans: signing up with a first order (FR-01, FR-03), and the administrator sending an order (FR-05, FR-06, NFR-10). The login of the customer and of the administrator, and the automatic next order (FR-19), are tested in the backend plans and have no new functionality to test for the user stories.\\
 
 This chapter describes the strategy and shows the integration test of sending an order. The other plans, with all their steps, are in Appendix 5.2.
 
 \section{Test Strategy}\label{sec:int-strategy}
 
-We use collaboration integration. A feature or a user story is integrated with the parts it needs, and each step adds one part. If a test fails, we know which connection is wrong. We did not integrate the whole system in one go, because a failure would then not tell us where to look.
+A feature or a user story is integrated with the parts it needs, and each step adds a new part. If a test fails, it should be easier to determine which connection is wrong. We did not integrate the whole system in one go, because a failure would then not tell us where to look.
 
 The backend plans are built from the bottom of the dependency tree. When a class has another real class below it, we first test the two together, and then the whole feature through its endpoint. The apps are built from the top. First an app runs against a fake api-client, and then against the real API. The two meet in the last step of each user story plan. This is a sandwich strategy, with the backend bottom-up and the apps top-down.
 
@@ -86,8 +86,6 @@ In step 1 the api-client is faked, so the tests run without the API. They render
 The integration tests found real problems. In the plan for onboarding, a token that was valid but had no user id gave the answers 404 and 500, and we fixed it so that the API now answers 401. We ran the test before the fix, and it failed, so we know that the test hits the actual problem.
 
 The plans have three limits. First, the backend tests use SQLite, and production uses SQL Server. The two behave differently, for example with the ticks of a date. We handled this with one step against a real SQL Server and with a query that works on both, but a difference in another place would not be found before the system is deployed. Second, Keycloak is faked in most steps, so the tests do not show that a real token from Keycloak is accepted. Only the last steps, run by hand against the deployed system, do. Third, we have only two user story plans. The screens for the customer's orders and profile are covered by the unit tests of the app and by the acceptance test, but not by an integration plan.
-
-We planned the integration from the dependency tree before building it. The tree gave us the order to build and test in, and with one part added in each step, a failure was easy to place.
 
 \section{Summary}\label{sec:int-summary}
 

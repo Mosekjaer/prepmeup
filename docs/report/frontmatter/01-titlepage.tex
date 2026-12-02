@@ -13,8 +13,11 @@
 		\node[anchor=north, text=prepmint, font=\Large] at ([yshift=-6.5cm]current page.north)
 			{\DocTitle};
 
-		\node[anchor=north, inner sep=0pt] at ([yshift=-8.6cm]current page.north)
-			{\includegraphics[width=15.8cm]{\DocTitlePicture}};
+		\begin{scope}
+			\clip[rounded corners=10pt] ([xshift=-7.9cm, yshift=-8.6cm]current page.north) rectangle ([xshift=7.9cm, yshift=-17.82cm]current page.north);
+			\node[anchor=north, inner sep=0pt] at ([yshift=-8.6cm]current page.north)
+				{\includegraphics[width=15.8cm]{\DocTitlePicture}};
+		\end{scope}
 
 		\node[anchor=south, text=prepgreen, align=center, font=\small] at ([yshift=1.6cm]current page.south) {%
 			\DocAuthor\\[0.6cm]

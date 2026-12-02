@@ -48,8 +48,7 @@ Aldrig omskrevet tekst. Tjek:
 
 Mind altid om til sidst:
 
-- `docs/appendices/process/08-team/03-ai-declaration.tex` **skal** afleveres som bilag, når AI er brugt. Den udfyldes manuelt af gruppen.
-- Rapportens afsnit om brug af AI (kapitel 2) skal dække alle fire: **Delegation** (hvad blev uddelegeret), **Description** (hvordan blev værktøjet brugt - prompts, workflow), **Discernment** (hvordan blev outputtet bedømt og verificeret) og **Diligence** (ansvarlighed og transparens - hvem står inde for koden).
+- `docs/appendices/process/08-team/03-ai-declaration-au-form.pdf` (eksporteret fra AU's skema, `03-ai-declaration-au-form.docx`) **skal** afleveres som bilag 8.3, når AI er brugt. Skemaet udfyldes manuelt af gruppen. Tjek at PDF'en findes og er eksporteret efter sidste ændring i `.docx`-filen.
 
 ## Kilder
 

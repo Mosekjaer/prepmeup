@@ -11,18 +11,12 @@ argument-hint: "[valgfrit kapitel, fx 04-architecture]"
 ## 1. Tegnoptælling
 
 ```bash
-cd docs
-for f in report/chapters/0[1-9]-*.tex; do
-  printf "%-40s %s\n" "$f" "$(texcount -char -template='{SUM}' "$f")"
-done
-for f in report/chapters/0[1-9]-*.tex; do
-  texcount -char -template='{SUM}' "$f"; echo
-done | awk '{s+=$1} END {printf "%d / 72000 (%d tilbage)\n", s, 72000-s}'
+python3 docs/scripts/count-characters.py
 ```
 
-`-template='{SUM}'` er det eneste flag, der giver ét rent tal pr. fil. `-q -sum` printer stadig en hel blok, som `awk` ikke kan summere.
+AU tæller 72.000 tegn **med mellemrum** (30 normalsider à 2.400 tegn), og tegn i figurer og tabeller tæller ikke med. `texcount -char` alene er forkert til det: den tæller hverken mellemrum eller tegnsætning, men tæller tekst i tabelceller. Scriptet fjerner tabeller, figurer, kode og captions, tæller bogstaver og ord med `texcount` og lægger mellemrum og tegnsætning til. Det rammer PDF'ens tekst inden for få tegn.
 
-Vis både totalen, tallet pr. kapitel og hvor mange tegn der er tilbage. Tæller **ikke** med: forside, abstract, indholdsfortegnelse, referencer, figurer, tabeller og bilag - derfor kun `chapters/01` til `09`, og derfor `10-appendix.tex` aldrig.
+Vis både totalen, tallet pr. kapitel og hvor mange tegn der er tilbage. Tæller **ikke** med: forside, abstract, indholdsfortegnelse, referencer, figurer, tabeller og bilag - derfor kun `chapters/01` til `09`, og derfor `10-appendix.tex` aldrig. Scriptet returnerer 1, hvis grænsen er overskredet.
 
 ## 2. Struktur mod AU-ECE-skabelonen
 

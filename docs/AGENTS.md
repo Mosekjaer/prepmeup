@@ -66,7 +66,7 @@ Agenter tegner og retter diagrammer med skill'en `drawio-skill` (`.claude/skills
 
 ## Længde
 
-Rapportens brødtekst fra `report/chapters/01-introduction.tex` til og med `09-conclusion.tex` må maks fylde **72.000 tegn**. Bilag tæller ikke med. Brug `/report-check` til optælling.
+Rapportens brødtekst fra `report/chapters/01-introduction.tex` til og med `09-conclusion.tex` må maks fylde **72.000 tegn med mellemrum**. Bilag, figurer og tabeller tæller ikke med. Tæl med `python3 docs/scripts/count-characters.py` eller `/report-check`, ikke med `texcount -char` alene, som udelader mellemrum.
 
 ## AI-deklaration
 

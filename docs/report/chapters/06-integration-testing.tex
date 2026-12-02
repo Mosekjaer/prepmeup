@@ -14,7 +14,7 @@ The user story plans follow a flow from an client app to the database, and they 
 
 \section{Test Strategy}\label{sec:int-strategy}
 
-A feature or a user story is integrated with the parts it needs, and each step adds a new part. If a test fails, it should be easier to determine which connection is wrong. We did not integrate the whole system in one go, because a failure would then not tell us where to look.
+A feature or a user story is integrated with the parts it needs, and each step adds a new part. If a tests in a step fails, it should be easier to determine which connection is wrong. 
 
 The backend plans are built from the bottom of the dependency tree. When a class has another real class below it, we first test the two together, and then the whole feature through its endpoint. The apps are built from the top. First an app runs against a fake api-client, and then against the real API. The two meet in the last step of each user story plan. This is a sandwich strategy, with the backend bottom-up and the apps top-down.
 

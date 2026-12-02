@@ -8,24 +8,27 @@ Here we only show an overview and the requirements that matter most.
 
 \section{System Context and Actors}\label{sec:req-users}
 
-\autoref{fig:actor-context} shows the actors around PrepMeUp. PrepMeUp has two kinds of users. The \emph{customer} is a person who wants an
+\autoref{fig:actor-context} shows the actors around PrepMeUp. PrepMeUp has two kinds of users, the
+customer and the administrator. The \emph{customer} is a person who wants an
 emergency stock at home. The customer signs up for a subscription in the customer
 app, composes the orders and receives them. The \emph{administrator} is an employee of
-PrepMeUp. The administrator maintains the package types the customers choose from and
-sends the orders. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
+PrepMeUp and works in the admin panel. There the administrator sees the planned orders and
+marks them as sent. The administrator also maintains the package types the customers choose from,
+although in version 1.0 the system creates them. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
 moves between the users and the system.
 
 \drawiofig[\linewidth]{actor-context}{Actor-context diagram of PrepMeUp. The customer and the administrator use the system, and the identity provider is a system that PrepMeUp uses.}{fig:actor-context}
 
-Both users log in through a separate identity provider. That is where they create an
+Both users go through a separate identity provider, where they create an
 account, log in and change their password, so PrepMeUp never handles a password. The
 customer creates the account on the identity provider's login page and then enters
-name and address in the app. We call that step onboarding. Only an existing
-administrator can make another user an administrator. How the system and the identity
-provider fit together is shown in Appendix 3.3.
+name and address in the app, a step we call onboarding. Anyone can create an account, but only an existing
+administrator can make another user an administrator. Appendix 3.3 shows how the system and the identity
+provider fit together.
 
-Payment is not part of version 1.0. In a later version it is simulated: the customer
-pays a subscription fee to a stored, fake card, and no money is charged. There is no real grocery supplier either. Hardware, logistics and
+Payment is not part of version 1.0, and when it is added, it will only be simulated:
+the customer pays with a stored, fake card, and no money is charged.
+There is also no real grocery supplier, and hardware, logistics and
 the actual supply of goods are outside the project.
 
 \section{Functional Requirements}\label{sec:req-functional}
@@ -35,8 +38,10 @@ the actual supply of goods are outside the project.
 PrepMeUp has no real customer we could interview, so we came up with the requirements
 ourselves, together as a group, starting from the project idea in Appendix 1.1. We
 wrote them down in the requirements specification and changed them when we learned
-more, which is why the specification has versions. We have written the requirements as user stories, grouped into six epics.
-\autoref{tab:epics} shows the epics and the functional requirements that realise them.
+more, so the specification in Appendix 1.2 has a version history. We also wrote
+user stories and grouped them into six epics.
+\autoref{tab:epics} shows the epics and the requirements that realise them. The table
+also covers parts that are not in version 1.0.
 
 \begin{table}[H]
     \centering
@@ -47,7 +52,7 @@ more, which is why the specification has versions. We have written the requireme
         Account & Creating an account, logging in, changing the password and deleting the account & FR-01, FR-08, FR-21 \\
         Order contents & Choosing the number of adult and child packages, their package types and extra equipment & FR-07, FR-09, FR-13 \\
         Subscription and orders & Getting a new order before the old one expires, seeing its status, pausing or cancelling & FR-01, FR-04, FR-07, FR-19 \\
-        Notifications & Being told before the next order is sent & FR-20 \\
+        Notifications & Being told when the next order is created, so it can be changed & FR-20 \\
         Package catalogue & Adding package types and replacing them with new versions & FR-03, FR-11, FR-15 \\
         Dispatch & Seeing which orders to send and marking them as sent & FR-05, FR-06, NFR-10 \\
         \hline
@@ -64,7 +69,7 @@ so that I don't have to keep track of the expiry date myself and have a chance t
 the soon-to-expire items.
 \end{quote}
 
-The two others are about the administrator:
+The other two are about the administrator:
 
 \begin{quote}
 As an administrator, I want to see the orders that should be sent, sorted by which order
@@ -77,15 +82,15 @@ As an administrator, I want to mark an order as sent, so that the customer can s
 on its way.
 \end{quote}
 
-Together they describe the loop that keeps the stock in date. The system plans the next
-order, the administrator sends it, and the clock starts again.
+Together they describe the loop that keeps the stock in date. The customer signs up with a first order (FR-01).
+After that, the system plans the next order, the administrator sends it, and the clock starts again.
 
 \subsection{Specification}\label{sec:req-fr-specification}
 
-Each functional requirement has a number, FR-\emph{nn}, and a priority after the
+Each functional requirement has a number, FR-\emph{nn}, and a priority according to the
 MoSCoW method: must have, should have, could have or won't have. A requirement keeps
 its number if it moves to another priority, so the numbers are not in order within
-each priority. The must-have requirements are the smallest system that lets a customer
+each priority. The must-have requirements describe the smallest system that lets a customer
 subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
 
 \begin{table}[H]
@@ -98,7 +103,7 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
         FR-02 & The back-end stores the customers, their subscriptions and their orders. \\
         FR-03 & There are default package types for a normal diet, one for adults and one for children. \\
         FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. \\
-        FR-05 & The administrator can see all planned orders, sorted by planned send date, earliest first. \\
+        FR-05 & The administrator can see all planned orders, sorted by planned date, earliest first. \\
         FR-06 & The administrator can register an order as sent. \\
         FR-19 & 14 days before an order's expiry date, the system creates the next order for a customer with an active subscription. It has the same package types and quantities as the previous order. \\
         \hline
@@ -107,15 +112,15 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
     \label{tab:must-have}
 \end{table}
 
-The should-have requirements make the product more useful for the customer. The
+The should-have requirements make the product more useful for the customer. They include that the
 customer can see the status of the orders and change a planned order (FR-07), change
 name and address (FR-08), and choose which package types an order contains and how
 many of each (FR-09). The customer also gets a notification when the next order is
-created, so there is time to change it before it is sent (FR-20). The could-have
-requirements include equipment packages such as a flashlight (FR-13) and a web build of
+created, so there is time to change it before it is sent (FR-20). None of the should-haves are fully in version 1.0.
+The could-have requirements include equipment packages such as a flashlight (FR-13) and a web build of
 the customer app (FR-16).
 
-Some requirements are won't have. A customer cannot choose how many days a package
+Some requirements are marked won't have. A customer cannot choose how many days a package
 lasts (FR-12). A customer who wants to cover more days orders more packages instead.
 There are no packages made for allergies (FR-17) and no real grocery supplier (FR-18).
 Deleting the account (FR-21) is also left out, because it is not needed to show the
@@ -128,13 +133,15 @@ The requirements changed along the way, and we discuss the largest changes in
 
 \subsection{Elicitation and Analysis}\label{sec:req-nfr-analysis}
 
-The non-functional requirements are grouped by the categories in FURPS+. We have written
-each of them so it can be measured and not just judged, and Appendix 6.1 describes how
-each one is tested.
-We came up with them in the group in the same way as the functional requirements.
+The non-functional requirements are grouped by the categories in FURPS+. 
+We added security and portability as their own categories, because they matter for this system.
+We have written each of them so it can be measured and not just judged,
+and Appendix 6.1 describes how each one is tested.
+We came up with them as a group in the same way as the functional requirements.
 
 \subsection{Specification}\label{sec:req-nfr-specification}
- \autoref{tab:nfr} gives a short version of each requirement.
+
+\autoref{tab:nfr} gives a short version of each requirement.
 
 \begin{table}[H]
     \centering
@@ -142,7 +149,7 @@ We came up with them in the group in the same way as the functional requirements
         \hline
         Category & Number & Requirement in short \\
         \hline
-        Usability & NFR-01 & All text in the apps is in English, also error messages from the API. \\
+        Usability & NFR-01 & All text in the apps is in English, including error messages from the API. \\
                   & NFR-02 & An error message says what went wrong and what the user can do, without technical details. \\
         Reliability & NFR-03 & The customer app shows a connection error with an option to try again if the back-end cannot be reached. \\
                     & NFR-04 & The API answers 503 with an English message if the database cannot be reached. \\
@@ -151,7 +158,7 @@ We came up with them in the group in the same way as the functional requirements
         Supportability & NFR-07 & Outside development and test, the API refuses to start without the address of the identity provider or the database. \\
                        & NFR-08 & Every API endpoint is covered by at least one automated test that runs in CI. \\
         Security & NFR-09 & A customer can only see and change their own data. \\
-                 & NFR-10 & Endpoints for administrators reject customers. \\
+                 & NFR-10 & Endpoints for administrators reject requests from customers. \\
                  & NFR-11 & Endpoints that need a logged-in user reject requests without a valid login. \\
         \hline
     \end{tabular}
@@ -161,7 +168,7 @@ We came up with them in the group in the same way as the functional requirements
 
 The security requirements matter most for the customer, because the system stores
 their name and address. NFR-09 means that a customer can never see another customer's
-orders. A customer never sends an id, because the API finds the customer from the
+orders. A customer never sends the id of a customer, subscription or order, because the API finds the customer from the
 access token.
 
 \section{Domain Model}\label{sec:req-domain-model}

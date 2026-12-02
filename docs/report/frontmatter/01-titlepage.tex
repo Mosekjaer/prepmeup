@@ -19,19 +19,21 @@
 				{\includegraphics[width=15.8cm]{\DocTitlePicture}};
 		\end{scope}
 
-		\node[anchor=south, text=prepgreen, align=center, font=\small] at ([yshift=1.6cm]current page.south) {%
+		\node[anchor=south, text=prepgreen, align=center, font=\small] at ([yshift=4.6cm]current page.south) {%
 			\DocAuthor\\[0.6cm]
 			{\fontseries{sb}\selectfont Supervisor}\enspace\DocSupervisor
 			\quad\textperiodcentered\quad
 			{\fontseries{sb}\selectfont Hand-in}\enspace 11 December 2026
 			\quad\textperiodcentered\quad
-			{\fontseries{sb}\selectfont Characters}\enspace\DocNbrCharacters{} of 72,000\\[0.9cm]
-			\begin{tabular}{@{}c@{\hspace{0.45cm}}l@{}}
-				\raisebox{-0.5\height}{\includegraphics[width=2cm]{assets/images/ausegl_blaa.png}} &
-				\begin{tabular}{@{}l@{}}
-					{\fontseries{sb}\selectfont AARHUS UNIVERSITY}\\[0.1cm]
-					{\footnotesize Department of Electrical and Computer Engineering}
-				\end{tabular}
-			\end{tabular}};
+			{\fontseries{sb}\selectfont Characters}\enspace\DocNbrCharacters{} of 72,000};
+
+		\begin{scope}[blend mode=multiply]
+			\node[anchor=south east, inner sep=0pt] at ([xshift=-0.5cm, yshift=1.9cm]current page.south)
+				{\includegraphics[height=1.9cm]{assets/images/ausegl_blaa.png}};
+			\node[anchor=south west, inner sep=0pt] at ([xshift=0.5cm, yshift=1.9cm]current page.south)
+				{\includegraphics[height=1.9cm]{assets/images/au-logo.png}};
+		\end{scope}
+		\node[anchor=north, text=prepgreen, font=\footnotesize] at ([yshift=1.5cm]current page.south)
+			{Department of Electrical and Computer Engineering};
 	\end{tikzpicture}
 \end{titlepage}

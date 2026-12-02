@@ -9,11 +9,8 @@ The integration tests is planned from the dependency tree of the system (Appendi
 
 Note that, Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API's authentication validates the tokens. The controllers do not call Keycloak, but they need the request to be authenticated, so integration tests of the controllers need either Keycloak or test tokens.\\
 
-The integration plan is split into 2 parts Backend integration and User story integration. Combined they result in a sandwich approach to system integration. As the backend integration builds the system from the bottom-up, testing the database first up to the controllers.\\
-
-The user story plans integrates the frontend. Here the client apps are tested top-down. The user story plans follow a flow from an client app to the database, and they use the backend that the first part of the integration plan has already tested. We have two user story plans: signing up with a first order (FR-01, FR-03), and the administrator sending an order (FR-05, FR-06, NFR-10). The login of the customer and of the administrator, and the automatic next order (FR-19), are tested in the backend plans and have no new functionality to test for the user stories.\\
-
-This chapter describes the strategy and shows the integration test of sending an order. The other plans, with all their steps, are in Appendix 5.2.
+The integration plan is split into 2 parts Backend integration and User story integration. Combined they result in a sandwich approach to system integration. As the backend integration builds the system from the bottom-up, testing the database first up to the controllers, and the user story tests the client apps from top-down. \\
+The user story plans follow a flow from an client app to the database, and they use the backend that the first part of the integration plan has already tested. We have two user story plans: signing up with a first order (FR-01, FR-03), and the administrator sending an order (FR-05, FR-06, NFR-10). The login of the customer and of the administrator, and the automatic next order (FR-19), are tested in the backend plans and have no new functionality to test for the user stories.\\
 
 \section{Test Strategy}\label{sec:int-strategy}
 
@@ -32,7 +29,7 @@ The backend tests use the following set-up:
 The last step of each user story plan runs against the deployed system, with a real Keycloak and SQL Server. We run it by hand, and the API part can be run with the Postman collections from the acceptance test (\autoref{ch:acceptance-testing}).
 
 \section{Integration Test of Sending an Order}\label{sec:int-send-order}
-
+As an example of the method for integration methods, the integration test of Sending an Order is reviewed below. For the rest of the integration plans and tests view Appendix 5.2.
 The user story is that the administrator sees the planned orders, sorted by which should be sent first, and marks one of them as sent (FR-05, FR-06). The flow goes through the admin panel, the api-client, the \texttt{AdminController} with the \texttt{AdminOnly} policy, \texttt{OrderService}, the repository and the database. The backend part is tested by the backend plan for admin orders, and the login is tested in the authentication and authorization plan. This plan therefore tests the admin panel on top of them.
 
 \subsection{Setup}

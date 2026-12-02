@@ -7,7 +7,7 @@ EMULATOR_LOG ?= $(or $(TMPDIR),/tmp)/prepmeup-emulator.log
 REVERSE_PORTS := 5001 8082 8081
 
 .PHONY: help install up down logs admin mobile android reverse android-stop \
-        build test typecheck client-test check api-client report clean db-reset
+        build test typecheck client-test check api-client report hand-in clean db-reset
 
 ##@ General
 
@@ -83,6 +83,9 @@ api-client: install ## Regenerate api-client from the OpenAPI document
 
 report: ## Build the report with latexmk (needs docs/latexmkrc)
 	cd docs && latexmk
+
+hand-in: ## Build report and all appendices into docs/build/hand-in
+	bash docs/scripts/hand-in.sh
 
 ##@ Clean up
 

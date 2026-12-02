@@ -59,8 +59,7 @@ their own.
 Keycloak and Coolify both have a downside we accept.
 
 Keycloak takes more work to set up than a hosted login service. We have to run it
-ourselves, keep its database, and configure the realm, the clients and the roles. It
-took longer than planned.
+ourselves, keep its database, and configure the realm, the clients and the roles.
 
 Coolify runs on one server that one group member owns and pays for. That is risk T3 in
 Appendix 2.3. If the server fails before a demo or the exam, the whole system is down,
@@ -203,38 +202,6 @@ current token, so the client adds the token to every call without knowing about 
 No customer endpoint takes an id. The API finds the customer from the token, so a
 customer can only reach their own data (NFR-09).
 
-\autoref{lst:subscribe-json} shows the call that signs a customer up (FR-01). The app
-sends the package types and how many of each, and the API answers 201 with the new
-subscription and its first order. The order has no sent date and no expiry date yet,
-because they are set when the administrator sends it.
-
-\begin{code}[H]
-\begin{minted}[fontsize=\small, frame=single, breaklines]{text}
-POST /subscription
-Authorization: Bearer <access token>
-
-{ "lines": [
-    { "packageTypeId": "dbd55106-cbca-4197-bf2b-e1b21b36e7bd", "quantity": 2 },
-    { "packageTypeId": "52f89479-6e11-4698-8602-e7cbe63004ec", "quantity": 1 } ] }
-
-201 Created
-
-{ "status": "Active",
-  "startedAt": "2026-11-29T10:15:00+00:00",
-  "orders": [ {
-      "plannedAt": "2026-11-29T10:15:00+00:00",
-      "sentAt": null,
-      "expiresAt": null,
-      "lines": [
-        { "packageTypeId": "dbd55106-...",
-          "packageTypeName": "Normal - Adult", "quantity": 2 },
-        { "packageTypeId": "52f89479-...",
-          "packageTypeName": "Normal - Child", "quantity": 1 } ] } ] }
-\end{minted}
-\caption{Request and response when a customer signs up.}
-\label{lst:subscribe-json}
-\end{code}
-
 All endpoints use the same status codes for errors. 401 means a missing or invalid
 token (NFR-11), and 403 means that the user does not have the admin role (NFR-10). 400
 means invalid input, for example a quantity of 0, and the answer says which field is
@@ -291,7 +258,9 @@ pipeline.
 
 \autoref{fig:er-diagram} shows the data model as an E/R diagram. It follows the domain
 model in \autoref{ch:requirements} and shows which entities we store and how they
-are related.
+are related. The text in the diagram is small at this size, and a larger version is in
+\autoref{fig:er-diagram-large} on page~\pageref{fig:er-diagram-large}, at the end of
+the report.
 
 \drawiofig[\linewidth]{er-diagram}{E/R diagram of the data model.}{fig:er-diagram}
 

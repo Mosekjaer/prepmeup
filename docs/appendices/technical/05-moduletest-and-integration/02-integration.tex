@@ -121,7 +121,7 @@ Database                         & X &   & X & X & X & X & X & X \\
 Keycloak                         &   & X & S & S & S & S & S &   \\
 \end{tabular}%
 }
-\caption{Part 1: the backend plans.}
+\caption{Part 1: The backend plans.}
 \label{tab:backend-overview}
 \end{table}
 
@@ -655,9 +655,10 @@ Each column in Table~\ref{tab:use-case-overview} shows the components in the sys
 \centering
 \footnotesize
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
-\rowcolors{2}{gray!15}{white}
+\rowcolors{3}{gray!15}{white}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l *{7}{C{0.9cm}}@{}}
+\begin{tabular}{@{}l C{0.9cm} C{0.9cm} C{1.5cm} C{2.1cm} C{0.9cm} C{0.9cm} C{0.9cm}@{}}
+ & \multicolumn{2}{c}{\textbf{Account}} & \textbf{Order contents} & \textbf{Subscription and orders} & \multicolumn{3}{c}{\textbf{Dispatch}} \\
 \textbf{Component} & \textbf{1.1} & \textbf{1.2} & \textbf{2.1} & \textbf{3.1} & \textbf{4.1} & \textbf{4.2} & \textbf{4.3} \\
 \hline
 mobile-app                       & T & T & T &   &   &   &   \\
@@ -675,11 +676,11 @@ DbContext                        & X &   & X & X &   & X & X \\
 Database                         & X &   & X & X &   & X & X \\
 Keycloak                         & X & X & X &   & X & X & X \\
 \end{tabular}
-\caption{Part 2: the parts that take part in each user story, numbered as in the list above. T is the top module and X is a real part. The last step of the plans runs against the deployed system, so Keycloak is real.}
+\caption{Part 2: The User story plans.}
 \label{tab:use-case-overview}
 \end{table}
 
-Some user stories have no plan of their own, because all the connections they need are already tested in other plans, and a plan here would only repeat them:
+Note that some user stories have no plan of their own, because all the connections they need are already tested in other plans, and a plan here would only repeat them:
 \begin{itemize}
   \item \textbf{Log in, for the customer and for the administrator (user stories 1.2 and 4.1, NFR-10).} The sign-in, the stored tokens and the answers of the API in both apps are tested in step 5 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), and the login with all parts real in step 6.
   \item \textbf{Automatic next order (user story 3.1, FR-19).} The planner, the expiry dates and the next order in the database are tested in the plan for next order (Section~\ref{sec:next-order-backend-plan}). No screen or app takes part in creating it, so there is nothing for a user story plan to add.

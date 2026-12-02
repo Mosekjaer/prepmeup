@@ -79,6 +79,12 @@ that date, the system plans the next order as a copy of the previous one. Tellin
 customer about the next order, changing it before it is sent, and pausing or
 cancelling the subscription are part of the idea, but not of version 1.0.
 
+\autoref{fig:user-flow} sketches the same flow step by step. The customer only
+takes part at the start. After that, the administrator and the system keep the
+loop going.
+
+\drawiofig[\linewidth]{user-flow}{Sketch of the user flow in version 1.0. The customer signs up once, and the administrator and the system then repeat the loop every year.}{fig:user-flow}
+
 \section{Problem Statement}\label{sec:problem-statement}
 
 The project answers the following question:
@@ -88,6 +94,18 @@ How can a subscription service let a customer get an emergency stock that follow
 Danish Emergency Management Agency's three-day guideline, and keep it in date without
 the customer having to track expiry dates or remember to reorder?
 \end{quote}
+
+We split the question into three technical sub-questions, which the rest of the report
+answers:
+
+\begin{enumerate}
+    \item How can the next order be created automatically and exactly once before the
+    previous one expires? (\autoref{sec:design-backend})
+    \item How can the rules for expiry and the next order be tested without a database,
+    a server or a phone? (\autoref{sec:arch-choices} and \autoref{ch:acceptance-testing})
+    \item How can customers and administrators log in, so that a customer only ever sees
+    their own data? (\autoref{sec:arch-login})
+\end{enumerate}
 
 We build on two assumptions. The first is that the main barrier is the effort of
 keeping the stock, not the cost. The second is that a fixed package per adult and per

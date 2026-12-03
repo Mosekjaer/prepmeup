@@ -87,6 +87,27 @@ else
   failed+=("8.3 ai-declaration (export 03-ai-declaration-au-form.docx to PDF)")
 fi
 
+ROOT="$(git -C "$DOCS" rev-parse --show-toplevel)"
+source_zip="PrepMeUp-source.zip"
+source_excludes=(
+  ':(exclude)context'
+  ':(exclude)context*'
+  ':(exclude).claude'
+  ':(exclude).agents'
+  ':(exclude).mcp.json'
+  ':(exclude)tasks'
+  ':(exclude,glob)**/AGENTS.md'
+  ':(exclude,glob)**/CLAUDE.md'
+)
+if ! git -C "$ROOT" diff --quiet HEAD -- . "${source_excludes[@]}"; then
+  echo "Warning: uncommitted changes are not in $source_zip, it is built from HEAD." >&2
+fi
+if git -C "$ROOT" archive --format=zip --prefix=PrepMeUp-source/ -o "$OUT/$source_zip" HEAD -- . "${source_excludes[@]}"; then
+  index+=("Source|$source_zip")
+else
+  failed+=("source zip")
+fi
+
 {
   echo "PrepMeUp - hand-in, SW4PRJ4 group 3"
   echo "Built $(date '+%Y-%m-%d %H:%M') from commit $(git -C "$DOCS" rev-parse --short HEAD 2>/dev/null || echo unknown)"
@@ -102,7 +123,7 @@ if command -v zip >/dev/null; then
 fi
 
 echo
-echo "Hand-in: docs/build/hand-in (${#index[@]} PDFs)"
+echo "Hand-in: docs/build/hand-in (${#index[@]} files)"
 if (( ${#failed[@]} )); then
   echo "Failed:" >&2
   printf '  %s\n' "${failed[@]}" >&2

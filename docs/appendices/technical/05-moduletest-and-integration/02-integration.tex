@@ -43,7 +43,7 @@ At the bottom are the database and the DbContext. The repositories in Infrastruc
 
 Keycloak is a separate branch of the tree.
 The apps log in at Keycloak, and the API's authentication validates the tokens.
-The controllers do not call Keycloak, but they \textit{depend} on the request being authenticated, so integration tests of the controllers need either Keycloak or test tokens signed with a test ket that the API trusts.
+The controllers do not call Keycloak, but they \textit{depend} on the request being authenticated, so integration tests of the controllers need either Keycloak or test tokens signed with a test key that the API trusts.
 
 \section{Integration Overview}
 
@@ -51,7 +51,7 @@ The controllers do not call Keycloak, but they \textit{depend} on the request be
 We have used a \textit{mix} of integration strategies for testing the PrepMeUp system.
 
 \subsubsection{Primary strategy: Sandwich}
-The system as a whole is integratied with the sandwich strategy. The backed is tested bottom-up and the apps are tested top down through user stories.
+The system as a whole is integrated with the sandwich strategy. The backend is tested bottom-up and the apps are tested top down through user stories.
 We chose it because it let us build and test the frontend and the backend in parallel: the apps are tested with a fake api-client, so they do not need a finished API.
 
 \subsubsection{Secondary strategy: Collaboration}
@@ -59,7 +59,7 @@ Within each of the two parts, the components are grouped by the functionality th
 Each group (chosen by collaboration) gets its own \textit{local} integration plan.
 
 \subsubsection{Local strategy per integration plan}
-Each integration plan has its own local strategy, which is described in thát plan.
+Each integration plan has its own local strategy, which is described in that plan.
 
 \subsection{How the Strategy is carried out}
 
@@ -625,7 +625,7 @@ The test only covers a subscription that is ready. That the planner logs a failu
 
 \subsection{Rules for the User Story Plans}
 \begin{itemize}
-  \item The backend components are assummed tested by the backend plans, so a user story plan does not test it step-by-step again.
+  \item The backend components are assumed to be tested by the backend plans, so a user story plan does not test them step-by-step again.
   \item In the first step, the api-client is faked, so the tests run without the API. We do not test the generated api-client itself.
   \item The last step runs against the whole system with a real Keycloak and SQL Server, built from the same Dockerfiles as the deployed system. It is run by hand, and the API part can be run with the Postman collections of the acceptance tests (appendix 6.1).
 \end{itemize}

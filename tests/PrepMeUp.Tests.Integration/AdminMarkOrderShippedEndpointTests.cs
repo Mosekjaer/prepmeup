@@ -13,7 +13,7 @@ public class AdminMarkOrderShippedEndpointTests
 {
     private static readonly Address Home = new("Finlandsgade 22", "8200", "Aarhus N");
     private static readonly DateTimeOffset Now = new(2026, 12, 1, 10, 0, 0, TimeSpan.Zero);
-    
+
     private SqliteConnection _connection = null!;
     private SqliteApiFactory _factory = null!;
     private HttpClient _client = null!;

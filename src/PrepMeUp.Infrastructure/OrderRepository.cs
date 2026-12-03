@@ -12,7 +12,7 @@ public class OrderRepository(PrepMeUpDbContext dbContext) : IOrderRepository
                 from order in dbContext.Orders.Where(Order.IsPlannedExpression)
                 join subscription in dbContext.Subscriptions on order.SubscriptionId equals subscription.Id
                 join customer in dbContext.Customers on subscription.CustomerId equals customer.Id
-                select new //creating anonymous object for each row. Reason: we need to fetch street, postal code and city seperately
+                select new //creating anonymous object for each row. Reason: we need to fetch street, postal code and city separately
                 {
                     order.Id,
                     order.PlannedAt,
@@ -34,7 +34,7 @@ public class OrderRepository(PrepMeUpDbContext dbContext) : IOrderRepository
                 row.Id,
                 row.PlannedAt,
                 row.Name,
-                new Address(row.Street, row.PostalCode, row.City), //combining street, postalcode and city into address
+                new Address(row.Street, row.PostalCode, row.City),
                 row.Lines.OrderBy(line => line.PackageTypeName, StringComparer.Ordinal).ToList()))
             .ToList();
     }

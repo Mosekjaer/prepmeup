@@ -3,10 +3,6 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace PrepMeUp.Tests.Integration;
 
-/// <summary>
-/// Boots the real API pipeline with <see cref="WebApplicationFactory{TEntryPoint}"/> and checks
-/// that it answers. Replace the database registration here once Infrastructure is wired up.
-/// </summary>
 public class ApiSmokeTests
 {
     private WebApplicationFactory<Program> _factory = null!;

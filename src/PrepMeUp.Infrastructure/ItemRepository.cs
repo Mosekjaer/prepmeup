@@ -12,7 +12,6 @@ public class ItemRepository : IItemRepository
     {
         _dbContext = dbContext;
     }
-    // Fetch all rows of Items table and load all the rows into a C# List<Item>
     public async Task<IReadOnlyList<Item>> GetAllAsync(CancellationToken cancellationToken)
     {
         return await _dbContext.Items.ToListAsync(cancellationToken);

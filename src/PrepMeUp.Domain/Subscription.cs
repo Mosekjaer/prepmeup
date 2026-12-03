@@ -39,15 +39,11 @@ public class Subscription
 
     public static Expression<Func<Subscription, bool>> NextOrderShouldBePlannedExpression(DateTimeOffset now)
     {
-        // The latest expiry-time we include this time around.
         var latestAllowedExpiry = now.AddDays(Order.ReorderDaysBeforeExpiry);
 
         return subscription =>
-            // Check 1: the subscription is active
             subscription.Status == SubscriptionStatus.Active
-            // Check 2: no order is waiting to be sent
             && subscription.Orders.All(order => order.SentAt != null)
-            // Check 3: the latest sent order has reached its reorder date (14 days before it expires)
             && subscription.Orders.Max(order => order.ExpiresAt) <= latestAllowedExpiry;
     }
 
@@ -56,21 +52,19 @@ public class Subscription
 
     public void PlanNextOrder(DateTimeOffset now)
     {
-        // If subscription isn't even active -> trow exception
         if (Status != SubscriptionStatus.Active)
         {
             throw new InvalidOperationException("Only an active subscription can get a next order.");
         }
 
-        // If there is already a pending order -> trow exception
         if (_orders.Any(order => order.IsPlanned))
         {
             throw new InvalidOperationException("The subscription already has an order that is not sent.");
         }
 
-        var previousOrder = _orders.MaxBy(order => order.SentAt)!;  // Look into this subscriptions own order-list and get last sent one.
+        var previousOrder = _orders.MaxBy(order => order.SentAt)!;
         var lines = previousOrder.Lines.Select(line => new OrderLine(line.PackageType, line.Quantity));
-        _orders.Add(new Order(now, lines)); // Add orderline-objects from previous order to this new one
+        _orders.Add(new Order(now, lines));
     }
 
     private static Subscription Start(Guid customerId, DateTimeOffset startedAt, Order firstOrder)

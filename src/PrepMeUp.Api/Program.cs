@@ -10,7 +10,7 @@ using PrepMeUp.Api.Configuration;
 using PrepMeUp.Api.ErrorHandling;
 using PrepMeUp.Application;
 using PrepMeUp.Domain;
-using PrepMeUp.Infrastructure; // AddInfrastructure() and AddApplicaiton()
+using PrepMeUp.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,8 +22,7 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
     .Enrich.FromLogContext());
 
 // Composition root. This is the only place Api is allowed to know Infrastructure.
-// TODO: builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration); // Here, PrepMeUpContext and e.g. IItemRepository become know to the app
+builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<CustomerService>();
 builder.Services.AddScoped<ItemService>();
 builder.Services.AddScoped<PackageTypeService>();

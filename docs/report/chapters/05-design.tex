@@ -145,8 +145,8 @@ Every 5 minutes the planner searches the orders by subscription and expiry date,
 index on these two columns lets the database find them without reading the whole table. The integration tests use SQLite, which
 cannot compare dates with a time zone. The DbContext therefore stores the expiry date as
 a number (UTC ticks) when the provider is SQLite, and the same query works on both databases.
-The standard package types follow the guidelines from the Danish Emergency Management
-Agency \cite{brs-forberedt}. They are added automatically when the database is set up.
+The standard package types follow the guidelines from the Danish authorities
+\cite[p.~4]{samsik-forberedt-paa-kriser}. They are added automatically when the database is set up.
 
 \subsection{Design Decisions}
 

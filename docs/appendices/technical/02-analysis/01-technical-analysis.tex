@@ -57,7 +57,7 @@ The backend is one ASP.NET Core Web API. It serves both user interfaces and also
 \subsection{Four Layers}
 A layered architecture splits the code into layers stacked on top of each other, where a layer may only use the layers below it. The idea is to keep things apart, so a layer can be changed or tested on its own \cite[ch.~3]{microsoft-application-architecture-guide}. We have four layers, and each one is a separate project in the solution:
 \begin{center}
-\begin{tabular}{@{}p{3.6cm} p{5.3cm} p{5.3cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{5.3cm} >{\raggedright\arraybackslash}p{5.3cm}@{}}
 \textbf{Project} & \textbf{Does} & \textbf{Does not} \\
 \hline
 Api & Routing, input validation, mapping between contracts and domain, status codes, authorization & Business rules. Talking to the database directly \\
@@ -86,7 +86,7 @@ The test projects follow the same structure. The unit tests use Application and 
 
 \subsection{Alternatives}
 \begin{center}
-\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
 \textbf{Option} & \textbf{For} & \textbf{Against} \\
 \hline
 One Web API project & Least code. Controllers talk to the database directly. & Business rules end up in the controllers, cannot be tested without a database, and the scheduler would need its own copy. \\
@@ -107,7 +107,7 @@ We have two kinds of users. Customers use an app on their phone, and administrat
 At the meeting on 15-09 we decided to build the customer app with Expo. The course teaches .NET MAUI for native apps and React for the web, so we compared those two with Expo, which is built on React Native.
 
 \begin{center}
-\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
 \textbf{Option} & \textbf{For} & \textbf{Against} \\
 \hline
 .NET MAUI & Taught in the course. Same language as the backend (C\#). Builds apps for Android, iOS and Windows \cite[sec.~1.2]{goldman-maui-in-action}. & The admin panel would still be React, so we would have two UI frameworks, two languages and two test tools. \\
@@ -151,7 +151,7 @@ Both customers and administrators need to log in. At the meeting on 15-09 we agr
 OAuth turned out not to be an option on its own. OAuth 2.0 is a standard for how an app gets a token, and OpenID Connect adds login on top of it \cite[sec.~8.1.2]{goldman-maui-in-action}. Keycloak implements both, so the actual choice was between the services.
 
 \begin{center}
-\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
 \textbf{Option} & \textbf{For} & \textbf{Against} \\
 \hline
 ASP.NET Core Identity with own JWT & Taught in the course \cite[sec.~9.2]{desanctis-web-apis-aspnet-core}. Everything stays in our own API. & We would have to write login, token refresh, password reset and email verification ourselves. Not an external provider. \\
@@ -177,7 +177,7 @@ Keycloak can do a lot more than we need. At the meeting on 6/10 the supervisor a
 
 \subsection{Features We Use}
 \begin{center}
-\begin{tabular}{@{}p{4cm} p{10.4cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{10.4cm}@{}}
 \textbf{Feature} & \textbf{Why} \\
 \hline
 Realm file with environment variables & The whole setup is in the repository, so everyone gets the same realm. Addresses that differ between local and production are filled in from environment variables \cite[sec.~Using Environment Variables within the Realm Configuration Files]{keycloak-import-export}. \\
@@ -201,7 +201,7 @@ Logout through Keycloak & The app ends the session at Keycloak and is sent back 
 
 \subsection{Features We Have Chosen Not to Use}
 \begin{center}
-\begin{tabular}{@{}p{4cm} p{10.4cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{10.4cm}@{}}
 \textbf{Feature} & \textbf{Why not} \\
 \hline
 Password grant (Direct Access Grants) & The app would get the user's password. It must not be used \cite[sec.~2.4]{ietf-rfc9700-oauth-security-bcp}, and it is turned off on both clients. \\
@@ -254,7 +254,7 @@ We do not check IP addresses. Our customers use the app on their phones, and a p
 At the same meeting we agreed that we need one shared deployment. Once there is an administrator sending out orders, everyone has to use the same data, and that does not work if each of us only runs the system on our own computer.
 
 \begin{center}
-\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
 \textbf{Option} & \textbf{For} & \textbf{Against} \\
 \hline
 Only local & Nothing to set up. & No shared data, no real administrator, and no testing on a phone outside the home network. \\
@@ -274,7 +274,7 @@ We chose Coolify. The production setup has its own compose file, which is a bit 
 \subsection{EF Core}
 We looked at two ways to use a SQL database from .NET: EF Core, which is a full ORM \cite[sec.~4.3]{desanctis-web-apis-aspnet-core}, and Dapper, where you write the SQL yourself and Dapper turns the result into objects \cite{dapperlib-dapper}.
 \begin{center}
-\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
 \textbf{Option} & \textbf{For} & \textbf{Against} \\
 \hline
 EF Core & Queries are written in LINQ. Tracks changes, so everything can be saved in one transaction. Creates the schema and migrations from the C\# classes. & More to learn. The generated SQL can be slow for complex queries and bulk inserts. \\
@@ -291,7 +291,7 @@ If a query gets slow later, EF Core lets us write that one query in raw SQL \cit
 \subsection{Migrations}
 If a database is changed by hand, or the scripts are not in version control, the databases on different machines slowly drift apart and things break when the app runs. A change one of us makes to the schema has to be something the others can run on their own database \cite{dbup-philosophy}. So we knew we wanted migrations. The question was which kind.
 \begin{center}
-\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
 \textbf{Option} & \textbf{For} & \textbf{Against} \\
 \hline
 EF Core Migrations, code first & Generated from the classes, so classes and schema match. Can be rolled back and reviewed in the pull request. & The generated SQL has to be checked. For example, a rename can be generated as drop and add, which deletes the data. \\
@@ -311,7 +311,7 @@ We chose EF Core Migrations with code first. The schema is only changed through 
 \subsection{SQL Server}
 Our data has a lot of relations: a customer has a subscription and orders, an order has packages of a package type, and a package type contains items. It is also important that an order and its packages are saved together. Transactions and foreign keys are exactly what relational databases are good at \cite[secs.~4.1 and 4.1.1]{desanctis-web-apis-aspnet-core}.
 \begin{center}
-\begin{tabular}{@{}p{3.1cm} p{5.6cm} p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
 \textbf{Option} & \textbf{For} & \textbf{Against} \\
 \hline
 SQL Server & Used in the course, so the slides and exercises apply directly. Works well with EF Core. Runs in Docker. & Big image. The free versions have limits. \\

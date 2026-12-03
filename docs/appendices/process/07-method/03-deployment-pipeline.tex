@@ -31,7 +31,7 @@ Figure~\ref{fig:deployment-local} shows the local setup as a UML deployment diag
 \drawiofig[\linewidth]{deployment-local}{Deployment diagram of the local setup. The dashed admin container only starts with the admin profile, and then serves the admin panel instead of the Vite dev server.}{fig:deployment-local}
 
 \begin{center}
-\begin{tabular}{@{}l l l p{5.5cm}@{}}
+\begin{tabular}{@{}l l l >{\raggedright\arraybackslash}p{5.5cm}@{}}
 \textbf{Service} & \textbf{Image} & \textbf{Host port} & \textbf{Purpose} \\
 \hline
 api & built from the Api project & 5001 & ASP.NET Core Web API \\
@@ -49,7 +49,7 @@ Figure~\ref{fig:deployment-production} shows the production setup on our server,
 \drawiofig[\linewidth]{deployment-production}{Deployment diagram of the production setup. Traffic from the internet goes through Cloudflare to the Coolify proxy.}{fig:deployment-production}
 
 \begin{center}
-\begin{tabular}{@{}l p{4.5cm} p{5.5cm}@{}}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{5.5cm}@{}}
 \textbf{Service} & \textbf{Image} & \textbf{Purpose} \\
 \hline
 api & prebuilt image from GHCR & ASP.NET Core Web API \\

@@ -11,7 +11,12 @@
 \usepackage{amsmath}
 \usepackage{amsthm}
 \usepackage{amssymb}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\usepackage{xurl}
+\AtBeginDocument{\let\plainunderscore\_
+\renewcommand{\_}{\plainunderscore\allowbreak}
+}
 \usepackage{xr-hyper}
 \usepackage[newfloat]{minted} % Code snippets with syntax highlighting
 \usepackage[minted]{tcolorbox}
@@ -27,6 +32,10 @@
 \usepackage{mdframed}         % Colored frames
 \usepackage[style=numeric, sorting=none]{biblatex} % Bibliography (biber); sorting=none numbers
                                                     % citations by first appearance, per AU's "numeric must be chronological" rule
+\appto{\bibsetup}{\raggedright}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
 \usepackage{tabularray}       % Tables
 \usepackage{pdflscape}        % Landscape pages
 \usepackage{xr}               % Cross-document references (appendices)

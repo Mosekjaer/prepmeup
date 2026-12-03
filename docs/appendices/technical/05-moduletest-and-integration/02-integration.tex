@@ -462,7 +462,7 @@ This plan tests how a logged-in user reads the active package types through \tex
 
 \subsubsection{Rules}
 \begin{itemize}
-  \item The two standard package types, \textit{Normal -- Adult} and \textit{Normal -- Child}, are created by the migrations. The tests use them and do not create their own.
+  \item The two standard package types, \textit{Normal -- Adult} and \textit{Normal -- Child}, are created by the migrations. The tests use them, and only add their own package types when they need one with known contents or one that is replaced.
   \item The endpoint needs a valid token but no particular role, so both a customer and an administrator can read the list.
 \end{itemize}
 

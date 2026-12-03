@@ -195,3 +195,6 @@
 \newcommand{\testcount}[1]{\reportnumber{tests}{#1}}
 \loadnumbers{assets/data/test-counts.csv}{tests}
 \loadnumbers{assets/data/character-count.csv}{chars}
+
+% Light rule between the rows of a table: end a row with \\ \rowsep.
+\newcommand{\rowsep}{\noalign{\vskip 2pt}\arrayrulecolor{black!15}\hline\arrayrulecolor{black}\noalign{\vskip 2pt}}

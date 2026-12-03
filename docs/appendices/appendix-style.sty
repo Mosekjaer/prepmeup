@@ -11,12 +11,21 @@
 \RequirePackage{graphicx}
 \RequirePackage[table]{xcolor}
 \RequirePackage{float}
-\RequirePackage{hyperref}
+\RequirePackage[hidelinks]{hyperref}
+\urlstyle{same}
+\RequirePackage{xurl}
+\AtBeginDocument{\let\plainunderscore\_
+\renewcommand{\_}{\plainunderscore\allowbreak}
+}
 \RequirePackage{parskip}
 \RequirePackage{enumitem}
 \RequirePackage{array}
 \RequirePackage[style=numeric, sorting=none]{biblatex} % matches report/styles/dependencies.sty;
                                                         % appendices \addbibresource the shared .bib and \printbibliography
+\appto{\bibsetup}{\raggedright}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
 
 \setlist[itemize,1]{label=$\cdot$}
 \setlist[enumerate,2]{label=\theenumi.\arabic*}

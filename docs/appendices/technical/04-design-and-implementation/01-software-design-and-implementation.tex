@@ -85,7 +85,7 @@ The numbers below match the steps in Figure~\ref{fig:save-customer-flow}.
 
 \paragraph{7. Answer.} The API answers 204 No Content. The app then goes back to the previous screen. If the request fails, the app shows an error and the customer can try again.
 
-The admin panel saves one thing: an order marked as sent, with POST /admin/orders/\{orderId\}/shipment. It goes through the same layers, with the order service and the order repository, and the Order entity sets the sent date and the expiry date.
+The admin panel saves one thing: an order marked as sent, with POST /admin/orders/\{orderId\}/\allowbreak shipment. It goes through the same layers, with the order service and the order repository, and the Order entity sets the sent date and the expiry date.
 
 \section{Reading Data}\label{sec:reading-data}
 This section shows the shortest way through the layers, where the API only reads. The example is GET /items, which lists the items in the database. No client uses it, but the call is the same for every list the apps read, for example the package types.

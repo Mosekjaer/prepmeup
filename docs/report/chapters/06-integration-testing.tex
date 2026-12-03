@@ -59,17 +59,17 @@ part can be run with the Postman collections from the acceptance test
         \hline
         \textbf{Plan} & \textbf{Local strategy} & \textbf{What it integrates} \\
         \hline
-        \multicolumn{3}{@{}l}{\textit{Backend plans}} \\
-        Database connection & Bottom-up & The repositories and the DbContext on SQLite, the migrations on SQL Server \\
-        Authentication and authorization & Sandwich & The apps, the API client, the token check and the admin role, last step with a real Keycloak \\
-        Get items & Bottom-up & ItemsController down to the database \\
-        Onboarding & Bottom-up & CustomerController down to the database \\
-        Subscription & Bottom-up & SubscriptionController down to the database (FR-01) \\
-        Package types & Bottom-up & PackageTypesController down to the database (FR-03) \\
-        Admin orders & Bottom-up & AdminController down to the database (FR-05, FR-06) \\
-        Next order & Bottom-up & NextOrderPlanner down to the database (FR-19) \\
-        \multicolumn{3}{@{}l}{\textit{User story plans}} \\
-        Sign up and first order & Top-down & The customer app on top of the onboarding, package type and subscription plans \\
+        \multicolumn{3}{@{}l}{\textit{Backend plans}} \\ \rowsep
+        Database connection & Bottom-up & The repositories and the DbContext on SQLite, the migrations on SQL Server \\ \rowsep
+        Authentication and authorization & Sandwich & The apps, the API client, the token check and the admin role, last step with a real Keycloak \\ \rowsep
+        Get items & Bottom-up & ItemsController down to the database \\ \rowsep
+        Onboarding & Bottom-up & CustomerController down to the database \\ \rowsep
+        Subscription & Bottom-up & SubscriptionController down to the database (FR-01) \\ \rowsep
+        Package types & Bottom-up & PackageTypesController down to the database (FR-03) \\ \rowsep
+        Admin orders & Bottom-up & AdminController down to the database (FR-05, FR-06) \\ \rowsep
+        Next order & Bottom-up & NextOrderPlanner down to the database (FR-19) \\ \rowsep
+        \multicolumn{3}{@{}l}{\textit{User story plans}} \\ \rowsep
+        Sign up and first order & Top-down & The customer app on top of the onboarding, package type and subscription plans \\ \rowsep
         Admin sends an order & Top-down & The admin panel on top of the admin orders plan \\
         \hline
     \end{tabular}
@@ -102,12 +102,12 @@ is the top module in both steps.
         \hline
         \textbf{Part} & \textbf{Step 1} & \textbf{Step 2} \\
         \hline
-        Admin panel & T & T \\
-        API client & S & X \\
-        AdminController, AdminOnly policy & & X \\
-        Token check and role mapping & & X \\
-        OrderService, OrderRepository, system clock & & X \\
-        DbContext, database & & X (SQL Server) \\
+        Admin panel & T & T \\ \rowsep
+        API client & S & X \\ \rowsep
+        AdminController, AdminOnly policy & & X \\ \rowsep
+        Token check and role mapping & & X \\ \rowsep
+        OrderService, OrderRepository, system clock & & X \\ \rowsep
+        DbContext, database & & X (SQL Server) \\ \rowsep
         Keycloak & & X \\
         \hline
     \end{tabular}
@@ -137,10 +137,10 @@ and the backend plan for admin orders is part of the integration tests in
         \hline
         \textbf{Step} & \textbf{What it checks} & \textbf{Result} \\
         \hline
-        1 & The queue shows loading, an error with a way to try again, an empty list and the orders in the order they come from the API & \cellcolor{hlgreen}Pass \\
-        1 & Pressing a button sends the order in its row, the buttons are disabled while the order is sent, and the list is loaded again afterwards & \cellcolor{hlgreen}Pass \\
-        1 & On 409 the panel says that the order has already been shipped, on 404 that it was not found, and both load the list again & \cellcolor{hlgreen}Pass \\
-        2 & The administrator logs in, sees the planned orders, marks one as sent and sees it leave the list & \cellcolor{hlgreen}Pass \\
+        1 & The queue shows loading, an error with a way to try again, an empty list and the orders in the order they come from the API & \cellcolor{hlgreen}Pass \\ \rowsep
+        1 & Pressing a button sends the order in its row, the buttons are disabled while the order is sent, and the list is loaded again afterwards & \cellcolor{hlgreen}Pass \\ \rowsep
+        1 & On 409 the panel says that the order has already been shipped, on 404 that it was not found, and both load the list again & \cellcolor{hlgreen}Pass \\ \rowsep
+        2 & The administrator logs in, sees the planned orders, marks one as sent and sees it leave the list & \cellcolor{hlgreen}Pass \\ \rowsep
         2 & An order that is already sent gives the message that it has already been shipped & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}

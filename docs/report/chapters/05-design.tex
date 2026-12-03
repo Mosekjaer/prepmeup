@@ -156,19 +156,18 @@ alternative we did not choose.
 \begin{table}[H]
     \centering
     \small
-    \renewcommand{\arraystretch}{1.1}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
         \hline
-        \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\[3pt]
+        \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\
         \hline
-        SubscriptionService and OrderService return a result value, e.g.\ not found, which the controller maps to a status code & The services throw an exception, and a middleware maps it to a status code & Application does not know HTTP. All outcomes are listed in the return type, so the controller does not have to guess which exceptions can occur \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
-        The rule for the next order is one expression & A C\# method in Domain and a separate query in the repository & The query and the unit tests use the same rule, so they cannot drift apart \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
-        A background service inside the API & A separate worker or a scheduler such as cron & Nothing extra to deploy. It only works while the API runs in one copy (\autoref{sec:disc-architecture}) \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
-        The sent date is a concurrency token & Lock the row while it is sent & Two administrators never wait for each other, and the second gets 409 \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
-        The status of an order is derived from the sent date & A status column & The status and the sent date can never disagree \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
-        Repository interfaces in Application & Services use the DbContext directly & A unit test replaces the repository with NSubstitute and runs without a database \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
-        The time comes from IClock & Read the system clock directly & A test can set the time, so the 14 days can be tested without waiting \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
-        Expiry with AddYears & Add 365 days & A leap year does not move the date \\[2pt]\arrayrulecolor{black}
+        SubscriptionService and OrderService return a result value, e.g.\ not found, which the controller maps to a status code & The services throw an exception, and a middleware maps it to a status code & Application does not know HTTP. All outcomes are listed in the return type, so the controller does not have to guess which exceptions can occur \\ \rowsep
+        The rule for the next order is one expression & A C\# method in Domain and a separate query in the repository & The query and the unit tests use the same rule, so they cannot drift apart \\ \rowsep
+        A background service inside the API & A separate worker or a scheduler such as cron & Nothing extra to deploy. It only works while the API runs in one copy (\autoref{sec:disc-architecture}) \\ \rowsep
+        The sent date is a concurrency token & Lock the row while it is sent & Two administrators never wait for each other, and the second gets 409 \\ \rowsep
+        The status of an order is derived from the sent date & A status column & The status and the sent date can never disagree \\ \rowsep
+        Repository interfaces in Application & Services use the DbContext directly & A unit test replaces the repository with NSubstitute and runs without a database \\ \rowsep
+        The time comes from IClock & Read the system clock directly & A test can set the time, so the 14 days can be tested without waiting \\ \rowsep
+        Expiry with AddYears & Add 365 days & A leap year does not move the date \\
         \hline
     \end{tabular}
     \caption{Design decisions in the backend.}
@@ -195,12 +194,12 @@ branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. A
         \hline
         \textbf{Test class} & \textbf{What it checks} & \textbf{Result} \\
         \hline
-        OrderTests, OrderExpiryTests & An order is planned until it is sent, and expires one year after & \cellcolor{hlgreen}Pass \\
-        SubscriptionNextOrder\allowbreak ShouldBePlannedTests & The next order is only due for an active subscription with nothing waiting, 14 days before expiry & \cellcolor{hlgreen}Pass \\
-        SubscriptionPlanNextOrderTests & The next order copies the previous one & \cellcolor{hlgreen}Pass \\
-        OrderServiceTests & Marking as sent uses the clock and answers not found or not planned & \cellcolor{hlgreen}Pass \\
-        SubscriptionReadyForNextOrderTests & The rule works as an SQL query & \cellcolor{hlgreen}Pass \\
-        NextOrderPlannerTests & The background service plans the next order & \cellcolor{hlgreen}Pass \\
+        OrderTests, OrderExpiryTests & An order is planned until it is sent, and expires one year after & \cellcolor{hlgreen}Pass \\ \rowsep
+        SubscriptionNextOrder\allowbreak ShouldBePlannedTests & The next order is only due for an active subscription with nothing waiting, 14 days before expiry & \cellcolor{hlgreen}Pass \\ \rowsep
+        SubscriptionPlanNextOrderTests & The next order copies the previous one & \cellcolor{hlgreen}Pass \\ \rowsep
+        OrderServiceTests & Marking as sent uses the clock and answers not found or not planned & \cellcolor{hlgreen}Pass \\ \rowsep
+        SubscriptionReadyForNextOrderTests & The rule works as an SQL query & \cellcolor{hlgreen}Pass \\ \rowsep
+        NextOrderPlannerTests & The background service plans the next order & \cellcolor{hlgreen}Pass \\ \rowsep
         AdminMarkOrderShippedEndpointTests & The endpoint answers 204, 401, 403, 404 and 409 & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
@@ -288,12 +287,12 @@ states. The login and the navigation are tested in the same way.
         \hline
         \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
         \hline
-        Login & Sign in, sign out, renewing the token and keeping the login after a restart & \testcount{mobile-login} & \cellcolor{hlgreen}Pass \\
-        Home & The four states and the subscription summary & \testcount{mobile-home} & \cellcolor{hlgreen}Pass \\
-        Building the order & Choosing quantities, the package contents and confirming the order & \testcount{mobile-build-order} & \cellcolor{hlgreen}Pass \\
-        Orders & The next order with its date, status and packages & \testcount{mobile-orders} & \cellcolor{hlgreen}Pass \\
-        Onboarding and profile & Saving name and address and showing them & \testcount{mobile-onboarding} & \cellcolor{hlgreen}Pass \\
-        Navigation & The tabs that only show when signed in & \testcount{mobile-navigation} & \cellcolor{hlgreen}Pass \\
+        Login & Sign in, sign out, renewing the token and keeping the login after a restart & \testcount{mobile-login} & \cellcolor{hlgreen}Pass \\ \rowsep
+        Home & The four states and the subscription summary & \testcount{mobile-home} & \cellcolor{hlgreen}Pass \\ \rowsep
+        Building the order & Choosing quantities, the package contents and confirming the order & \testcount{mobile-build-order} & \cellcolor{hlgreen}Pass \\ \rowsep
+        Orders & The next order with its date, status and packages & \testcount{mobile-orders} & \cellcolor{hlgreen}Pass \\ \rowsep
+        Onboarding and profile & Saving name and address and showing them & \testcount{mobile-onboarding} & \cellcolor{hlgreen}Pass \\ \rowsep
+        Navigation & The tabs that only show when signed in & \testcount{mobile-navigation} & \cellcolor{hlgreen}Pass \\ \rowsep
         API setup & The address of the API and a new token after a 401 & \testcount{mobile-api} & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
@@ -361,9 +360,9 @@ that show them.
         \hline
         \textbf{Design decision} & \textbf{Test that shows it} \\
         \hline
-        Only the API decides who is an administrator & The login gate shows the panel when GET /admin/ping answers 200, and no access when it answers 403 \\
-        A second administrator is told that the order is already sent & Marking as sent explains a 409, and the dispatch queue loads the list again \\
-        The button is disabled until the API answers & The dispatch queue disables the buttons while an order is being marked as sent \\
+        Only the API decides who is an administrator & The login gate shows the panel when GET /admin/ping answers 200, and no access when it answers 403 \\ \rowsep
+        A second administrator is told that the order is already sent & Marking as sent explains a 409, and the dispatch queue loads the list again \\ \rowsep
+        The button is disabled until the API answers & The dispatch queue disables the buttons while an order is being marked as sent \\ \rowsep
         Every page has four states, so it is never blank & The dispatch queue shows loading, an error with Try again, an empty list and the orders \\
         \hline
     \end{tabular}

@@ -44,15 +44,15 @@ also covers parts that are not in version 1.0.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.6cm} l@{}}
+    \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{7.4cm} l@{}}
         \hline
         \textbf{Epic} & \textbf{What it covers} & \textbf{Requirements} \\
         \hline
-        Account & Creating an account, logging in, changing the password and deleting the account & FR-01, FR-08, FR-21 \\
-        Order contents & Choosing the number of adult and child packages, their package types and extra equipment & FR-07, FR-09, FR-13 \\
-        Subscription and orders & Getting a new order before the old one expires, seeing its status, pausing or cancelling & FR-01, FR-04, FR-07, FR-19 \\
-        Notifications & Being told when the next order is created, so it can be changed & FR-20 \\
-        Package catalogue & Adding package types and replacing them with new versions & FR-03, FR-11, FR-15 \\
+        Account & Creating an account, logging in, changing the password and deleting the account & FR-01, FR-08, FR-21 \\ \rowsep
+        Order contents & Choosing the number of adult and child packages, their package types and extra equipment & FR-07, FR-09, FR-13 \\ \rowsep
+        Subscription and orders & Getting a new order before the old one expires, seeing its status, pausing or cancelling & FR-01, FR-04, FR-07, FR-19 \\ \rowsep
+        Notifications & Being told when the next order is created, so it can be changed & FR-20 \\ \rowsep
+        Package catalogue & Adding package types and replacing them with new versions & FR-03, FR-11, FR-15 \\ \rowsep
         Dispatch & Seeing which orders to send and marking them as sent & FR-05, FR-06, NFR-10 \\
         \hline
     \end{tabular}
@@ -103,21 +103,21 @@ fully dressed use case \cite[ch.~6, p.~66]{larman-applying-uml-patterns} in \aut
     \small
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{11.4cm}@{}}
         \hline
-        \textbf{Name} & Mark an order as sent \\
-        \textbf{Requirements} & FR-04, FR-05, FR-06, NFR-10 \\
-        \textbf{Actor} & Administrator \\
-        \textbf{Precondition} & The administrator is logged in with the admin role, and at least one order is planned. \\
+        \textbf{Name} & Mark an order as sent \\ \rowsep
+        \textbf{Requirements} & FR-04, FR-05, FR-06, NFR-10 \\ \rowsep
+        \textbf{Actor} & Administrator \\ \rowsep
+        \textbf{Precondition} & The administrator is logged in with the admin role, and at least one order is planned. \\ \rowsep
         \textbf{Main scenario} &
         1. The administrator opens the dispatch queue.\newline
         2. The system shows the planned orders, earliest planned date first, with the customer, the address and the packages.\newline
         3. The administrator packs an order and clicks \emph{Mark as shipped}.\newline
         4. The system records today's date as the sent date and sets the expiry date one year later.\newline
-        5. The order leaves the queue, and the list is loaded again. \\
+        5. The order leaves the queue, and the list is loaded again. \\ \rowsep
         \textbf{Extensions} &
         3a. Another administrator has already sent the order: the system answers that the order is no longer planned, and the list is loaded again.\newline
         3b. The order no longer exists: the system says so, and the list is loaded again.\newline
         3c. The system cannot be reached: the panel shows an error and lets the administrator try again.\newline
-        *a. The user is not an administrator: the system refuses the request. \\
+        *a. The user is not an administrator: the system refuses the request. \\ \rowsep
         \textbf{Postcondition} & The order is sent and has an expiry date. The system plans the next order 14 days before that date (FR-19). \\
         \hline
     \end{tabular}
@@ -139,12 +139,12 @@ first order. They are shown in \autoref{tab:must-have}.
         \hline
         \textbf{Number} & \textbf{Requirement} & \textbf{Epic} \\
         \hline
-        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account, Subscription and orders \\
-        FR-02 & The backend stores the customers, their subscriptions and their orders. & All \\
-        FR-03 & There are default package types for a normal diet, one for adults and one for children. & Package catalogue \\
-        FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription and orders \\
-        FR-05 & The administrator can see all planned orders, sorted by planned date, earliest first. & Dispatch \\
-        FR-06 & The administrator can register an order as sent. & Dispatch \\
+        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account, Subscription and orders \\ \rowsep
+        FR-02 & The backend stores the customers, their subscriptions and their orders. & All \\ \rowsep
+        FR-03 & There are default package types for a normal diet, one for adults and one for children. & Package catalogue \\ \rowsep
+        FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription and orders \\ \rowsep
+        FR-05 & The administrator can see all planned orders, sorted by planned date, earliest first. & Dispatch \\ \rowsep
+        FR-06 & The administrator can register an order as sent. & Dispatch \\ \rowsep
         FR-19 & 14 days before an order's expiry date, the system creates the next order for a customer with an active subscription. It has the same package types and quantities as the previous order. & Subscription and orders \\
         \hline
     \end{tabular}
@@ -167,9 +167,9 @@ the customer app (FR-16).
         \hline
         \textbf{Number} & \textbf{Requirement} & \textbf{Why it is left out} \\
         \hline
-        FR-12 & The customer chooses how many days a package lasts & A customer who wants more days orders more packages \\
-        FR-17 & Packages made for allergies & Every package type is the same for all customers, so a package per customer is out of scope \\
-        FR-18 & A real grocery supplier & The supplier is simulated, and the administrator sends the orders \\
+        FR-12 & The customer chooses how many days a package lasts & A customer who wants more days orders more packages \\ \rowsep
+        FR-17 & Packages made for allergies & Every package type is the same for all customers, so a package per customer is out of scope \\ \rowsep
+        FR-18 & A real grocery supplier & The supplier is simulated, and the administrator sends the orders \\ \rowsep
         FR-21 & Deleting the account & Not needed to show the core flow of the product \\
         \hline
     \end{tabular}
@@ -207,16 +207,16 @@ goes wrong. The platform in NFR-06 was decided with the supervisor at the first 
         \hline
         \textbf{Category} & \textbf{Number} & \textbf{Requirement in short} \\
         \hline
-        Usability & NFR-01 & All text in the apps is in English, including error messages from the API. \\
-                  & NFR-02 & An error message says what went wrong and what the user can do, without technical details. \\
-        Reliability & NFR-03 & The customer app shows a connection error with an option to try again if the backend cannot be reached. \\
-                    & NFR-04 & The API answers 503 with an English message if the database cannot be reached. \\
-        Performance & NFR-05 & With 10 users at the same time, 90\% of requests are answered in under 1 second. \\
-        Portability & NFR-06 & The customer app runs as an Android app. \\
-        Supportability & NFR-07 & Outside development and test, the API refuses to start without the address of the identity provider or the database. \\
-                       & NFR-08 & Every API endpoint is covered by at least one automated test that runs in CI. \\
-        Security & NFR-09 & A customer can only see and change their own data. \\
-                 & NFR-10 & Endpoints for administrators reject requests from customers. \\
+        Usability & NFR-01 & All text in the apps is in English, including error messages from the API. \\ \rowsep
+                  & NFR-02 & An error message says what went wrong and what the user can do, without technical details. \\ \rowsep
+        Reliability & NFR-03 & The customer app shows a connection error with an option to try again if the backend cannot be reached. \\ \rowsep
+                    & NFR-04 & The API answers 503 with an English message if the database cannot be reached. \\ \rowsep
+        Performance & NFR-05 & With 10 users at the same time, 90\% of requests are answered in under 1 second. \\ \rowsep
+        Portability & NFR-06 & The customer app runs as an Android app. \\ \rowsep
+        Supportability & NFR-07 & Outside development and test, the API refuses to start without the address of the identity provider or the database. \\ \rowsep
+                       & NFR-08 & Every API endpoint is covered by at least one automated test that runs in CI. \\ \rowsep
+        Security & NFR-09 & A customer can only see and change their own data. \\ \rowsep
+                 & NFR-10 & Endpoints for administrators reject requests from customers. \\ \rowsep
                  & NFR-11 & Endpoints that need a logged-in user reject requests without a valid login. \\
         \hline
     \end{tabular}

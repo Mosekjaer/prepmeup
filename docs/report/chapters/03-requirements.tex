@@ -139,7 +139,7 @@ first order. They are shown in \autoref{tab:must-have}.
         \hline
         \textbf{Number} & \textbf{Requirement} & \textbf{Epic} \\
         \hline
-        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account Subscription and orders \\
+        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account, Subscription and orders \\
         FR-02 & The backend stores the customers, their subscriptions and their orders. & All \\
         FR-03 & There are default package types for a normal diet, one for adults and one for children. & Package catalogue \\
         FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription and orders \\
@@ -245,7 +245,7 @@ A customer lives at one address and has at most one subscription, and the subscr
 schedules the orders. An order contains one or more packages. Each package is
 described by a package type, for example an adult package or a child package. The package types are the two default types,
 and the administrator cannot change them in version 1.0. A package type lists
-its contents, which are items with a quantity. An item is either food or equipment, so
+its contents, which are items with a quantity. An item is either food (including water) or equipment, so
 a flashlight could be offered in the same way as food and water, although version 1.0
 has no equipment packages.
 

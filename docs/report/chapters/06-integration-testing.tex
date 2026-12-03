@@ -14,7 +14,7 @@ which. The parts are the two apps, the generated API client, the controllers, th
 services, the repositories, the database and Keycloak. We use the tree to decide the
 order in which the parts are put together.
 
-\drawiofig[0.75\linewidth]{dependency-tree}{Dependency tree of PrepMeUp. The database is at the bottom and the two apps at the top. Keycloak is a separate branch.}{fig:dependency-tree}
+\drawiofig[\linewidth]{dependency-tree}{Dependency tree of PrepMeUp. The database is at the bottom and the two apps at the top. Keycloak is a separate branch.}{fig:dependency-tree}
 
 Keycloak is a separate branch of the tree. The apps log in at Keycloak, and the API
 checks the tokens. The controllers never call Keycloak, but they depend on the request

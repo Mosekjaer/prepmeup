@@ -173,6 +173,18 @@ We are mainly interested in testing two things:
 \subsubsection*{Step 2 -- Do the migrations and constraints work on SQL Server?}
 SQLite does not enforce maximum lengths (which we have some constraints about in e.g. Customer class), and it does not run our migrations.
 So for this step, we use a real SQL Server in Docker, so we can check the constraints that SQLite ignores and run migrations.
+The tests check the following:
+\begin{itemize}
+  \item All migrations run on an empty database.
+  \item The two standard package types, Normal -- Adult and Normal -- Child, are in the database after the migrations.
+  \item A name of 100 characters, a street of 100 and a city of 50 can be saved. One character more in any of them is rejected.
+  \item Two customers with the same KeycloakId are rejected.
+  \item A quantity of 0 is rejected, both in an order line and in the contents of a package type.
+  \item When two admins send the same order at the same time, the second one gets a conflict.
+  \item The search for subscriptions that are ready for a next order gives the same answer as on SQLite: of five subscriptions, only the ready one is found.
+\end{itemize}
+
+The tests write some rows with SQL directly instead of through the domain, because the domain would stop the wrong values before they reach the database. Docker must be running for these tests. Without Docker they are skipped on our own machines, but they always run in CI.
 
 \subsection{Plan: Authentication and Authorization}
 \label{sec:auth-plan}

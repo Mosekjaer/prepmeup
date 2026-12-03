@@ -96,11 +96,16 @@ SubscriptionService to plan the next orders, as \autoref{fig:next-order-planner-
 shows.
 
 \drawiofig[\linewidth]{next-order-planner-sequence}{Sequence diagram of the background service that plans the next orders. The rule from Subscription becomes the WHERE clause of the query.}{fig:next-order-planner-sequence}
-The rule for when a subscription is ready
-is written once, as an expression in Subscription (\autoref{lst:next-order-rule}).
+The rule for when a subscription is ready is the core of the product, because it keeps
+the stock in date without the
+customer doing anything, and it is where the first two sub-questions in
+\autoref{sec:problem-statement} are answered. It is therefore written once, as an
+expression in Subscription (\autoref{lst:next-order-rule}).
 
 \begin{code}[H]
 \begin{minted}[fontsize=\small, frame=single, breaklines]{csharp}
+var latestAllowedExpiry = now.AddDays(Order.ReorderDaysBeforeExpiry);
+
 return subscription =>
     subscription.Status == SubscriptionStatus.Active
     && subscription.Orders.All(order => order.SentAt != null)
@@ -110,12 +115,16 @@ return subscription =>
 \label{lst:next-order-rule}
 \end{code}
 
+The rule has three conditions: the subscription is active, no order is waiting to be
+sent, and the latest order expires in 14 days or less. The second condition is why the
+next order is only planned once, because the subscription no longer matches as soon as
+the order exists. The third uses ``less than or equal to'' instead of ``equal to'', so an
+order is not missed if the server was down when it became due.
+
 The repository gives the expression to EF Core, which turns it into the WHERE clause of
 the query, so only the subscriptions that are ready are loaded. The unit tests compile
-the same expression and run it on objects in memory. In that way, the rule in the query
-and the rule in the tests cannot drift apart. The check uses ``less than or equal to'' instead of
-``equal to'', so an order is not missed if the server was down when it became due. The next
-run plans it.
+the same expression and run it on objects in memory. The rule can therefore be tested
+without a database, and the query and the tests cannot drift apart.
 
 If two administrators mark the same order as sent at the same time, only one of them
 must succeed. The sent date is a concurrency token in EF Core \cite{microsoft-efcore-concurrency},
@@ -296,7 +305,10 @@ states. The login and the navigation are tested in the same way.
 \subsection{Introduction}
 
 The admin panel is the React app where an administrator sees the planned orders and
-marks them as sent (FR-05, FR-06).
+marks them as sent (FR-05, FR-06). In a real service, this would be the screen of a
+warehouse worker, who sees a planned order, packs the goods, sends them and then marks
+the order as sent. The packing happens outside the system, and because the supplier is
+simulated (FR-18), no goods are packed or sent in version 1.0.
 
 \subsection{Structure}
 

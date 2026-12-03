@@ -93,10 +93,8 @@ the Web API and Keycloak. The login itself is shown in \autoref{fig:login-flowch
 
 \drawiofig[0.8\linewidth]{dispatch-ssd}{Sequence diagram of the administrator sending planned orders (FR-05, FR-06).}{fig:dispatch-ssd}
 
-\autoref{tab:fully-dressed-send} describes the last of the three user stories in the
-fully dressed format \cite[ch.~6, p.~66]{larman-applying-uml-patterns},
-with the cases where it does not go as planned. The other stories are described in the
-same way in Appendix 1.2.
+User stories do not show what happens when something goes wrong, so we wrote the last of the three stories as a
+fully dressed use case \cite[ch.~6, p.~66]{larman-applying-uml-patterns} in \autoref{tab:fully-dressed-send}.
 
 \begin{table}[H]
     \centering
@@ -104,7 +102,7 @@ same way in Appendix 1.2.
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{11.4cm}@{}}
         \hline
         \textbf{Name} & Mark an order as sent \\
-        \textbf{Requirements} & FR-05, FR-06, FR-04, NFR-10 \\
+        \textbf{Requirements} & FR-04, FR-05, FR-06, NFR-10 \\
         \textbf{Actor} & Administrator \\
         \textbf{Precondition} & The administrator is logged in with the admin role, and at least one order is planned. \\
         \textbf{Main scenario} &
@@ -121,7 +119,7 @@ same way in Appendix 1.2.
         \textbf{Postcondition} & The order is sent and has an expiry date. The system plans the next order 14 days before that date (FR-19). \\
         \hline
     \end{tabular}
-    \caption{Fully dressed description of the user story ``mark an order as sent''.}
+    \caption{Fully dressed use case written from the user story ``mark an order as sent''.}
     \label{tab:fully-dressed-send}
 \end{table}
 
@@ -153,10 +151,9 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
     \label{tab:must-have}
 \end{table}
 
-The should-have requirements make the product more useful for the customer. They include that the
-customer can see the status of the orders and change a planned order (FR-07), change
-name and address (FR-08), and choose which package types an order contains and how
-many of each (FR-09). The customer also gets a notification when the next order is
+The should-have requirements would let the customer see the status of the orders and change a planned order (FR-07), change
+name and address (FR-08), choose which package types an order contains and how
+many of each (FR-09) and be notified when the next order is
 created, so there is time to change it before it is sent (FR-20). None of the should-haves are fully in version 1.0.
 The could-have requirements include equipment packages such as a flashlight (FR-13) and a web build of
 the customer app (FR-16).
@@ -195,12 +192,9 @@ The non-functional requirements are grouped by the categories in FURPS+
 \cite[ch.~5, pp.~56--57]{larman-applying-uml-patterns}. We added security and
 portability as their own categories, because they matter for this system. We have
 written each of them so it can be measured and not just judged, and Appendix 6.1
-describes how each one is tested. We came up with them as a group in the same way as
-the functional requirements. Where the functional requirements describe the flow when
+describes how each one is tested. Where the functional requirements describe the flow when
 it works, most of the non-functional requirements describe what happens when something
-goes wrong: an error the user meets, a backend or a database that is down, a setting
-that is missing on the server, or a request for data that belongs to somebody else. The
-platform in NFR-06 was decided with the supervisor at the first meeting.
+goes wrong. The platform in NFR-06 was decided with the supervisor at the first meeting.
 
 \subsection{Specification}\label{sec:req-nfr-specification}
 
@@ -248,16 +242,15 @@ package types into a new order before the previous one expires.
 
 A customer lives at one address and has at most one subscription, and the subscription
 schedules the orders. An order contains one or more packages. Each package is
-described by a package type, for example an adult package or a child package, and the
-administrator marks the orders as sent. The package types are the two default types,
+described by a package type, for example an adult package or a child package. The package types are the two default types,
 and the administrator cannot change them in version 1.0. A package type lists
 its contents, which are items with a quantity. An item is either food or equipment, so
 a flashlight could be offered in the same way as food and water, although version 1.0
 has no equipment packages.
 
 An order's status is not stored. It follows from whether the order has a sent date, so
-an order is either planned or sent. The expiry date is stored on the order. It is one
-year after the sent date, and the next order is created 14 days before it. The
+an order is either planned or sent. When the administrator marks an order as sent, 
+it gets an expiry date one year after the sent date, and the next order is created 14 days before it. The
 customer has at most one payment method, and a notification tells the customer about
 an order.
 

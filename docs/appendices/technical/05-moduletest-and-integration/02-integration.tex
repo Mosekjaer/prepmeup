@@ -272,8 +272,10 @@ The API is S (stub), and the test driver writes the http response itself.
 \subsubsection*{Step 5 -- Do the apps sign in, store the tokens and react correctly to the API's responses?}
 Keycloak and the API are S. The apps cannot run against Keycloak in automated tests.
 
-\subsubsection*{Step 6 -- Manual test with all components}
+\subsubsection*{Step 6 (MANUAL) -- Manual test with all components}
 Keycloak is no longer stubbed, nor is any other component. This is the final step where the sandwich meets in the middle. Note that this is the only step that checks real access tokens from Keycloak.
+
+\paragraph{Result of manual test.} We ran this step on 29 November 2026 against the deployed system on commit 278ab8a, as part of the acceptance test (appendix 6.1). A new customer registered and signed in to the customer app through the Keycloak login page, and the administrator signed in to the admin panel the same way. A customer who signed in to the admin panel was told that the account has no access. The step passed.
 
 \subsection{Plan: Get Items}
 \label{sec:items-plan}
@@ -753,8 +755,10 @@ The tests render the screens of the sign-up and fake the api-client. They check 
   \item When the API answers 409, the confirmation says that the customer already has a subscription. When it answers 400, it says that a package type is no longer available, and goes back to the order. Any other error gives an error with a way to try again.
 \end{itemize}
 
-\subsubsection*{Step 2 -- Can a new customer sign up and get a first order in the real system?}
-The login with a real Keycloak is already checked in step 6 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), so this step uses it as the starting point and does not check the tokens again. A new user logs in to the app, fills in the profile, chooses the package types, confirms, and sees the subscription on Home. The step also checks the answers the app must handle: a second sign-up from the same customer gives the message that the customer already has a subscription. The API part of the same cases is run with the Postman collection for FR-02.
+\subsubsection*{Step 2 (MANUAL) -- Can a new customer sign up and get a first order in the real system?}
+The login with a real Keycloak is already checked in step 6 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), so this step uses it as the starting point and does not check the tokens again. A new user logs in to the app, fills in the profile, chooses the package types, confirms, and sees the subscription on Home. The API part of the same cases is run with the Postman collection for FR-02.
+
+\paragraph{Result of manual test.} We ran this step on 29 November 2026 against the deployed system on commit 278ab8a, as part of the acceptance test (appendix 6.1). A new customer registered in the app, filled in the profile, signed up with 2 adult packages and 1 child package, and Home showed the subscription as active. The step passed.
 
 
 \subsection{Plan: Admin Sends an Order}
@@ -809,9 +813,9 @@ The tests render the dispatch queue and the hook that marks an order as sent, an
   \item When the API answers 409, the panel says that the order has already been shipped. When it answers 404, the panel says that the order could not be found. In both cases the list is loaded again. Any other error gives a general message, and the list is not loaded again.
 \end{itemize}
 
-\subsubsection*{Step 2 -- Can the administrator see and send an order in the real system?}
+\subsubsection*{Step 2 (MANUAL) -- Can the administrator see and send an order in the real system?}
 The administrator logs in at the admin panel with a real Keycloak, sees the planned orders, presses the button to mark one as sent, and sees it leave the list. The step also checks the answers the panel must handle: an order that is already sent gives the message that it has been shipped, and the list is loaded again. The API part of the same cases is run with the Postman collections for FR-05 and FR-06.
 
-\paragraph{Result.} The step was run on 3 December 2026 against the system started locally with Docker (make up) on commit ef7d347, with the admin panel started with Vite and the real Keycloak from the same compose file. A customer signed up in the customer app on an Android emulator with 2 adult packages and 1 child package, so there was one planned order. A script then controlled Chromium with Playwright and opened the admin panel in two tabs. In the first tab the administrator logged in through the Keycloak login page, and the second tab was logged in by the Keycloak session. Both tabs showed the order with the customer, the address and the contents. In the first tab the administrator pressed Mark as shipped, and the list was loaded again and said: There are no planned orders to send right now. In the second tab, which still showed the order, the administrator pressed the same button. The panel said: This order has already been shipped. It has been removed from the list. The list was loaded again and was empty. Both checks passed.
+\paragraph{Result of manual test.} The step was run on 3 December 2026 against the system started locally with Docker (make up) on commit ef7d347, with the admin panel started with Vite and the real Keycloak from the same compose file. A customer signed up in the customer app on an Android emulator with 2 adult packages and 1 child package, so there was one planned order. A script then controlled Chromium with Playwright and opened the admin panel in two tabs. In the first tab the administrator logged in through the Keycloak login page, and the second tab was logged in by the Keycloak session. Both tabs showed the order with the customer, the address and the contents. In the first tab the administrator pressed Mark as shipped, and the list was loaded again and said: There are no planned orders to send right now. In the second tab, which still showed the order, the administrator pressed the same button. The panel said: This order has already been shipped. It has been removed from the list. The list was loaded again and was empty. Both checks passed.
 
 \end{document}

@@ -1,3 +1,4 @@
+import csv
 import glob
 import os
 import re
@@ -49,6 +50,12 @@ def main():
             total += count
             print(f"{os.path.relpath(path, docs):45s} {count:7d}")
     print(f"{'Total':45s} {total:7d} / {LIMIT} ({LIMIT - total} left)")
+    if "--write" in sys.argv:
+        output = os.path.join(docs, "assets", "data", "character-count.csv")
+        with open(output, "w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle, lineterminator="\n")
+            writer.writerow(["key", "value"])
+            writer.writerow(["characters", total])
     return 0 if total <= LIMIT else 1
 
 

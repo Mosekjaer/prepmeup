@@ -49,20 +49,20 @@ A cross means that the person has done a substantial part of the work in the are
         \hline
         \textbf{Area} & \textbf{ADH} & \textbf{AKD} & \textbf{FMSP} & \textbf{IDH} & \textbf{IF} & \textbf{MW} & \textbf{MR} & \textbf{OJS} \\
         \hline
-        Requirements & & & & & & & & \\
-        Architecture & & & & & & & & \\
-        Backend & & & & & & & & \\
-        Customer app & & & & & & & & \\
-        Admin panel & & & & & & & & \\
-        Login with Keycloak & & & & & & & & \\
-        Deployment and CI & & & & & & & & \\
-        Tests & & & & & & & & \\
-        Acceptance test & & & & & & & & \\
-        Report & & & & & & & & \\
-        Scrum Master and process & & & & & & & & \\
+        Requirements & $\times$ & $\times$ & $\times$ & & & & & $\times$ \\
+        Architecture & $\times$ & $\times$ & $\times$ & & & & & $\times$ \\
+        Backend & $\times$ & & & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+        Customer app & $\times$ & & & & & $\times$ & $\times$ & $\times$ \\
+        Admin panel & $\times$ & & & $\times$ & $\times$ & & & \\
+        Login with Keycloak & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & \\
+        Deployment and CI & & & $\times$ & & $\times$ & & & $\times$ \\
+        Tests & $\times$ & & & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+        Acceptance test & $\times$ & $\times$ & $\times$ & & & $\times$ & & $\times$ \\
+        Report & $\times$ & $\times$ & $\times$ & & $\times$ & $\times$ & & $\times$ \\
+        Scrum Master and process & $\times$ & & $\times$ & & & & & \\
         \hline
     \end{tabular}
-    \caption[Work distribution]{Work distribution. The initials refer to the authors on the title page. \beforehandin{fill in the table}}
+    \caption[Work distribution]{Work distribution. The initials refer to the authors on the title page. \beforehandin{draft from git, pull requests and Kaneo; the group must check every cell}}
     \label{tab:work-distribution}
 \end{table}
 
@@ -189,8 +189,9 @@ would show that growth as missing progress, while a burn-up chart keeps the two 
 
 \section{Development Methods}\label{sec:method-methods}
 
-The requirements are written as user stories, grouped in epics and prioritised with
-MoSCoW, and the non-functional requirements are sorted by FURPS+
+The requirements are written as user stories
+\cite[ch.~15, pp.~115--116]{dsdm-agile-project-framework}, grouped in epics and
+prioritised with MoSCoW \cite[ch.~10, pp.~70--71]{dsdm-agile-project-framework}, and the non-functional requirements are sorted by FURPS+
 \cite[ch.~5, pp.~56--57]{larman-applying-uml-patterns} (\autoref{ch:requirements}). We model the system with UML and the C4 model, and all
 diagrams in the report are made in draw.io from files in the repository.
 
@@ -245,12 +246,19 @@ consequence.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}l*{3}{>{\centering\arraybackslash}p{2.6cm}}}
+    \small
+    \begin{tabular}{@{}l*{3}{>{\raggedright\arraybackslash}p{3.7cm}}}
         \hline
         & \textbf{Probability 1} & \textbf{Probability 2} & \textbf{Probability 3} \\
         \hline
-        \textbf{Consequence 10} &\cellcolor{hlred}T3 & \cellcolor{hlred}W3, W5 & \cellcolor{hlred}W1, W2 \\
-        \textbf{Consequence 3} &\cellcolor{hlgray}R3, R4, T5 & \cellcolor{hlyellow}R1, R2, T4 & \cellcolor{hlred}W4, T1, T2 \\
+        \textbf{Consequence 10}
+            & \cellcolor{hlred}T3 Everything on one server
+            & \cellcolor{hlred}W3 Parts known by only one or two\newline W5 AI work nobody can explain
+            & \cellcolor{hlred}W1 Must-haves not done in time\newline W2 Report behind the code \\
+        \textbf{Consequence 3}
+            & \cellcolor{hlgray}R3 Load test fails on one server\newline R4 FR-19 depends on time\newline T5 Apps drift from the API
+            & \cellcolor{hlyellow}R1 Requirements change\newline R2 How to notify (FR-20)\newline T4 Open Keycloak setup
+            & \cellcolor{hlred}W4 Reviews wait a week\newline T1 Keycloak takes longer\newline T2 Server differs from local \\
         \hline
     \end{tabular}
     \caption{Risk matrix from Appendix 2.3. W is how we work, R the requirements and T the technical risks. Red risks have a product of 9 or more and get a measure straight away.}

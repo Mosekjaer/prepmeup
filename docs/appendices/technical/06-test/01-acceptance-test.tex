@@ -52,6 +52,7 @@
   1.14 & 29-11-2026 & Group 3 & Ran the tests on the server: NFR-05, NFR-06 and the short check. FR-01 step 3 run again \\
   1.15 & 29-11-2026 & Group 3 & NFR-02 run again on the server. Corrected a caption \\
   1.16 & 02-12-2026 & Group 3 & Second run on the server: FR-01, FR-03, FR-04, NFR-01 and NFR-09 to NFR-11 \\
+  1.17 & 03-12-2026 & Group 3 & Ran the whole acceptance test on commit 7a80766 \\
 \end{versionhistory}
 
 \section{Test Environment}
@@ -111,6 +112,9 @@ The customer app was the APK from the EAS build of commit 1e2f07d, installed on 
 Two things were different from the local run. After an order is sent, the orders screen in the app says No order planned, because it only lists planned orders. The sent date and the expiry date can only be read through the API. In the first run of the collections two checks failed, because the script had put a value in the wrong kind of Postman variable. The requests themselves got the expected answers, and both checks passed when they were run again with the value in the right place.
 
 FR-02, FR-05, FR-06, FR-19, NFR-03, NFR-04 and NFR-07 were not run on the server. They need test data put directly into the database, or a container that is stopped or restarted. On the server that means changing the production database by hand and taking the system down, and FR-05 also needs the list of planned orders to be empty first. Marking an order as sent (FR-06) was done on the server as part of FR-04, but not with the test data and the extra checks of the FR-06 test. The results of these tests are from the local run.
+
+\subsection{Full Run on One Commit}\label{sec:acc-full-run}
+The results above were run over three weeks and not on the same commit. On 3 December 2026 we therefore ran every test in this appendix again, FR-01 to FR-06, FR-19 and NFR-01 to NFR-11, on commit 7a80766, which was the latest commit on main. All tests passed. The results in the tables below are from the first runs, and they were the same in this run.
 
 \section{Functional Requirements}
 This section tests the must-have functional requirements in appendix 1.2, which are FR-01--06 and FR-19. Each test is a scenario that is run step by step against the system in the test environment above. The actual result and the verdict are filled in when the test is run. The should-have and could-have requirements get tests when they are planned into a sprint.

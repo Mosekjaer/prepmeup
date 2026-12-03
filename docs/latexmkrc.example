@@ -29,3 +29,15 @@ sub drawio2pdf {
     print "Converting $base.drawio -> $base.pdf\n";
     return system("\"$drawio\" -x -f pdf --crop -o \"$base.pdf\" \"$base.drawio\"");
 }
+
+# ------------------------------------------------------------
+#  Character count: update assets/data/character-count.csv
+#  before each build, so the title page and the preface show
+#  the current count. Only for the report (main.tex); keeps the
+#  committed value if Python or texcount is missing.
+# ------------------------------------------------------------
+if (-e 'scripts/count-characters.py' && -e 'main.tex') {
+    for my $python ('python3', 'python') {
+        last if system("$python scripts/count-characters.py --write > " . ($^O eq 'MSWin32' ? 'NUL' : '/dev/null') . " 2>&1") >> 8 <= 1;
+    }
+}

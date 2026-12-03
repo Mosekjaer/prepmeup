@@ -6,15 +6,11 @@
 \addbibresource{../../../assets/references.bib}
 
 \title{3.2 Software Architecture}
-\author{SW4PRJ4 - Group 3}
-\date{\today}
+\author{SW4PRJ4 -- Group 3}
+\date{11-12-2026}
 
 \begin{document}
 \maketitle
-
-\begin{versionhistory}
-  1.0 & 04-11-2026 & Group 3 & Generation of the TypeScript API client \\
-\end{versionhistory}
 
 \section{Overview}
 The customer app and the admin panel have no hand-written code for calling the API. They use the API client package instead, and that package is generated from the API's own description of itself. This appendix describes how that works. It covers the chain from the C\# code to the two apps, when we generate the client again, and what happens when the API changes in a way that breaks the apps. Why we chose a generated client is described in appendix 2.1.

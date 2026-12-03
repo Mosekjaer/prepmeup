@@ -152,7 +152,7 @@ Aflevering fredag 11/12 kl. 13.00. Sprint 7 slutter med afleveringen og har inge
 | Sprint | `Sprint 1` … `Sprint 7` | blå |
 | Epic | `Account`, `Household`, `Subscription`, `Notifications`, `Catalogue`, `Dispatch` — korte navne for epics i kravspecifikationen. `Household` er epic Order contents (navnet er fra før kravspec 1.4) | teal |
 | Ikke-krav | `Teknisk`, `Rapport` | grå |
-| Undergruppe | `Gruppe 1`, `Gruppe 2`, `Alle` | lilla, gul, mørkegrå |
+| Undergruppe | `Gruppe 1`, `Gruppe 2`, `Alle`. Fra sprint 3 har hver arbejdsgruppe sin egen label (fx `Gruppe MAM`, `Gruppe AII`, `Gruppe OF`), og i sprint 5–6 hedder holdene `Hold 1`–`Hold 4` og `Hold Malejandro` | lilla, gul, mørkegrå |
 
 Velocity: ved sprint planning noteres summen af point i `To Do` (committed), ved sprint review summen i `Done` (done). Tallene skrives i `docs/assets/data/sprint-velocity.csv` (kolonnerne `committed`, `done`, `spillover` og `scope` = samlede point på alle kort, der har været med i en sprint til og med denne, uanset kolonne. Kort i Backlog-visningen uden sprint-label tæller ikke med). Tabellen i bilag 7.2 og burn-up-figuren i kap. 2 genereres fra filen.
 

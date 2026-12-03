@@ -144,10 +144,13 @@ A GitHub Actions workflow checks the branch name and the pull request title agai
 
 \section{AI Tools}
 \begin{itemize}
+    \item We use two AI tools, Claude Code and Antigravity. Appendix 8.3 declares what we used them for.
     \item The shared rules for the AI tools are in the AGENTS.md file in the repository root. Change a rule there, not in a tool-specific file.
-    \item The AI may read the Kaneo board, create and comment on tasks, create, add and remove labels, link tasks to each other, and set the start and due date of a task to the first and last day of its sprint. New tasks from the AI go to the backlog.
-    \item When a group member asks, the AI may move tasks between the backlog and the board, and it may estimate a task and set its story point label. The group corrects the estimate if it disagrees. Which tasks are moved, and when, is decided by the group. Assigning and deleting tasks is also done by the group.
-    \item The AI cannot read .env files or key files.
+    \item Four review agents in Claude Code read the code before a pull request. They check the layers and the architecture, the API and the database, the test design and the security. They only report findings and never change the code. The person who owns the code fixes what they find.
+    \item Claude Code suggests test cases, but a group member approves the list before the tests are written.
+    \item Claude Code may read the Kaneo board, create and comment on tasks, create, add and remove labels, link tasks to each other, and set the start and due date of a task to the first and last day of its sprint. New tasks from Claude Code go to the backlog.
+    \item When a group member asks, Claude Code may move tasks between the backlog and the board, and it may estimate a task and set its story point label. The group corrects the estimate if it disagrees. Which tasks are moved, and when, is decided by the group. Assigning and deleting tasks is also done by the group.
+    \item The AI tools cannot read .env files or key files.
     \item Whoever commits code must be able to explain it, also at the exam.
 \end{itemize}
 

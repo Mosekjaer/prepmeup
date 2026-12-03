@@ -45,9 +45,10 @@ in the last step of a plan.
 
 A user story plan follows one flow from an app down to the database, for one or more of
 the user stories in Appendix 1.2. The first step tests the app with a fake API client.
-The last step runs against the whole system, with a real Keycloak and SQL Server, and
-the API part can be run with the Postman collections from the
-acceptance test (\autoref{ch:acceptance-testing}).
+The last step runs against the whole system with a real Keycloak and SQL Server,
+built from the same Dockerfiles as the deployed system. It is run by hand, and the API
+part can be run with the Postman collections from the acceptance test
+(\autoref{ch:acceptance-testing}).
 
 \autoref{tab:int-plans} shows all the plans.
 
@@ -157,10 +158,10 @@ fix, and it failed, so we know that the test hits the actual problem.
 The plans have three limits. First, the backend tests use SQLite, and production uses
 SQL Server, a difference that EF Core's own documentation warns about
 \cite{microsoft-efcore-testing-strategy}. The two behave differently, for example in how they compare dates
-(\autoref{sec:design-backend}). We handled this with a query that works on both, and the
-migrations run on SQL Server every time the system starts, but a difference in another
-place would only be found by the acceptance test. Second, Keycloak is faked in most steps, so only
-the last steps, against the whole system, show that a real token from
+(\autoref{sec:design-backend}). We handled this with one step against a real SQL Server
+and with a query that works on both, but a difference in another place would not be
+found before the system is deployed. Second, Keycloak is faked in most steps, so only
+the last steps, run by hand against the whole system, show that a real token from
 Keycloak is accepted. Third, there are only two user story plans. The screens for the
 customer's orders and profile are covered by the unit tests of the app and by the
 acceptance test, but not by an integration plan.
@@ -170,6 +171,6 @@ acceptance test, but not by an integration plan.
 We integrated the system as a sandwich, with the backend bottom-up and the apps
 top-down, and grouped the parts by feature into ten plans. The backend plans run the
 whole API in memory with SQLite and test tokens, and the user story plans end in a step
-against the whole system with a real Keycloak. The integration test of sending an order passed in both
+against the whole system. The integration test of sending an order passed in both
 steps. The main risks left are the difference between SQLite and SQL Server, and that
 most tests use a fake Keycloak.

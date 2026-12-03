@@ -1,11 +1,8 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.AspNetCore.TestHost;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Data.Sqlite;
 using PrepMeUp.Api.Contracts;
-using PrepMeUp.Application;
 
 namespace PrepMeUp.Tests.Integration;
 
@@ -15,15 +12,17 @@ public class CustomerEndpointTests
     private static readonly AddressContract Home = new("Finlandsgade 22", "8200", "Aarhus N");
     private static readonly AddressContract NewHome = new("Nørrebrogade 1", "8000", "Aarhus C");
 
-    private WebApplicationFactory<Program> _factory = null!;
+    private SqliteConnection _connection = null!;
+    private SqliteApiFactory _factory = null!;
     private HttpClient _client = null!;
 
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
-        var repository = new FakeCustomerRepository();
-        _factory = new AuthenticatedApiFactory().WithWebHostBuilder(builder =>
-            builder.ConfigureTestServices(services => services.AddSingleton<ICustomerRepository>(repository)));
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+        _factory = new SqliteApiFactory(_connection);
+        _factory.EnsureDatabaseCreated();
         _client = _factory.CreateClient();
     }
 
@@ -32,6 +31,7 @@ public class CustomerEndpointTests
     {
         _client.Dispose();
         _factory.Dispose();
+        _connection.Dispose();
     }
 
     [Test]

@@ -119,8 +119,8 @@ priority, but it means that the screens the customer actually sees are what the
 automated tests know least about.
 
 The results are also weaker than they look. We have not measured code coverage, and
-the integration tests use SQLite while production uses SQL Server
-(\autoref{sec:int-discussion}).
+most integration tests use SQLite while production uses SQL Server. Only one step
+runs against a real SQL Server (\autoref{sec:int-discussion}).
 
 \section{Architecture and Design}\label{sec:disc-architecture}
 

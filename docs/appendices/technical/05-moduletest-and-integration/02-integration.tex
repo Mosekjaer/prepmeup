@@ -30,7 +30,7 @@ At the bottom are the database and the DbContext. The repositories in Infrastruc
 
 Keycloak is a separate branch of the tree.
 The apps log in at Keycloak, and the API's authentication validates the tokens.
-The controllers do not call Keycloak, but they \textit{depend} on the request being authenticated, so integration tests of the controllers need either Keycloak or test tokens signed with a test ket that the API trusts.
+The controllers do not call Keycloak, but they \textit{depend} on the request being authenticated, so integration tests of the controllers need either Keycloak or test tokens signed with a test key that the API trusts.
 
 \section{Integration Overview}
 
@@ -38,7 +38,7 @@ The controllers do not call Keycloak, but they \textit{depend} on the request be
 We have used a \textit{mix} of integration strategies for testing the PrepMeUp system.
 
 \subsubsection{Primary strategy: Sandwich}
-The system as a whole is integratied with the sandwich strategy. The backed is tested bottom-up and the apps are tested top down through user stories.
+The system as a whole is integrated with the sandwich strategy. The backend is tested bottom-up and the apps are tested top down through user stories.
 We chose it because it let us build and test the frontend and the backend in parallel: the apps are tested with a fake api-client, so they do not need a finished API.
 
 \subsubsection{Secondary strategy: Collaboration}
@@ -46,7 +46,7 @@ Within each of the two parts, the components are grouped by the functionality th
 Each group (chosen by collaboration) gets its own \textit{local} integration plan.
 
 \subsubsection{Local strategy per integration plan}
-Each integration plan has its own local strategy, which is described in thát plan.
+Each integration plan has its own local strategy, which is described in that plan.
 
 \subsection{How the Strategy is carried out}
 
@@ -160,8 +160,18 @@ We are mainly interested in testing two things:
 \subsubsection*{Step 2 -- Do the migrations and constraints work on SQL Server?}
 SQLite does not enforce maximum lengths (which we have some constraints about in e.g. Customer class), and it does not run our migrations.
 So for this step, we use a real SQL Server in Docker, so we can check the constraints that SQLite ignores and run migrations.
+The tests check the following:
+\begin{itemize}
+  \item All migrations run on an empty database.
+  \item The two standard package types, Normal -- Adult and Normal -- Child, are in the database after the migrations.
+  \item A name of 100 characters, a street of 100 and a city of 50 can be saved. One character more in any of them is rejected.
+  \item Two customers with the same KeycloakId are rejected.
+  \item A quantity of 0 is rejected, both in an order line and in the contents of a package type.
+  \item When two admins send the same order at the same time, the second one gets a conflict.
+  \item The search for subscriptions that are ready for a next order gives the same answer as on SQLite: of five subscriptions, only the ready one is found.
+\end{itemize}
 
-\paragraph{Result.} This step has not been run as a test of its own. The API runs the migrations on SQL Server every time it starts, locally and on the server, and the acceptance test (appendix 6.1) runs against SQL Server, so the migrations have been run many times. The constraints that SQLite ignores are not checked by a test.
+The tests write some rows with SQL directly instead of through the domain, because the domain would stop the wrong values before they reach the database. Docker must be running for these tests. Without Docker they are skipped on our own machines, but they always run in CI.
 
 \subsection{Plan: Authentication and Authorization}
 \label{sec:auth-plan}
@@ -239,12 +249,9 @@ The step has two stages. Each stage adds one more real part, so an error always 
 \end{enumerate}
 
 \subsubsection*{Step 3 -- Is access to a non-admin controller correctly enforced based on the access token's validity?}
-Non-admin controllers with [authorize] should only allow access for requests with a valid access token.
-So the tests in this step should focus on the \textit{mechanism} behind the enforcement of this rule.
-Note 1: The [authorize] functionality should still be tested for each individual controller in the different feature integration plans.
-Note 2: KeycloakRoleClaimsTransformation \textit{does} run automatically, since it is registered as IClaimsTransformation and runs (only) when JwtBearer has approved the access token.
-However, the result of the transformation does not make a difference in the tests.
-What matters for the request to reach the controller is if JwtBearer sets IsAuthenticated to true in the ClaimsPrincipal that it builds from the access token.
+Step 3 checks that the [Authorize] attribute actually works: It should require a valid token, but no role.
+Note that this step is completed across different endpoint files (for items, customer, subscription and package types).
+This step ensures that if someone by mistake removes [Authorize] from a controller, then a test from this step will fail.
 
 \subsubsection*{Step 4 -- When we call methods on api-client, does it attach the access token and handle a 401 response from the API correctly?}
 The API is S (stub), and the test driver writes the http response itself.
@@ -252,8 +259,10 @@ The API is S (stub), and the test driver writes the http response itself.
 \subsubsection*{Step 5 -- Do the apps sign in, store the tokens and react correctly to the API's responses?}
 Keycloak and the API are S. The apps cannot run against Keycloak in automated tests.
 
-\subsubsection*{Step 6 -- Manual test with all components}
+\subsubsection*{Step 6 (MANUAL) -- Manual test with all components}
 Keycloak is no longer stubbed, nor is any other component. This is the final step where the sandwich meets in the middle. Note that this is the only step that checks real access tokens from Keycloak.
+
+\paragraph{Result of manual test.} We ran this step on 29 November 2026 against the deployed system on commit 278ab8a, as part of the acceptance test (appendix 6.1). A new customer registered and signed in to the customer app through the Keycloak login page, and the administrator signed in to the admin panel the same way. A customer who signed in to the admin panel was told that the account has no access. The step passed.
 
 \subsection{Plan: Get Items}
 \label{sec:items-plan}
@@ -353,7 +362,7 @@ Now the tests send HTTP requests, so CustomerController is T, JwtBearer is X and
   \item The first \texttt{PUT} gets 204, and a \texttt{GET} with the same token returns the details.
   \item A second \texttt{PUT} gets 204, and a \texttt{GET} returns the latest details.
   \item A blank name or address gets 400.
-  \item A name over 100 characters or an address over 200 characters gets 400.
+  \item A name or a street over 100 characters, or a city over 50 characters, gets 400.
   \item A user who has not onboarded gets 404, also when another user has. This shows that the \texttt{sub} claim reaches the service as the user id, so users cannot see each other's profiles.
 \end{itemize}
 
@@ -439,7 +448,7 @@ This plan tests how a logged-in user reads the active package types through \tex
 
 \subsubsection{Rules}
 \begin{itemize}
-  \item The two standard package types, \textit{Normal -- Adult} and \textit{Normal -- Child}, are created by the migrations. The tests use them and do not create their own.
+  \item The two standard package types, \textit{Normal -- Adult} and \textit{Normal -- Child}, are created by the migrations. The tests use them, and only add their own package types when they need one with known contents or one that is replaced.
   \item The endpoint needs a valid token but no particular role, so both a customer and an administrator can read the list.
 \end{itemize}
 
@@ -605,9 +614,9 @@ The test only covers a subscription that is ready. That the planner logs a failu
 
 \subsection{Rules for the User Story Plans}
 \begin{itemize}
-  \item The backend components are assummed tested by the backend plans, so a user story plan does not test it step-by-step again.
+  \item The backend components are assumed to be tested by the backend plans, so a user story plan does not test them step-by-step again.
   \item In the first step, the api-client is faked, so the tests run without the API. We do not test the generated api-client itself.
-  \item The last step runs against the whole system, locally or deployed, with a real Keycloak and SQL Server. It is run by hand, and the API part can be run with the Postman collections of the acceptance tests (appendix 6.1).
+  \item The last step runs against the whole system with a real Keycloak and SQL Server, built from the same Dockerfiles as the deployed system. It is run by hand, and the API part can be run with the Postman collections of the acceptance tests (appendix 6.1).
 \end{itemize}
 
 \subsection{Overview of the User Story Integration Plans}
@@ -733,8 +742,10 @@ The tests render the screens of the sign-up and fake the api-client. They check 
   \item When the API answers 409, the confirmation says that the customer already has a subscription. When it answers 400, it says that a package type is no longer available, and goes back to the order. Any other error gives an error with a way to try again.
 \end{itemize}
 
-\subsubsection*{Step 2 -- Can a new customer sign up and get a first order in the real system?}
-The login with a real Keycloak is already checked in step 6 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), so this step uses it as the starting point and does not check the tokens again. A new user logs in to the app, fills in the profile, chooses the package types, confirms, and sees the subscription on Home. The step also checks the answers the app must handle: a second sign-up from the same customer gives the message that the customer already has a subscription. The API part of the same cases is run with the Postman collection for FR-02.
+\subsubsection*{Step 2 (MANUAL) -- Can a new customer sign up and get a first order in the real system?}
+The login with a real Keycloak is already checked in step 6 of the authentication and authorization plan (Section~\ref{sec:auth-plan}), so this step uses it as the starting point and does not check the tokens again. A new user logs in to the app, fills in the profile, chooses the package types, confirms, and sees the subscription on Home. The API part of the same cases is run with the Postman collection for FR-02.
+
+\paragraph{Result of manual test.} We ran this step on 29 November 2026 against the deployed system on commit 278ab8a, as part of the acceptance test (appendix 6.1). A new customer registered in the app, filled in the profile, signed up with 2 adult packages and 1 child package, and Home showed the subscription as active. The step passed.
 
 
 \subsection{Plan: Admin Sends an Order}
@@ -789,9 +800,9 @@ The tests render the dispatch queue and the hook that marks an order as sent, an
   \item When the API answers 409, the panel says that the order has already been shipped. When it answers 404, the panel says that the order could not be found. In both cases the list is loaded again. Any other error gives a general message, and the list is not loaded again.
 \end{itemize}
 
-\subsubsection*{Step 2 -- Can the administrator see and send an order in the real system?}
+\subsubsection*{Step 2 (MANUAL) -- Can the administrator see and send an order in the real system?}
 The administrator logs in at the admin panel with a real Keycloak, sees the planned orders, presses the button to mark one as sent, and sees it leave the list. The step also checks the answers the panel must handle: an order that is already sent gives the message that it has been shipped, and the list is loaded again. The API part of the same cases is run with the Postman collections for FR-05 and FR-06.
 
-\paragraph{Result.} The step was run on 3 December 2026 against the system started locally with Docker (make up) on commit ef7d347, with the admin panel started with Vite and the real Keycloak from the same compose file. A customer signed up in the customer app on an Android emulator with 2 adult packages and 1 child package, so there was one planned order. A script then controlled Chromium with Playwright and opened the admin panel in two tabs. In the first tab the administrator logged in through the Keycloak login page, and the second tab was logged in by the Keycloak session. Both tabs showed the order with the customer, the address and the contents. In the first tab the administrator pressed Mark as shipped, and the list was loaded again and said: There are no planned orders to send right now. In the second tab, which still showed the order, the administrator pressed the same button. The panel said: This order has already been shipped. It has been removed from the list. The list was loaded again and was empty. Both checks passed.
+\paragraph{Result of manual test.} The step was run on 3 December 2026 against the system started locally with Docker (make up) on commit ef7d347, with the admin panel started with Vite and the real Keycloak from the same compose file. A customer signed up in the customer app on an Android emulator with 2 adult packages and 1 child package, so there was one planned order. A script then controlled Chromium with Playwright and opened the admin panel in two tabs. In the first tab the administrator logged in through the Keycloak login page, and the second tab was logged in by the Keycloak session. Both tabs showed the order with the customer, the address and the contents. In the first tab the administrator pressed Mark as shipped, and the list was loaded again and said: There are no planned orders to send right now. In the second tab, which still showed the order, the administrator pressed the same button. The panel said: This order has already been shipped. It has been removed from the list. The list was loaded again and was empty. Both checks passed.
 
 \end{document}

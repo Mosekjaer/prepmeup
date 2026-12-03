@@ -52,7 +52,7 @@ The acceptance test has one test for each must-have functional requirement and e
 \section{What Is Not Tested Automatically}
 \begin{itemize}
   \item Keycloak itself, for example the login page and registration. We only configure it, and the acceptance test covers the login.
-  \item SQL Server. The integration tests use SQLite, so a difference between the two can only show up in the acceptance test.
+  \item SQL Server, apart from step 2 of the database connection plan (appendix 5.2), which runs the migrations and checks the constraints on SQL Server. The other integration tests use SQLite, so other differences between the two can only show up in the acceptance test.
   \item The deployment on the server. It is checked by the acceptance test run on the server.
 \end{itemize}
 

@@ -1,14 +1,13 @@
 \chapter{Integration Testing}\label{ch:integration-testing}
 
+\section{Introduction}\label{sec:int-introduction}
+
 The unit tests in \autoref{ch:design} show that each class works on its own, but not
 that the parts work together.
 This chapter describes how we integrated the parts of PrepMeUp and tested the
 interfaces between them. We start with the dependency tree, then the strategy and the
 integration plans, and then go through one plan in detail: the administrator sending
-an order, which is the last step of the loop. Appendix 5.2 has all the plans and their
-results.
-
-\section{Dependency Tree}\label{sec:int-dependency-tree}
+an order, which is the last step of the loop. Appendix 5.2 has all the plans.
 
 \autoref{fig:dependency-tree} shows the parts of the system and which parts depend on
 which. The parts are the two apps, the generated API client, the controllers, the
@@ -26,8 +25,8 @@ token that the API trusts.
 
 We combine three of the integration strategies from the course. The main one is
 sandwich integration, where the system is put together from the bottom and the top at
-the same time, and the two halves meet in the middle. In PrepMeUp the backend is
-integrated bottom-up, from the database to the controllers, and the apps are integrated
+the same time, and the two halves meet in the middle. It combines bottom-up and top-down integration
+\cite[pp.~181--182]{spu-struktureret-programudvikling}. In PrepMeUp the backend is integrated bottom-up, from the database to the controllers, and the apps are integrated
 top-down, from the screens to the API. The halves meet at the controllers. We chose it
 because the apps could be tested with a fake API client before the endpoints they need
 were finished, so the backend and the apps could be built in the same sprint.
@@ -41,8 +40,7 @@ in the plans for the apps.
 The backend plans start the API in memory with WebApplicationFactory, so the tests send
 real HTTP requests through the controllers. The database is SQLite, because it is fast,
 needs no server and lets each test start from an empty database. Keycloak is replaced by
-tokens that the tests sign themselves, and every test uses its own database or its own
-user id, so the tests do not depend on each other. One step runs against a real SQL
+tokens that the tests sign themselves. One step runs against a real SQL
 Server, and one step uses a real Keycloak.
 
 A user story plan follows one flow from an app down to the database, for one or more of
@@ -74,7 +72,7 @@ acceptance test (\autoref{ch:acceptance-testing}).
         Admin sends an order & Top-down & The admin panel on top of the admin orders plan \\
         \hline
     \end{tabular}
-    \caption{The integration plans. The backend plans are integrated bottom-up and the user story plans top-down.}
+    \caption{The integration plans. Most backend plans are integrated bottom-up and the user story plans top-down.}
     \label{tab:int-plans}
 \end{table}
 
@@ -139,7 +137,7 @@ and the backend plan for admin orders is part of the integration tests in
         \hline
         1 & The queue shows loading, an error with a way to try again, an empty list and the orders in the order they come from the API & \cellcolor{hlgreen}Pass \\
         1 & Pressing a button sends the order in its row, the buttons are disabled while the order is sent, and the list is loaded again afterwards & \cellcolor{hlgreen}Pass \\
-        1 & The answer 409 says that the order has already been sent, 404 says that it was not found, and both load the list again & \cellcolor{hlgreen}Pass \\
+        1 & On 409 the panel says that the order has already been sent, on 404 that it was not found, and both load the list again & \cellcolor{hlgreen}Pass \\
         2 & The administrator logs in, sees the planned orders, marks one as sent and sees it leave the list & \cellcolor{hlgreen}Pass \\
         2 & An order that is already sent gives the message that it has been sent & \cellcolor{hlgreen}Pass \\
         \hline
@@ -156,7 +154,8 @@ We fixed it, so the API now answers 401 (invalid token). We ran the test before 
 fix, and it failed, so we know that the test hits the actual problem.
 
 The plans have three limits. First, the backend tests use SQLite, and production uses
-SQL Server. The two behave differently, for example in how they compare dates
+SQL Server, a difference that EF Core's own documentation warns about
+\cite{microsoft-efcore-testing-strategy}. The two behave differently, for example in how they compare dates
 (\autoref{sec:design-backend}). We handled this with one step against a real SQL Server
 and with a query that works on both, but a difference in another place would not be
 found before the system is deployed. Second, Keycloak is faked in most steps, so only

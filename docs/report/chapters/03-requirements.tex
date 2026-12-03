@@ -1,5 +1,7 @@
 \chapter{User Requirements}\label{ch:requirements}
 
+\section{Introduction}\label{sec:req-introduction}
+
 The problem statement says what the product should achieve, but not what it must do.
 This chapter describes what PrepMeUp must do, seen from the people who use it. We
 start with the users, then the user stories and the functional requirements, then
@@ -14,8 +16,7 @@ customer and the administrator. The \emph{customer} is a person who wants an
 emergency stock at home. The customer signs up for a subscription in the customer
 app, composes the orders and receives them. The \emph{administrator} is an employee of
 PrepMeUp and works in the admin panel. There the administrator sees the planned orders and
-marks them as sent. \autoref{fig:rich-picture} in \autoref{ch:introduction} shows what
-moves between the users and the system.
+marks them as sent.
 
 \drawiofig[\linewidth]{actor-context}{Actor-context diagram of PrepMeUp. The customer and the administrator use the system, and the identity provider is a system that PrepMeUp uses.}{fig:actor-context}
 
@@ -85,14 +86,15 @@ Together they describe the loop that keeps the stock in date. The customer signs
 After that, the system plans the next order, the administrator sends it, and the clock starts again.
 
 \autoref{fig:signup-ssd} and \autoref{fig:dispatch-ssd} show the two halves of the loop
-as system sequence diagrams: what the user does, and which calls go between the app,
+as sequence diagrams: what the user does, and which calls go between the app,
 the Web API and Keycloak. The login itself is shown in \autoref{fig:login-flowchart}.
 
-\drawiofig[0.8\linewidth]{signup-ssd}{System sequence diagram of the customer signing up (FR-01). Onboarding only happens the first time.}{fig:signup-ssd}
+\drawiofig[0.8\linewidth]{signup-ssd}{Sequence diagram of the customer signing up (FR-01). Onboarding only happens the first time.}{fig:signup-ssd}
 
-\drawiofig[0.8\linewidth]{dispatch-ssd}{System sequence diagram of the administrator sending planned orders (FR-05, FR-06).}{fig:dispatch-ssd}
+\drawiofig[0.8\linewidth]{dispatch-ssd}{Sequence diagram of the administrator sending planned orders (FR-05, FR-06).}{fig:dispatch-ssd}
 
-\autoref{tab:fully-dressed-send} describes the last of the three user stories in full,
+\autoref{tab:fully-dressed-send} describes the last of the three user stories in the
+fully dressed format \cite[ch.~6, p.~66]{larman-applying-uml-patterns},
 with the cases where it does not go as planned. The other stories are described in the
 same way in Appendix 1.2.
 
@@ -138,7 +140,7 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
         \textbf{Number} & \textbf{Requirement} & \textbf{Epic} \\
         \hline
         FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account, Subscription \\
-        FR-02 & The back-end stores the customers, their subscriptions and their orders. & All \\
+        FR-02 & The backend stores the customers, their subscriptions and their orders. & All \\
         FR-03 & There are default package types for a normal diet, one for adults and one for children. & Package catalogue \\
         FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription \\
         FR-05 & The administrator can see all planned orders, sorted by planned date, earliest first. & Dispatch \\
@@ -188,11 +190,16 @@ The requirements changed along the way, and we discuss the largest changes in
 
 \subsection{Elicitation and Analysis}\label{sec:req-nfr-analysis}
 
-The non-functional requirements are grouped by the categories in FURPS+. 
-We added security and portability as their own categories, because they matter for this system.
-We have written each of them so it can be measured and not just judged,
-and Appendix 6.1 describes how each one is tested.
-We came up with them as a group in the same way as the functional requirements.
+The non-functional requirements are grouped by the categories in FURPS+
+\cite[ch.~5, pp.~56--57]{larman-applying-uml-patterns}. We added security and
+portability as their own categories, because they matter for this system. We have
+written each of them so it can be measured and not just judged, and Appendix 6.1
+describes how each one is tested. We came up with them as a group in the same way as
+the functional requirements. Where the functional requirements describe the flow when
+it works, most of the non-functional requirements describe what happens when something
+goes wrong: an error the user meets, a backend or a database that is down, a setting
+that is missing on the server, or a request for data that belongs to somebody else. The
+platform in NFR-06 was decided with the supervisor at the first meeting.
 
 \subsection{Specification}\label{sec:req-nfr-specification}
 
@@ -206,7 +213,7 @@ We came up with them as a group in the same way as the functional requirements.
         \hline
         Usability & NFR-01 & All text in the apps is in English, including error messages from the API. \\
                   & NFR-02 & An error message says what went wrong and what the user can do, without technical details. \\
-        Reliability & NFR-03 & The customer app shows a connection error with an option to try again if the back-end cannot be reached. \\
+        Reliability & NFR-03 & The customer app shows a connection error with an option to try again if the backend cannot be reached. \\
                     & NFR-04 & The API answers 503 with an English message if the database cannot be reached. \\
         Performance & NFR-05 & With 10 users at the same time, 90\% of requests are answered in under 1 second. \\
         Portability & NFR-06 & The customer app runs as an Android app. \\
@@ -229,7 +236,8 @@ orders. How the architecture makes sure of that is described in
 \section{Domain Model}\label{sec:req-domain-model}
 
 \autoref{fig:domain-model} shows the domain model. It shows the concepts the
-requirements talk about and how they relate, without any technology. Appendix 2.2
+requirements talk about and how they relate, without any technology
+\cite[ch.~9, pp.~131--133]{larman-applying-uml-patterns}. Appendix 2.2
 describes it in more detail.
 
 \drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements and how they are associated, without technology.}{fig:domain-model}
@@ -258,4 +266,4 @@ Version 1.0 must let a customer sign up with a first order (FR-01), let an
 administrator see and send the planned orders (FR-05, FR-06), and plan the next order
 14 days before the previous one expires (FR-19). The non-functional requirements say
 how safe, robust and testable the system must be. Every requirement can be tested,
-and \autoref{ch:acceptance-testing} tests all of them.
+and \autoref{ch:acceptance-testing} tests those in version 1.0.

@@ -19,13 +19,14 @@
   1.3 & 28-10-2026 & Group 3 & Simpler text, corrected roles and token renewal \\
   1.4 & 04-11-2026 & Group 3 & Added onboarding flows for customers and administrators \\
   1.5 & 11-11-2026 & Group 3 & Added zombie users \\
-  1.6 & 12-11-2026 & Group 3 & Added order lines \\
-  1.7 & 12-11-2026 & Group 3 & Added what the app does with errors when subscribing \\
-  1.8 & 11-11-2026 & Group 3 & A token without a user id gives 401 \\
+  1.6 & 11-11-2026 & Group 3 & A token without a user id gives 401 \\
+  1.7 & 12-11-2026 & Group 3 & Added order lines \\
+  1.8 & 12-11-2026 & Group 3 & Added what the app does with errors when subscribing \\
   1.9 & 18-11-2026 & Group 3 & Added that the mobile app has no token while the session is restored \\
   1.10 & 25-11-2026 & Group 3 & The customer endpoint is now /customer, and its controller CustomerController \\
   1.11 & 25-11-2026 & Group 3 & Added Reading Data with the get items flow, and the save flows for sign-up and sent orders \\
   1.12 & 29-11-2026 & Group 3 & Simpler text in the login flow \\
+  1.13 & 02-12-2026 & Group 3 & Version history in date order, and corrected wording about the first admin and the layers. Added flowcharts of the order cycle, and the save flow is now a flowchart \\
 \end{versionhistory}
 
 \section{Roles and Claims}
@@ -37,7 +38,7 @@ We have two roles, household and admin. The household role is for customers. It 
 \subsubsection{How a User Gets a Role}
 Every new user gets the household role automatically, and only an admin can give someone the admin role. So a customer only has the household role, while an admin has the household role \textit{and} the admin role.
 
-We will create the first admin in the system by hand. After the release, new admins can only be added by an existing admin.
+The first admin is created by hand. After that, new admins can only be added by an existing admin.
 
 \subsubsection{Choice of Role Type}
 Keycloak has two kinds of roles. A realm role belongs to the whole realm, so every app in it sees the same role. A client role belongs to one app only \cite{keycloak-server-admin-guide}.
@@ -55,9 +56,9 @@ After this, the controllers can protect an endpoint with the admin role in the n
 \subsection{Onboarding Status}
 We store the onboarding status only in the database. So whenever the client needs to know if the user has finished onboarding, it has to ask the API.
 
-This gives some extra calls to the database, which costs performance. We accept that. It fits clean architecture, because the data stays in the domain in the backend, and we avoid filling the token with information. That makes the system easier to maintain.
+This gives some extra calls to the database, which costs performance. We accept that. It fits our layers, because the data stays in the domain in the backend, and we avoid filling the token with information. That makes the system easier to maintain.
 
-\section{Keycloak decisions}
+\section{Keycloak Decisions}
 
 \subsection{Login Library in the Admin Panel}
 The admin panel logs in with react-oidc-context, which is built on oidc-client-ts. It follows the OpenID Connect standard and does not depend on Keycloak. The mobile app also uses standard OpenID Connect, so the two apps only differ in how they redirect and where they keep the token.
@@ -87,15 +88,15 @@ This section shows how data travels from the customer app to the database. The e
 
 \drawiofig[\linewidth]{save-customer-flow}{Saving a customer's name and address, from the app through the layers of the API to the database.}{fig:save-customer-flow}
 
-The numbers below match the arrows in Figure~\ref{fig:save-customer-flow}.
+The numbers below match the steps in Figure~\ref{fig:save-customer-flow}.
 
 \paragraph{1 and 2. The app sends the data.} The customer types a name and an address and taps Save. The app sends both to the API as PUT /customer through the generated API client, with the access token in the Authorization header. The login flow that gives the app the token is in appendix 3.1.
 
-\paragraph{3. The Api layer checks the request.} Before the controller runs, ASP.NET Core checks the token and the request body. A missing or invalid token gives 401. An empty name or address, or one that is too long, gives 400. The controller then takes the user id from the token and calls the customer service. If the token has no user id, the controller answers 401 and does not call the service, see appendix 5.2. The id is never sent in the body, so a customer can only change their own data.
+\paragraph{3. The Api layer checks the request.} Before the controller runs, ASP.NET Core checks the token and the request body. A missing or invalid token gives 401. An empty name or address, or one that is too long, gives 400. The controller then takes the user id and the e-mail from the token and calls the customer service. If the token has no user id or no e-mail, the controller answers 401 and does not call the service, see appendix 5.2. The id is never sent in the body, so a customer can only change their own data.
 
 \paragraph{4. Find the customer.} The service asks the repository for the customer with that user id. The repository is an interface in the Application layer. The Infrastructure layer implements it with EF Core, which turns the call into a SELECT.
 
-\paragraph{5. Create or update.} If no customer is found, the service creates a new customer. Otherwise it updates the name and address on the one it found. The rules for name and address live in the customer entity in the Domain layer, so they hold no matter who calls it. The Api layer checks the same limits first, so a bad request stops with 400 before it reaches the domain.
+\paragraph{5. Create or update.} If no customer is found, the service creates a new customer. Otherwise it updates the name and address on the one it found. In the app, only onboarding calls PUT /customer, so the customer is normally new. The update is there for one case: the save goes through, but the answer never reaches the app, for example because the connection drops. The app then shows an error, and the customer taps Save again. Because the service updates the customer it finds instead of creating a second one, the request is idempotent. Sending it twice gives the same result as sending it once, which is what HTTP expects of a PUT \cite[sec.~9.2.2]{ietf-rfc9110-http-semantics}. So it is always safe to try again. The rules for name and address live in the customer entity in the Domain layer, so they hold no matter who calls it. The Api layer checks the same limits first, so a bad request stops with 400 before it reaches the domain.
 
 \paragraph{6. Save.} The service asks the repository to save. EF Core writes an INSERT for a new customer or an UPDATE for an existing one.
 
@@ -280,6 +281,19 @@ This section explains what an order contains and why we store it the way we do. 
 \paragraph{From request to answer.} The app sends the lines in POST /subscription. The API checks that the list is not empty and that every quantity is at least one. The service then looks up the package types. If one of them is unknown, replaced or used twice, the service gives an error, and the API turns it into 400 Bad Request. A customer who is not onboarded gets 404, and a customer who already has a subscription gets 409. In the answer, every line has the name of its package type, so the app can show it without a second request, also for a type that has been replaced.
 
 \paragraph{In the app.} The customer chooses the quantities on one screen, with a counter for each active package type, and confirms on the next screen. If the API answers 409, the customer already has a subscription. The app says so and offers to go to the home screen. If the API answers 400 because a package type is no longer available, the app says that and goes back to the order. For any other error the app shows a message and a button to try again.
+
+\section{Flowcharts of the Order Cycle}\label{sec:order-cycle-flowcharts}
+This section shows the two parts of the order cycle that run in the backend as flowcharts: an administrator marks an order as sent, and the background service plans the next orders. Chapter 5 of the report shows the same two parts as sequence diagrams.
+
+\subsection{Marking an Order as Sent}
+Figure~\ref{fig:mark-as-sent-flowchart} starts when the administrator clicks Mark as sent in the dispatch queue (FR-06). The red boxes are where the request stops. The last check is the case where two administrators send the same order at the same time. The sent date is a concurrency token, so the database only updates the row if the sent date is still empty, and the administrator who comes second gets 409.
+
+\drawiofig[\linewidth]{mark-as-sent-flowchart}{Flowchart of marking an order as sent, from the admin panel through the Web API to the database.}{fig:mark-as-sent-flowchart}
+
+\subsection{Planning the Next Orders}
+Figure~\ref{fig:next-order-planner-flowchart} shows the background service NextOrderPlanner (FR-19). It runs inside the API and repeats every 5 minutes until the API stops. The rule for when a subscription is ready for its next order is written once in Subscription and becomes the WHERE clause of the query. If planning fails, the service logs the error and tries again 5 minutes later.
+
+\drawiofig[\linewidth]{next-order-planner-flowchart}{Flowchart of the background service that plans the next orders.}{fig:next-order-planner-flowchart}
 
 \printbibliography
 

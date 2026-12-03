@@ -132,10 +132,10 @@ appear once in an order, and a Keycloak account can only have one customer.
 Both are unique indexes. If code ever goes around Domain, the database still refuses
 the data.
 
-The planner looks for orders by subscription and expiry date every 5 minutes, so the
-orders table has an index on the two columns. The integration tests use SQLite, which
+Every 5 minutes the planner searches the orders by subscription and expiry date, so an
+index on these two columns lets the database find them without reading the whole table. The integration tests use SQLite, which
 cannot compare dates with a time zone. The DbContext therefore stores the expiry date as
-ticks in UTC when the provider is SQLite, and the same query works on both databases.
+a number (UTC ticks) when the provider is SQLite, and the same query works on both databases.
 The standard package types follow the guidelines from the Danish Emergency Management
 Agency \cite{brs-forberedt}. They are added automatically when the database is set up.
 
@@ -151,11 +151,12 @@ alternative we did not choose.
         \hline
         \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\
         \hline
-        The service returns a result value & Throw exceptions and map them in a middleware & Application does not know HTTP, and the controller does not have to guess what an exception means \\
+        SubscriptionService and OrderService return a result value, e.g.\ not found, which the controller maps to a status code & The services throw an exception, and a middleware maps it to a status code & Application does not know HTTP. All outcomes are listed in the return type, so the controller does not have to guess which exceptions can occur \\
         The rule for the next order is one expression & A C\# method in Domain and a separate query in the repository & The query and the unit tests use the same rule, so they cannot drift apart \\
         A background service inside the API & A separate worker or a scheduler such as cron & Nothing extra to deploy. It only works while the API runs in one copy (\autoref{sec:disc-architecture}) \\
         The sent date is a concurrency token & Lock the row while it is sent & Two administrators never wait for each other, and the second gets 409 \\
         The status of an order is derived from the sent date & A status column & The status and the sent date can never disagree \\
+        Repository interfaces in Application & Services use the DbContext directly & A unit test replaces the repository with NSubstitute and runs without a database \\
         The time comes from IClock & Read the system clock directly & A test can set the time, so the 14 days can be tested without waiting \\
         Expiry with AddYears & Add 365 days & A leap year does not move the date \\
         \hline
@@ -164,9 +165,10 @@ alternative we did not choose.
     \label{tab:design-decisions}
 \end{table}
 
-The design also decides what is easy to change. A new package type is data and needs
-no code, because the order lines refer to package types and not to fixed products. A
-new endpoint touches all four projects, but follows the same pattern every time. A
+The design also decides what is easy to change. A package type, such as the adult
+package, is stored as a row in a table and not written into the code. The order lines
+only point to a package type, so adding a new one, for example a package for pets, means
+adding a row and does not change the model. A new endpoint touches all four projects, but follows the same pattern every time. A
 notification before the next order (FR-20) can be sent from the use case that plans
 the next orders, without changing Domain.
 
@@ -196,16 +198,11 @@ branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. A
     \label{tab:design-backend-tests}
 \end{table}
 
-The unit tests run without a database. The integration tests start the API with SQLite in
-memory and tokens they sign themselves, so they test the whole path from HTTP to the
-database. We have not measured code coverage.
-
-\subsection{Summary}
-
-The backend keeps the rules of the order cycle in Domain, where they are tested without a
-database. Application runs the use cases through interfaces, and Api only translates
-between HTTP and the use cases. The rule for the next order is written once and used both
-in the query and in the tests.
+Several decisions in \autoref{tab:design-decisions} were made so the code can be tested.
+Domain refers to nothing and the repositories are interfaces, so the unit tests fake them
+with NSubstitute and run without a database. IClock lets a test set the time, and the query is tested with the same expression as the domain rule. The
+integration tests use SQLite and tokens they sign themselves, and
+\autoref{ch:integration-testing} explains why.
 
 \section{Customer App}\label{sec:design-customer-app}
 
@@ -221,11 +218,13 @@ navigation. The home screen, the orders and the profile are tabs. Onboarding, bu
 the order, confirming it and the details of a package type are screens on top of the
 tabs. \autoref{fig:customer-app-navigation} shows how the customer moves between them.
 
-\drawiofig[\linewidth]{customer-app-navigation}{Navigation in the customer app. The dashed box is Keycloak's page, and the dashed arrow goes back.}{fig:customer-app-navigation}
+\drawiofig[\linewidth]{customer-app-navigation}{Navigation in the customer app as a UML state machine. Each screen is a state. The dashed state is Keycloak's page.}{fig:customer-app-navigation}
 
-Two modules are shared by all screens. One sets up the clients generated from the
-OpenAPI document, and the other handles the login with Keycloak. It keeps the access
-token in memory and the refresh token in the phone's secure storage.
+All screens share two files in lib, so no screen sets up HTTP or login on its own.
+api.ts creates the clients generated from the OpenAPI document, and the screens import
+them from there. auth.tsx handles the login with Keycloak and adds the access token to
+every API call. It keeps the access token in memory and the refresh token in the phone's
+secure storage.
 
 \subsection{Interaction Between Components}
 
@@ -235,8 +234,8 @@ the name and address are saved, the customer builds the first order from the pac
 types from GET /package-types, confirms it, and the app sends it with POST
 /subscription. \autoref{fig:signup-ssd} in \autoref{ch:requirements} shows the same flow as a sequence diagram.
 
-A user who registers at Keycloak but stops before saving a name and address has an
-account in Keycloak and no customer in our database. We call this a zombie user. The
+A user who registers at Keycloak but stops before saving a name and address becomes
+what we call a zombie user, with an account in Keycloak and no customer in our database. The
 API answers 404 as for any new user, so the app opens onboarding again, and the user
 cannot see anybody else's data. We have not built a cleanup of these accounts, because
 each of the options needs something new, such as an e-mail server or a job that deletes
@@ -292,11 +291,6 @@ states. The login and the navigation are tested in the same way.
     \label{tab:design-app-tests}
 \end{table}
 
-\subsection{Summary}
-
-The customer app only shows data and sends the customer's choices to the API. The
-generated client and the four states make the screens simple and alike.
-
 \section{Admin Panel}\label{sec:design-admin-panel}
 
 \subsection{Introduction}
@@ -316,7 +310,7 @@ is alive. The dispatch queue is the main page. Its calls to the API are in two h
 loads the planned orders and one that marks an order as sent.
 \autoref{fig:admin-panel-navigation} shows the login gate and the pages behind it.
 
-\drawiofig[0.7\linewidth]{admin-panel-navigation}{Navigation in the admin panel. Only a user with the admin role gets past the login gate.}{fig:admin-panel-navigation}
+\drawiofig[0.7\linewidth]{admin-panel-navigation}{Navigation in the admin panel as a UML state machine. Only a user with the admin role gets past Checking access. The dashed state is Keycloak's page.}{fig:admin-panel-navigation}
 
 \subsection{Interaction Between Components}
 
@@ -343,32 +337,26 @@ of its own and only reacts to the status codes.
 
 \subsection{Tests and Results}
 
-The admin panel has \testcount{admin} tests with Vitest, which all pass. They cover the login gate, the
-router, the four states of the dispatch queue and the answers to marking an order as sent,
-as \autoref{tab:design-admin-tests} shows.
+The admin panel has \testcount{admin} tests with Vitest, and they all pass.
+\autoref{tab:design-admin-tests} links the design decisions in this section to the tests
+that show them.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.6cm} r l}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{7.8cm}@{}}
         \hline
-        \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
+        \textbf{Design decision} & \textbf{Test that shows it} \\
         \hline
-        Login gate & Sign in, the admin check, no access and errors & \testcount{admin-login-gate} & \cellcolor{hlgreen}Pass \\
-        Dispatch queue & The four states and the list of planned orders & \testcount{admin-dispatch-queue} & \cellcolor{hlgreen}Pass \\
-        Marking as sent & The answers 204, 404, 409 and other errors & \testcount{admin-marking} & \cellcolor{hlgreen}Pass \\
-        Loading planned orders & Loading, an empty list and errors & \testcount{admin-loading} & \cellcolor{hlgreen}Pass \\
-        Router and layout & The pages, the menu and unknown addresses & \testcount{admin-router} & \cellcolor{hlgreen}Pass \\
-        Configuration & The addresses of the API and Keycloak & \testcount{admin-config} & \cellcolor{hlgreen}Pass \\
+        Only the API decides who is an administrator & The login gate shows the panel when GET /admin/ping answers 200, and no access when it answers 403 \\
+        A second administrator is told that the order is already sent & Marking as sent explains a 409, and the dispatch queue loads the list again \\
+        The button is disabled until the API answers & The dispatch queue disables the buttons while an order is being marked as sent \\
+        Every page has four states, so it is never blank & The dispatch queue shows loading, an error with Try again, an empty list and the orders \\
         \hline
     \end{tabular}
-    \caption[Tests of the admin panel]{Tests of the admin panel.}
+    \caption[Tests of the admin panel]{Design decisions in the admin panel and the tests that show them.}
     \label{tab:design-admin-tests}
 \end{table}
-
-\subsection{Summary}
-
-The admin panel is small, because the API does the work. Its design is mostly about
-telling the administrator what happened when two people work on the same queue.
 
 \section{Summary}\label{sec:design-summary}
 

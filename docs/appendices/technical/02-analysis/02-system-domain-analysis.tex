@@ -16,7 +16,7 @@ Figure~\ref{fig:domain-model} shows the domain model. It describes the concepts 
 
 \drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements specification and how they are associated, without technology.}{fig:domain-model}
 
-A customer lives at one address and has at most one subscription. The subscription schedules the orders. An order contains one or more packages, and each package is described by a package type, for example an adult or a child package. The administrator maintains the package types and dispatches the orders.
+A customer lives at one address and has at most one subscription. The subscription schedules the orders. An order contains one or more packages, and each package is described by a package type, for example an adult or a child package. The administrator maintains the package types (not in version 1.0, FR-11) and dispatches the orders.
 
 A package type contains one or more package contents, and each package content refers to an item and gives its quantity. An item is either a food item or an equipment item, so equipment such as a flashlight is offered in the same way as food.
 

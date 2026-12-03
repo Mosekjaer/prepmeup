@@ -22,8 +22,7 @@ prepare or needs no cooking~\cite[p.~4]{samsik-forberedt-paa-kriser}.
 We expect that many households have not built such a stock, and we see these barriers:
 \begin{itemize}[nosep]
   \item It is hard to work out \emph{what} to keep in stock and \emph{how much}.
-  \item The stock has to match the number of adults and children in the household.
-  \item The number of people changes over time, and the stock has to change with it.
+  \item The stock has to match the number of adults and children in the household, and that number changes over time.
   \item Expiry dates pass, and the stock gets old without anyone noticing.
   \item It is a hassle to remember to reorder by hand.
 \end{itemize}
@@ -42,7 +41,7 @@ that a fixed package per adult and per child is precise enough to meet the guide
 \section*{Project Description}
 In the project we develop PrepMeUp. It is a subscription service that sends the customer
 an emergency stock made of packages and replaces it before it expires. The grocery
-supplier and the payment are simulated in the project.
+supplier is simulated in the project, and payment is not part of version 1.0.
 
 \subsection*{Rich Picture}
 Figure~\ref{fig:rich-picture} shows the actors around the system and what flows between them.
@@ -50,10 +49,10 @@ Figure~\ref{fig:rich-picture} shows the actors around the system and what flows 
 
 \subsection*{System Components}
 \begin{itemize}[nosep]
-  \item In the customer app, the customer signs up, subscribes their household for the prepping subscription, and sees the subscription status.
+  \item In the customer app, the customer signs up, signs up for the prepping subscription, and sees the subscription status.
   \item In the administrator interface, the administrator maintain the package types and sees and sends upcoming orders. In version 1.0 the package types are created by the system, and the administrator only sees and sends orders (so no maintaining of package types).
   \item The PrepMeUp system stores customers, subscriptions, orders and package types. It automatically plans the next order \textit{before} the previous one expires and notifies customers. In version 1.0 customer doesn't receive a notification.
-  \item The supplier and the payment are simulated with a product catalogue and a fake card payment. No real supplier or payment provider is connected.
+  \item The supplier and the payment are simulated with a product catalogue and a fake card payment. No real supplier or payment provider is connected. In version 1.0 there is no payment.
 \end{itemize}
 
 \subsection*{Core Flow}

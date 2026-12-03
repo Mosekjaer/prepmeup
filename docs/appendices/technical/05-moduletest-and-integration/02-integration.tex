@@ -161,6 +161,8 @@ We are mainly interested in testing two things:
 SQLite does not enforce maximum lengths (which we have some constraints about in e.g. Customer class), and it does not run our migrations.
 So for this step, we use a real SQL Server in Docker, so we can check the constraints that SQLite ignores and run migrations.
 
+\paragraph{Result.} This step has not been run as a test of its own. The API runs the migrations on SQL Server every time it starts, locally and on the server, and the acceptance test (appendix 6.1) runs against SQL Server, so the migrations have been run many times. The constraints that SQLite ignores are not checked by a test.
+
 \subsection{Plan: Authentication and Authorization}
 \label{sec:auth-plan}
 
@@ -605,7 +607,7 @@ The test only covers a subscription that is ready. That the planner logs a failu
 \begin{itemize}
   \item The backend components are assummed tested by the backend plans, so a user story plan does not test it step-by-step again.
   \item In the first step, the api-client is faked, so the tests run without the API. We do not test the generated api-client itself.
-  \item The last step runs against the deployed system, with a real Keycloak and SQL Server. It is run by hand, and the API part can be run with the Postman collections of the acceptance tests (appendix 6.1).
+  \item The last step runs against the whole system, locally or deployed, with a real Keycloak and SQL Server. It is run by hand, and the API part can be run with the Postman collections of the acceptance tests (appendix 6.1).
 \end{itemize}
 
 \subsection{Overview of the User Story Integration Plans}
@@ -679,14 +681,14 @@ Note that some user stories have no plan of their own, because all the connectio
 \label{sec:sign-up-plan}
 
 \subsubsection{Scope}
-This plan follows the user stories of the customer in the epics Account, Household and Subscription: to create a profile, to choose the package types of the first order, and to sign up for the subscription. The backend of the stories is tested in the plans for onboarding (Section~\ref{sec:onboarding-plan}), package types (Section~\ref{sec:package-types-backend-plan}) and subscription (Section~\ref{sec:subscription-plan}), and the login in the authentication and authorization plan (Section~\ref{sec:auth-plan}). This plan tests the mobile app on top of them.
+This plan follows the user stories of the customer in the epics Account, Order contents and Subscription and orders: to create a profile, to choose the package types of the first order, and to sign up for the subscription. The backend of the stories is tested in the plans for onboarding (Section~\ref{sec:onboarding-plan}), package types (Section~\ref{sec:package-types-backend-plan}) and subscription (Section~\ref{sec:subscription-plan}), and the login in the authentication and authorization plan (Section~\ref{sec:auth-plan}). This plan tests the mobile app on top of them.
 
 \subsubsection{Local strategy}
 \textbf{Top-down}: first the screens of the mobile app with a fake api-client, then the mobile app together with the real API.
 
 \subsubsection{Rules}
 \begin{itemize}
-  \item The API part of step 2 is run with the Postman collection for FR-02, and the part in the app is run by hand.
+  \item The API part of step 2 is run with the Postman collection for FR-02, and the part in the app is run by hand. The second sign-up is checked by sending the Subscribe request of the collection again, which answers 409.
 \end{itemize}
 
 \subsubsection{Plan}

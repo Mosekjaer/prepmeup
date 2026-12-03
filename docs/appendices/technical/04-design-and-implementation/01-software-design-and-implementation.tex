@@ -269,7 +269,7 @@ This section explains what an order contains and why we store it the way we do. 
 This section shows the two parts of the order cycle that run in the backend as flowcharts: an administrator marks an order as sent, and the background service plans the next orders. Chapter 5 of the report shows the same two parts as sequence diagrams.
 
 \subsection{Marking an Order as Sent}
-Figure~\ref{fig:mark-as-sent-flowchart} starts when the administrator clicks Mark as sent in the dispatch queue (FR-06). The red boxes are where the request stops. The last check is the case where two administrators send the same order at the same time. The sent date is a concurrency token, so the database only updates the row if the sent date is still empty, and the administrator who comes second gets 409.
+Figure~\ref{fig:mark-as-sent-flowchart} starts when the administrator clicks Mark as shipped in the dispatch queue (FR-06). The red boxes are where the request stops. The last check is the case where two administrators send the same order at the same time. The sent date is a concurrency token, so the database only updates the row if the sent date is still empty, and the administrator who comes second gets 409.
 
 \drawiofig[\linewidth]{mark-as-sent-flowchart}{Flowchart of marking an order as sent, from the admin panel through the Web API to the database.}{fig:mark-as-sent-flowchart}
 

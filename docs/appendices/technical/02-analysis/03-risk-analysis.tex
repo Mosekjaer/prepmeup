@@ -55,7 +55,7 @@ W4 & We only work together on Wednesdays. Most pull requests are merged on the s
 \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.2cm} c c c >{\raggedright\arraybackslash}p{6.2cm}@{}}
 \textbf{ID} & \textbf{Risk} & \textbf{S} & \textbf{K} & \textbf{P} & \textbf{Measure} \\
 \hline
-R1 & The requirements change while we build. The order model changed from a household profile to package types on 30/9, and the requirements were aligned with the system on 28/10 (appendix 1.2). & 2 & 3 & 6 & Changes are decided at sprint planning and get a new version of the requirements specification. A requirement keeps its number when its priority changes, so cards and tests still point to the right one. \\
+R1 & The requirements change while we build. The order model changed from a household profile to package types on 30/9, and the requirements were aligned with the system on 28/10. & 2 & 3 & 6 & Changes are decided at sprint planning and written into the requirements specification. A requirement keeps its number when its priority changes, so cards and tests still point to the right one. \\
 \hline
 R2 & FR-20 does not say how the customer is notified. Email needs a mail server, which we do not have yet (appendix 2.1). & 2 & 3 & 6 & We decide how to notify at sprint planning for sprint 5. FR-20 is a should-have, so the core flow still works without it. \\
 \hline
@@ -74,11 +74,11 @@ R4 & FR-19 depends on time, and a test cannot wait 14 days for an order to expir
 \hline
 T1 & Keycloak takes more time than planned. The sprint 3 goal was the Keycloak flow, and two Keycloak tasks moved on to sprint 4. & 3 & 3 & 9 & The realm is kept in a file in the repository, so everyone gets the same setup. The apps log in through standard libraries instead of our own code. The features we use and do not use are listed in appendix 2.1. \\
 \hline
-T2 & The deployed system behaves differently from the local one. It has already happened twice. Keycloak started without our realm on Coolify, and the admin client kept its old addresses when the admin panel was deployed (report chapter 8). & 3 & 3 & 9 & CI builds and tests before anything is deployed (appendix 7.3). We test on the deployed system and not only locally, and the realm file is now part of the Keycloak image. \\
+T2 & The deployed system behaves differently from the local one. It has already happened twice. Keycloak started without our realm on Coolify, and the admin client kept its old addresses when the admin panel was deployed (report chapter 8 and appendix 7.3). & 3 & 3 & 9 & CI builds and tests before anything is deployed (appendix 7.3). We test on the deployed system and not only locally, and the realm file is now part of the Keycloak image. \\
 \hline
 T3 & Everything runs on one server that one group member owns. If it fails before a demo or the exam, the system is down. & 1 & 10 & 10 & The whole system starts locally with one docker compose command, so it can be shown from a laptop. The compose files and the realm file are in the repository, so the system can be set up on another server. \\
 \hline
-T4 & Keycloak is on a public server without brute force detection, a password policy or email verification (appendix 2.1). Anyone can register with an address they do not own. & 2 & 3 & 6 & Turn on brute force detection and a password policy in the realm file. The zombie user problem has its own card (PMU-80). \\
+T4 & Keycloak is on a public server without brute force detection, a password policy or email verification (appendix 2.1). Anyone can register with an address they do not own. & 2 & 3 & 6 & Turn on brute force detection and a password policy in the realm file. The zombie user problem has its own card (PMU-80) and is postponed (appendix 4.1). \\
 \hline
 T5 & The apps and the API drift apart when the API changes. & 1 & 3 & 3 & The API client is generated from the API, and the type check in CI fails if an app still uses something that was removed (appendix 3.2). \\
 \hline

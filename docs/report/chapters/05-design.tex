@@ -174,7 +174,7 @@ the next orders, without changing Domain.
 
 \subsection{Tests and Results}
 
-\beforehandin{check the test numbers in this chapter: 139, 139, 82 and 41 on 2 December} The backend has 139 unit tests and 139 integration tests, and they all pass on the main
+The backend has \testcount{unit} unit tests and \testcount{integration} integration tests, and they all pass on the main
 branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. Appendix
 5.1 lists all the module tests, and Appendix 5.2 has the integration plans.
 
@@ -270,7 +270,7 @@ with a subscription.
 
 \subsection{Tests and Results}
 
-The app has 82 tests with Vitest, which all pass. A test renders a screen with
+The app has \testcount{mobile} tests with Vitest, which all pass. A test renders a screen with
 react-native-web and a fake API client, and checks what the user sees in each of the four
 states. The login and the navigation are tested in the same way.
 \autoref{tab:design-app-tests} shows what the tests cover.
@@ -281,16 +281,16 @@ states. The login and the navigation are tested in the same way.
         \hline
         \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
         \hline
-        Login & Sign in, sign out, renewing the token and keeping the login after a restart & 20 & \cellcolor{hlgreen}Pass \\
-        Home & The four states and the subscription summary & 15 & \cellcolor{hlgreen}Pass \\
-        Building the order & Choosing quantities, the package contents and confirming the order & 22 & \cellcolor{hlgreen}Pass \\
-        Orders & The next order with its date, status and packages & 7 & \cellcolor{hlgreen}Pass \\
-        Onboarding and profile & Saving name and address and showing them & 10 & \cellcolor{hlgreen}Pass \\
-        Navigation & The tabs that only show when signed in & 5 & \cellcolor{hlgreen}Pass \\
-        API setup & The address of the API and a new token after a 401 & 3 & \cellcolor{hlgreen}Pass \\
+        Login & Sign in, sign out, renewing the token and keeping the login after a restart & \testcount{mobile-login} & \cellcolor{hlgreen}Pass \\
+        Home & The four states and the subscription summary & \testcount{mobile-home} & \cellcolor{hlgreen}Pass \\
+        Building the order & Choosing quantities, the package contents and confirming the order & \testcount{mobile-build-order} & \cellcolor{hlgreen}Pass \\
+        Orders & The next order with its date, status and packages & \testcount{mobile-orders} & \cellcolor{hlgreen}Pass \\
+        Onboarding and profile & Saving name and address and showing them & \testcount{mobile-onboarding} & \cellcolor{hlgreen}Pass \\
+        Navigation & The tabs that only show when signed in & \testcount{mobile-navigation} & \cellcolor{hlgreen}Pass \\
+        API setup & The address of the API and a new token after a 401 & \testcount{mobile-api} & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
-    \caption[Tests of the customer app]{Tests of the customer app. \beforehandin{update the numbers if tests are added}}
+    \caption[Tests of the customer app]{Tests of the customer app.}
     \label{tab:design-app-tests}
 \end{table}
 
@@ -345,7 +345,7 @@ of its own and only reacts to the status codes.
 
 \subsection{Tests and Results}
 
-The admin panel has 41 tests with Vitest, which all pass. They cover the login gate, the
+The admin panel has \testcount{admin} tests with Vitest, which all pass. They cover the login gate, the
 router, the four states of the dispatch queue and the answers to marking an order as sent,
 as \autoref{tab:design-admin-tests} shows.
 
@@ -355,15 +355,15 @@ as \autoref{tab:design-admin-tests} shows.
         \hline
         \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
         \hline
-        Login gate & Sign in, the admin check, no access and errors & 10 & \cellcolor{hlgreen}Pass \\
-        Dispatch queue & The four states and the list of planned orders & 10 & \cellcolor{hlgreen}Pass \\
-        Marking as sent & The answers 204, 404, 409 and other errors & 6 & \cellcolor{hlgreen}Pass \\
-        Loading planned orders & Loading, an empty list and errors & 5 & \cellcolor{hlgreen}Pass \\
-        Router and layout & The pages, the menu and unknown addresses & 7 & \cellcolor{hlgreen}Pass \\
-        Configuration & The addresses of the API and Keycloak & 3 & \cellcolor{hlgreen}Pass \\
+        Login gate & Sign in, the admin check, no access and errors & \testcount{admin-login-gate} & \cellcolor{hlgreen}Pass \\
+        Dispatch queue & The four states and the list of planned orders & \testcount{admin-dispatch-queue} & \cellcolor{hlgreen}Pass \\
+        Marking as sent & The answers 204, 404, 409 and other errors & \testcount{admin-marking} & \cellcolor{hlgreen}Pass \\
+        Loading planned orders & Loading, an empty list and errors & \testcount{admin-loading} & \cellcolor{hlgreen}Pass \\
+        Router and layout & The pages, the menu and unknown addresses & \testcount{admin-router} & \cellcolor{hlgreen}Pass \\
+        Configuration & The addresses of the API and Keycloak & \testcount{admin-config} & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
-    \caption[Tests of the admin panel]{Tests of the admin panel. \beforehandin{update the numbers if tests are added}}
+    \caption[Tests of the admin panel]{Tests of the admin panel.}
     \label{tab:design-admin-tests}
 \end{table}
 

@@ -138,22 +138,22 @@ subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
         \hline
         \textbf{Number} & \textbf{Requirement} & \textbf{Epic} \\
         \hline
-        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account, Subscription \\
+        FR-01 & The customer can create an account and sign up for a PrepMeUp subscription in the customer app, choosing how many adult and child packages the first order contains. & Account Subscription and orders \\
         FR-02 & The backend stores the customers, their subscriptions and their orders. & All \\
         FR-03 & There are default package types for a normal diet, one for adults and one for children. & Package catalogue \\
-        FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription \\
+        FR-04 & When an order is sent, its expiry date is set to one year after the sent date and kept for each of the customer's past orders. & Subscription and orders \\
         FR-05 & The administrator can see all planned orders, sorted by planned date, earliest first. & Dispatch \\
         FR-06 & The administrator can register an order as sent. & Dispatch \\
-        FR-19 & 14 days before an order's expiry date, the system creates the next order for a customer with an active subscription. It has the same package types and quantities as the previous order. & Subscription \\
+        FR-19 & 14 days before an order's expiry date, the system creates the next order for a customer with an active subscription. It has the same package types and quantities as the previous order. & Subscription and orders \\
         \hline
     \end{tabular}
     \caption{The must-have functional requirements and the epic each belongs to (\autoref{tab:epics}).}
     \label{tab:must-have}
 \end{table}
 
-The should-have requirements would let the customer see the status of the orders and change a planned order (FR-07), change
+The should-have requirements include letting the customer see the status of the orders and change a planned order (FR-07), change
 name and address (FR-08), choose which package types an order contains and how
-many of each (FR-09) and be notified when the next order is
+many of each (FR-09), and be notified when the next order is
 created, so there is time to change it before it is sent (FR-20). None of the should-haves are fully in version 1.0.
 The could-have requirements include equipment packages such as a flashlight (FR-13) and a web build of
 the customer app (FR-16).
@@ -230,14 +230,14 @@ orders. How the architecture makes sure of that is described in
 
 \section{Domain Model}\label{sec:req-domain-model}
 
-\autoref{fig:domain-model} shows the domain model. It shows the concepts the
+\autoref{fig:domain-model} shows the domain model with the concepts the
 requirements talk about and how they relate, without any technology
 \cite[ch.~9, pp.~131--133]{larman-applying-uml-patterns}. Appendix 2.2
 describes it in more detail.
 
 \drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements and how they are associated, without technology.}{fig:domain-model}
 
-In one sentence, the model says that a customer's subscription turns a choice of
+The model says that a customer's subscription turns a choice of
 package types into a new order before the previous one expires.
 
 A customer lives at one address and has at most one subscription, and the subscription
@@ -259,5 +259,5 @@ an order.
 Version 1.0 must let a customer sign up with a first order (FR-01), let an
 administrator see and send the planned orders (FR-05, FR-06), and plan the next order
 14 days before the previous one expires (FR-19). The non-functional requirements say
-how safe, robust and testable the system must be. Every requirement can be tested,
+how secure, reliable and testable the system must be. Every requirement can be tested,
 and \autoref{ch:acceptance-testing} tests those in version 1.0.

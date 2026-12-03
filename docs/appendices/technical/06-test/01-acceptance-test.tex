@@ -3,6 +3,7 @@
 \documentclass[a4paper,11pt]{article}
 \usepackage[english]{babel}
 \usepackage{../../appendix-style}
+\usepackage{longtable}
 
 % Info block and step table for one use case scenario
 \newcommand{\scenarioinfo}[4]{%
@@ -17,15 +18,33 @@
   \textbf{Postcondition} & #4 \\
   \hline
   \end{tabular}\par\medskip}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newenvironment{steps}{%
-  \noindent\footnotesize
-  \begin{tabular}{|c|p{3.6cm}|p{4.6cm}|p{3.2cm}|p{1.5cm}|}
+  \footnotesize
+  \begin{longtable}{|c|L{3.0cm}|L{4.0cm}|L{4.4cm}|L{1.3cm}|}
   \hline
   \textbf{Step} & \textbf{Action} & \textbf{Expected result} & \textbf{Actual result} & \textbf{Verdict} \\
   \hline
+  \endhead
 }{%
-  \end{tabular}\par\bigskip
+  \end{longtable}\normalsize
 }
+
+% One non-functional requirement with its test and result
+\newcommand{\nfrtest}[5]{%
+  \begin{longtable}{|p{3cm}|p{12cm}|}
+  \hline
+  \textbf{Requirement} & \textbf{#1} \\
+  \hline
+  \textbf{Description} & #2 \\
+  \hline
+  \textbf{Test} & #3 \\
+  \hline
+  \textbf{Actual result} & #4 \\
+  \hline
+  \textbf{Verdict} & #5 \\
+  \hline
+  \end{longtable}}
 
 \title{6.1 Acceptance Test}
 \author{SW4PRJ4 -- Group 3}
@@ -217,88 +236,78 @@ The test was run on 25-11-2026 against the system started locally with Docker (m
 The test was run on 25-11-2026 against the system started locally with Docker (make up) on commit 55fe2c0, with the calls made from the Postman collection. The test data was loaded with the test data script for FR-19. The back-end checks the expiry dates when it starts and every 5 minutes, so the tester restarted the API to make it check, once before step 1 and once before step 3.
 
 \section{Non-functional Requirements}
-This section tests the non-functional requirements in appendix 1.2. Each row repeats the requirement in short and says how the test is run. The last two columns are filled in when the test is run.
+This section tests the non-functional requirements in appendix 1.2. Each table repeats the requirement in short and says how the test is run. The actual result and the verdict are filled in when the test is run.
 
 \subsection{Usability}
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}p{1.2cm}p{3.8cm}p{5.8cm}p{1.7cm}p{1.3cm}@{}}
-\hline
-\textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
-\hline
-NFR-01 & All text in the customer app and the administrator interface, including API error messages, is in English. & Set the language of the device and the browser to Danish. Review the login and registration pages, every screen in the customer app and the administrator interface, and the error messages from NFR-02. Confirm every visible string is English. & Run locally on commit 27b9a67. The language of a device was not changed. Instead the code of the customer app and the administrator interface was read for every visible string, and all of them are English. Dates use the fixed locale en-GB, so they do not follow the language of the device or browser, and there is no currency or number formatting. The login and registration pages of Keycloak were requested with the browser language set to Danish and came back in English, with no language selector. The names of the package types and items are English, and so are the messages written in the API code. & Pass \\
-\hline
-NFR-02 & Every error message is a complete sentence in English stating what went wrong and what the user can do, with no stack traces, HTTP status codes or exception names. & Trigger these errors and read the message shown: wrong password at login, onboarding with an empty name, the API stopped (NFR-03), a customer account in the administrator interface (NFR-10). For each message confirm that it is a complete sentence, says what went wrong and what to do, and contains no status code, exception name or stack trace. & Run locally on commit 27b9a67. Wrong password at login: Keycloak said ``Invalid username or password.'' It is a complete sentence that says what went wrong, but it does not say what to do. API stopped: the home screen said ``We could not load your profile. Check your internet connection and try again.'' (the run of NFR-03). Onboarding with an empty name: the code gives ``We could not save your details. Enter your name.'' Customer account in the administrator interface: the code gives ``This account does not have access to the admin panel. Sign out and sign in with an administrator account.'' The last three are complete sentences that say what went wrong and what to do, and none has a status code, exception name or stack trace. The messages for the empty name and the customer account were first read from the code. On 29-11-2026 both were triggered on the server and shown as written here. The profile and orders screens said only ``Could not load your profile.'' and ``Could not load your orders.'' next to a Try again button. We changed both messages and gave the login page its own message. On 29-11-2026 the test was run again on the server with a new build of the app from commit 1e2f07d. Wrong password at login: ``Invalid email or password. Check both and try again.'' With the network turned off on the emulator, the profile screen said ``We could not load your profile. Check your internet connection and try again.'' and the orders screen said ``We could not load your orders. Check your internet connection and try again.'' The API answers 401, 404 and 409 with no text or only a default title such as Conflict, but the apps do not show that text. & Pass \\
-\hline
-\end{tabular}
-\end{center}
+\nfrtest{NFR-01}
+  {All text in the customer app and the administrator interface, including API error messages, is in English.}
+  {Set the language of the device and the browser to Danish. Review the login and registration pages, every screen in the customer app and the administrator interface, and the error messages from NFR-02. Confirm every visible string is English.}
+  {Run locally on commit 27b9a67. The language of a device was not changed. Instead the code of the customer app and the administrator interface was read for every visible string, and all of them are English. Dates use the fixed locale en-GB, so they do not follow the language of the device or browser, and there is no currency or number formatting. The login and registration pages of Keycloak were requested with the browser language set to Danish and came back in English, with no language selector. The names of the package types and items are English, and so are the messages written in the API code.}
+  {Pass}
+
+\nfrtest{NFR-02}
+  {Every error message is a complete sentence in English stating what went wrong and what the user can do, with no stack traces, HTTP status codes or exception names.}
+  {Trigger these errors and read the message shown: wrong password at login, onboarding with an empty name, the API stopped (NFR-03), a customer account in the administrator interface (NFR-10). For each message confirm that it is a complete sentence, says what went wrong and what to do, and contains no status code, exception name or stack trace.}
+  {Run locally on commit 27b9a67. Wrong password at login: Keycloak said ``Invalid username or password.'' It is a complete sentence that says what went wrong, but it does not say what to do. API stopped: the home screen said ``We could not load your profile. Check your internet connection and try again.'' (the run of NFR-03). Onboarding with an empty name: the code gives ``We could not save your details. Enter your name.'' Customer account in the administrator interface: the code gives ``This account does not have access to the admin panel. Sign out and sign in with an administrator account.'' The last three are complete sentences that say what went wrong and what to do, and none has a status code, exception name or stack trace. The messages for the empty name and the customer account were first read from the code. On 29-11-2026 both were triggered on the server and shown as written here. The profile and orders screens said only ``Could not load your profile.'' and ``Could not load your orders.'' next to a Try again button. We changed both messages and gave the login page its own message. On 29-11-2026 the test was run again on the server with a new build of the app from commit 1e2f07d. Wrong password at login: ``Invalid email or password. Check both and try again.'' With the network turned off on the emulator, the profile screen said ``We could not load your profile. Check your internet connection and try again.'' and the orders screen said ``We could not load your orders. Check your internet connection and try again.'' The API answers 401, 404 and 409 with no text or only a default title such as Conflict, but the apps do not show that text.}
+  {Pass}
 
 \subsection{Reliability}
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}p{1.2cm}p{3.8cm}p{5.8cm}p{1.7cm}p{1.3cm}@{}}
-\hline
-\textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
-\hline
-NFR-03 & If the back-end is unreachable, the customer app shows a connection error with an option to try again. It does not crash. & Sign in as A. Stop the API container and reload the home screen. Confirm an error message and a Try again button are shown and the app is still running. Start the API, tap Try again and confirm the screen loads. & Run locally. The home screen said ``We could not load your profile. Check your internet connection and try again.'' and showed Try again. The app kept running. After the API was started and Try again was tapped, the home screen loaded. & Pass \\
-\hline
-NFR-04 & If the database is unreachable while the API is running, the API returns HTTP 503 with an English error message. & With the API running, stop the database container. Call GET /customer with A's token and confirm the response is HTTP 503 with a body that contains an English error message. & Run locally. The response was 503 with ``The database is unavailable.'' and ``PrepMeUp cannot reach its database right now. Please try again in a few minutes.'' After the database was started again, GET /user gave 200. The test was run before the endpoint was renamed to /customer. & Pass \\
-\hline
-\end{tabular}
-\end{center}
+\nfrtest{NFR-03}
+  {If the back-end is unreachable, the customer app shows a connection error with an option to try again. It does not crash.}
+  {Sign in as A. Stop the API container and reload the home screen. Confirm an error message and a Try again button are shown and the app is still running. Start the API, tap Try again and confirm the screen loads.}
+  {Run locally. The home screen said ``We could not load your profile. Check your internet connection and try again.'' and showed Try again. The app kept running. After the API was started and Try again was tapped, the home screen loaded.}
+  {Pass}
+
+\nfrtest{NFR-04}
+  {If the database is unreachable while the API is running, the API returns HTTP 503 with an English error message.}
+  {With the API running, stop the database container. Call GET /customer with A's token and confirm the response is HTTP 503 with a body that contains an English error message.}
+  {Run locally. The response was 503 with ``The database is unavailable.'' and ``PrepMeUp cannot reach its database right now. Please try again in a few minutes.'' After the database was started again, GET /user gave 200. The test was run before the endpoint was renamed to /customer.}
+  {Pass}
 
 \subsection{Performance}
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}p{1.2cm}p{3.8cm}p{5.8cm}p{1.7cm}p{1.3cm}@{}}
-\hline
-\textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
-\hline
-NFR-05 & With 10 concurrent users, 90\% of API requests are answered in under 1 second. & Run k6 from a machine outside the server against the deployed API, with 10 virtual users for 1 minute calling GET /customer with a customer token. Confirm that the 90th percentile of the response time is under 1 second and that no request failed. Copy the k6 summary to the actual result. & Run on 29-11-2026 from a computer outside the server, against the deployed API on commit 278ab8a. k6 sent 13889 requests in 1 minute with 10 virtual users, about 231 per second. http\_req\_duration: avg 43.06 ms, med 43.23 ms, max 330.89 ms, p(90) 47.29 ms, p(95) 49.12 ms. http\_req\_failed: 0.00\%, 0 out of 13889. Both thresholds were met. & Pass \\
-\hline
-\end{tabular}
-\end{center}
+\nfrtest{NFR-05}
+  {With 10 concurrent users, 90\% of API requests are answered in under 1 second.}
+  {Run k6 from a machine outside the server against the deployed API, with 10 virtual users for 1 minute calling GET /customer with a customer token. Confirm that the 90th percentile of the response time is under 1 second and that no request failed. Copy the k6 summary to the actual result.}
+  {Run on 29-11-2026 from a computer outside the server, against the deployed API on commit 278ab8a. k6 sent 13889 requests in 1 minute with 10 virtual users, about 231 per second. http\_req\_duration: avg 43.06 ms, med 43.23 ms, max 330.89 ms, p(90) 47.29 ms, p(95) 49.12 ms. http\_req\_failed: 0.00\%, 0 out of 13889. Both thresholds were met.}
+  {Pass}
 
 \subsection{Portability}
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}p{1.2cm}p{3.8cm}p{5.8cm}p{1.7cm}p{1.3cm}@{}}
-\hline
-\textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
-\hline
-NFR-06 & The customer app runs as an Android app built with Expo (React Native). & Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash. & Run on 29-11-2026 with the APK from the EAS build of commit d60b21c, against the deployed system. The APK was installed on an Android emulator with Android 17 and on a group member's Android phone. On the emulator the app started, the login page opened with a link to register, a new customer registered, onboarding with an empty name was refused with a message, and with name and address the home screen showed the name. There was no crash. On the phone the app started and the customer could sign in. & Pass \\
-\hline
-\end{tabular}
-\end{center}
+\nfrtest{NFR-06}
+  {The customer app runs as an Android app built with Expo (React Native).}
+  {Install the APK from the latest EAS build on an Android device, start the app and complete steps 1--4 of FR-01. Confirm the app starts and the steps complete without a crash.}
+  {Run on 29-11-2026 with the APK from the EAS build of commit d60b21c, against the deployed system. The APK was installed on an Android emulator with Android 17 and on a group member's Android phone. On the emulator the app started, the login page opened with a link to register, a new customer registered, onboarding with an empty name was refused with a message, and with name and address the home screen showed the name. There was no crash. On the phone the app started and the customer could sign in.}
+  {Pass}
 
 \subsection{Supportability}
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}p{1.2cm}p{3.8cm}p{5.8cm}p{1.7cm}p{1.3cm}@{}}
-\hline
-\textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
-\hline
-NFR-07 & Outside development and test, the API refuses to start if the identity provider address or the database connection string is missing. & Start the API image with the environment set to Production, first without the identity provider address and then without the connection string. Confirm each time that the process stops with an error that names the missing value. & Run locally on commit 3d50f82. Without the identity provider address the API stopped with ``The configuration value 'Keycloak:Authority' is missing.'' Without the connection string it stopped with ``The configuration value 'ConnectionStrings:PrepMeUpDb' is missing.'' Both messages say which environment variable to set. & Pass \\
-\hline
-NFR-08 & Every API endpoint is covered by at least one automated test that runs in CI. & List every endpoint in the API's OpenAPI document. For each endpoint, name a test in the test projects that calls it, and confirm that the latest CI run on the main branch ran the tests and was green. & GET /admin/ping: AdminEndpointTests. GET /admin/orders/planned: AdminPlannedOrdersEndpointTests. POST /admin/orders/\{orderId\}/shipment: AdminMarkOrderShippedEndpointTests. GET /items: ItemsEndpointTests. GET /package-types: PackageTypeEndpointTests. GET and POST /subscription: SubscriptionEndpointTests. GET and PUT /user: UserEndpointTests. The CI run on main for commit c7fdbd5 ran 139 unit tests and 136 integration tests, and all passed. The endpoint and the test class have since been renamed to /customer and CustomerEndpointTests. & Pass \\
-\hline
-\end{tabular}
-\end{center}
+\nfrtest{NFR-07}
+  {Outside development and test, the API refuses to start if the identity provider address or the database connection string is missing.}
+  {Start the API image with the environment set to Production, first without the identity provider address and then without the connection string. Confirm each time that the process stops with an error that names the missing value.}
+  {Run locally on commit 3d50f82. Without the identity provider address the API stopped with ``The configuration value 'Keycloak:Authority' is missing.'' Without the connection string it stopped with ``The configuration value 'ConnectionStrings:PrepMeUpDb' is missing.'' Both messages say which environment variable to set.}
+  {Pass}
+
+\nfrtest{NFR-08}
+  {Every API endpoint is covered by at least one automated test that runs in CI.}
+  {List every endpoint in the API's OpenAPI document. For each endpoint, name a test in the test projects that calls it, and confirm that the latest CI run on the main branch ran the tests and was green.}
+  {GET /admin/ping: AdminEndpointTests. GET /admin/orders/planned: AdminPlannedOrdersEndpointTests. POST /admin/orders/\{orderId\}/shipment: AdminMarkOrderShippedEndpointTests. GET /items: ItemsEndpointTests. GET /package-types: PackageTypeEndpointTests. GET and POST /subscription: SubscriptionEndpointTests. GET and PUT /user: UserEndpointTests. The CI run on main for commit c7fdbd5 ran 139 unit tests and 136 integration tests, and all passed. The endpoint and the test class have since been renamed to /customer and CustomerEndpointTests.}
+  {Pass}
 
 \subsection{Security}
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}p{1.2cm}p{3.8cm}p{5.8cm}p{1.7cm}p{1.3cm}@{}}
-\hline
-\textbf{No.} & \textbf{Requirement} & \textbf{Test / Execution} & \textbf{Actual result} & \textbf{Verdict} \\
-\hline
-NFR-09 & A customer can only see and change their own data. The API finds the customer from the access token, so no customer endpoint takes an id. & Go through the customer endpoints in the API's OpenAPI document and confirm that none of them takes an id for a customer, a subscription or an order. Call GET /customer and GET /subscription with A's token and confirm that only A's data comes back. Do the same with B's token. & Run locally on commit 55fe2c0, when the endpoint was still GET /user. In the OpenAPI document no customer endpoint takes an id. The only endpoint with an id is POST /admin/orders/\{orderId\}/shipment, which takes an order id and is reserved for administrators. GET /user and GET /subscription answered 200 with A's token and with B's token. The name was A's for A and B's for B, and the orders of B were not the orders of A. & Pass \\
-\hline
-NFR-10 & Endpoints reserved for administrators reject requests made with a customer's access token, with HTTP 403. & Call every administrator endpoint with A's token and confirm each response is HTTP 403. Call the same endpoints with ADM's token and confirm they succeed. & Run locally on commit 55fe2c0. With A's token GET /admin/ping, GET /admin/orders/planned and POST /admin/orders/\{orderId\}/shipment all answered 403. With ADM's token the first two answered 200, and the third answered 404 for an order that does not exist, so the request was let through. & Pass \\
-\hline
-NFR-11 & Any endpoint that requires a logged-in user rejects a request without a valid access token, with HTTP 401. & Call GET /customer without an Authorization header, with a token that is not a JWT, and with an expired token. Confirm each response is HTTP 401. & Run locally on commit 55fe2c0, when the endpoint was still GET /user. Without an Authorization header the answer was 401. With the token not-a-jwt the answer was 401. With a token that was more than 15 minutes old the answer was 401. A call with curl without a header and with the token not-a-jwt also gave 401 on /subscription, /items, /package-types, /admin/ping and /admin/orders/planned. & Pass \\
-\hline
-\end{tabular}
-\end{center}
+\nfrtest{NFR-09}
+  {A customer can only see and change their own data. The API finds the customer from the access token, so no customer endpoint takes an id.}
+  {Go through the customer endpoints in the API's OpenAPI document and confirm that none of them takes an id for a customer, a subscription or an order. Call GET /customer and GET /subscription with A's token and confirm that only A's data comes back. Do the same with B's token.}
+  {Run locally on commit 55fe2c0, when the endpoint was still GET /user. In the OpenAPI document no customer endpoint takes an id. The only endpoint with an id is POST /admin/orders/\{orderId\}/shipment, which takes an order id and is reserved for administrators. GET /user and GET /subscription answered 200 with A's token and with B's token. The name was A's for A and B's for B, and the orders of B were not the orders of A.}
+  {Pass}
+
+\nfrtest{NFR-10}
+  {Endpoints reserved for administrators reject requests made with a customer's access token, with HTTP 403.}
+  {Call every administrator endpoint with A's token and confirm each response is HTTP 403. Call the same endpoints with ADM's token and confirm they succeed.}
+  {Run locally on commit 55fe2c0. With A's token GET /admin/ping, GET /admin/orders/planned and POST /admin/orders/\{orderId\}/shipment all answered 403. With ADM's token the first two answered 200, and the third answered 404 for an order that does not exist, so the request was let through.}
+  {Pass}
+
+\nfrtest{NFR-11}
+  {Any endpoint that requires a logged-in user rejects a request without a valid access token, with HTTP 401.}
+  {Call GET /customer without an Authorization header, with a token that is not a JWT, and with an expired token. Confirm each response is HTTP 401.}
+  {Run locally on commit 55fe2c0, when the endpoint was still GET /user. Without an Authorization header the answer was 401. With the token not-a-jwt the answer was 401. With a token that was more than 15 minutes old the answer was 401. A call with curl without a header and with the token not-a-jwt also gave 401 on /subscription, /items, /package-types, /admin/ping and /admin/orders/planned.}
+  {Pass}
 
 \end{document}

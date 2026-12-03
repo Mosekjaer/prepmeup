@@ -131,3 +131,38 @@ number,merged,title
 135,2026-11-29,fix: let Coolify create the network in the production stack
 136,2026-11-29,docs(report): fill in the authors and character count on the title page
 137,2026-11-29,docs(report): use screenshots of the system as the title picture
+138,2026-11-29,fix(keycloak): say what to do when the login is rejected
+139,2026-11-29,docs(appendices): add the time schedule and logbook as appendix 7.4
+140,2026-11-29,docs(appendices): add missing sprints and points to the logbook
+141,2026-11-29,docs(test): record that NFR-02 passes after the rerun
+142,2026-11-29,docs(appendices): correct outdated sentences and spelling
+143,2026-11-29,docs(report): fix contradictions and unclear sentences
+144,2026-12-01,docs(report): write the acceptance test chapter
+145,2026-12-01,"docs(report): write discussion, conclusion and abstract"
+146,2026-12-02,docs: remove duplicate login diagrams and unused figures
+147,2026-12-02,docs: write the AI declaration
+148,2026-12-02,docs(appendix): mark version 1.0 limits in the project thesis
+149,2026-12-02,docs(minutes): write the minutes from the meeting on 4/11
+150,2026-12-02,docs: add the official AU AI declaration form
+151,2026-12-02,docs(method): record sprint 6 velocity and the goals for sprint 6 and 7
+152,2026-12-02,build(docs): collect report and appendices into a hand-in folder
+153,2026-12-02,docs(test): run the acceptance test again on the deployed system
+154,2026-12-02,docs(report): revise chapter 2 after a read-through
+155,2026-12-02,docs(test): show in chapter 7 which tests ran on the deployed system
+156,2026-12-02,"docs(report): add diagrams, front matter and gaps from report review"
+157,2026-12-02,docs(report): fix equipment and admin claims in chapters 1 and 3
+158,2026-12-02,docs(team): extend collaboration contract and add Insights profiles
+159,2026-12-02,docs(team): add the eighth Insights profile
+160,2026-12-02,"docs(report): unify table, caption and diagram style"
+161,2026-12-02,docs(report): review and extend the architecture chapter
+162,2026-12-02,docs(report): restyle the title page
+163,2026-12-02,docs(integration): add integration plans and report chapter 6
+164,2026-12-02,docs(report): collected fixes from the read-through
+165,2026-12-02,docs(report): update character count on title page
+166,2026-12-02,docs(report): tighten the thread between the chapters
+167,2026-12-02,docs(report): balance the discussion and the acceptance chapter
+168,2026-12-02,docs(report): cut below the character limit and add sources
+169,2026-12-03,docs: review the design chapter and design appendices
+170,2026-12-03,docs(method): record sprint 7 velocity at the hand-in
+171,2026-12-03,docs(report): drop verified hand-in notes from the design chapter
+172,2026-12-03,docs(report): close the open hand-in items

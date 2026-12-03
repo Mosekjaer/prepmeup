@@ -60,18 +60,18 @@ number,title,points,sprints,type,owner,status,created
 112,Skriv rapportens kapitel 3: brugerkrav,2,5,Rapport,Hold 4,done,2026-10-28
 113,Skriv rapportens kapitel 4: systemarkitektur,3,5 6,Rapport,Hold 4,done,2026-10-28
 114,Skriv rapportens kapitel 5: design og implementering,5,6,Rapport,,done,2026-10-28
-115,Kør hele accepttesten mod det deployede system,3,6,Rapport,Frederik Pedersen,in-review,2026-10-28
-116,Ret fejl fundet i accepttesten,3,6,Teknisk,Frederik Pedersen,in-review,2026-10-28
-117,Integrationstest pr. use case og rapportens kapitel 6,3,6,Rapport,Ida Frederiksen,in-progress,2026-10-28
-118,Skriv rapportens kapitel 7: brugeraccepttest,2,6,Rapport,,to-do,2026-10-28
-119,"Skriv diskussion, konklusion og abstract",3,6,Rapport,,to-do,2026-10-28
-120,"Korrektur, tegnoptælling og aflevering",2,6,Rapport,,to-do,2026-10-28
+115,Kør hele accepttesten mod det deployede system,3,6 7,Rapport,Frederik Pedersen,done,2026-10-28
+116,Ret fejl fundet i accepttesten,3,6,Teknisk,Frederik Pedersen,done,2026-10-28
+117,Integrationstest pr. use case og rapportens kapitel 6,3,6 7,Rapport,Ida Frederiksen,done,2026-10-28
+118,Skriv rapportens kapitel 7: brugeraccepttest,2,6 7,Rapport,Frederik Pedersen,done,2026-10-28
+119,"Skriv diskussion, konklusion og abstract",3,6 7,Rapport,Frederik Pedersen,done,2026-10-28
+120,"Korrektur, tegnoptælling og aflevering",2,6 7,Rapport,,done,2026-10-28
 125,Skriv rapportens kapitel 1: introduktion,3,4,Rapport,Frederik Pedersen,done,2026-10-28
 126,Risikoanalyse (bilag 2.3) og kapitel 2 om risiko og AI,3,4,Rapport,Frederik Pedersen,done,2026-10-28
 127,Sprint goals og velocity i bilag 10.2,1,4 5,Rapport,Frederik Pedersen,done,2026-10-28
 128,Kunde med email og struktureret adresse efter domænemodellen,5,5,Account,Hold 3,done,2026-11-04
 129,Kør accepttest FR-02 mod API'et,2,5,Subscription,Hold 1,done,2026-11-04
-130,Alle læser kravspecifikationen igen,1,5 6,Rapport,Alle,in-review,2026-11-04
+130,Alle læser kravspecifikationen igen,1,5 6,Rapport,Alle,done,2026-11-04
 131,Skriv i rapporten hvad vi fandt ud af om zombie-brugere,1,5,Rapport,Hold 4,done,2026-11-04
 132,Beskriv generering af TypeScript-klienten fra C#-API'et,2,5,Rapport,Hold 4,done,2026-11-04
 133,Beslut og beskriv vores deployment-strategi,2,5,Rapport,Hold 3,done,2026-11-04
@@ -90,26 +90,33 @@ number,title,points,sprints,type,owner,status,created
 149,"Skriv accepttest NFR-09 om, så den passer med API'ets endpoints",1,6,Teknisk,Hold Malejandro,done,2026-11-18
 150,GET /items: test endpointet eller fjern det,1,6,,,done,2026-11-18
 151,"Kunde-appen: login-krav på faner, fjern second screen, flyt adresse og ordre",5,6,Teknisk,Alexander H,done,2026-11-18
-152,Integrationsplan for næste ordre (FR-19) i bilag 5.2,2,6,Rapport,Ida Frederiksen,in-progress,2026-11-18
-153,Opdatér integrationsplanen (bilag 5.2) med de nye endpoints og tests,2,6,Rapport,Ida Frederiksen,in-progress,2026-11-25
-154,Gennemlæs kapitel 2–5 efter omlægningen til AU-skabelonen,2,6,Rapport,,to-do,2026-11-25
-155,Udbyg samarbejdsaftalen og afgør Insights-profilerne (bilag 8.1 og 8.2),2,6,Rapport,,to-do,2026-11-25
-156,Skriv referatet fra mødet 4/11 (bilag 10.8),1,6,Rapport,,to-do,2026-11-25
-157,"Tidsplan, logbog og link til kildekoden som bilag",1,6,Rapport,Frederik Pedersen,in-review,2026-11-25
-158,"Sprint 6-afslutning 1/12: velocity, dagsorden og referat",1,6,Rapport,,to-do,2026-11-25
-159,Ryd op i ubrugte diagramfiler i docs/assets/figures,½,6,Rapport,,to-do,2026-11-25
-160,Nyt EAS-build af kunde-appen til accepttesten af NFR-06,3,6,Teknisk,Frederik Pedersen,in-review,2026-11-25
-161,Menneskelig gennemgang af alle bilag og dokumenter,5,6,Rapport,,to-do,2026-11-25
-162,Udfyld AI-deklarationen (bilag 8.3),1,6,Rapport,,to-do,2026-11-25
-163,"Forside: forfattere, studienumre og antal tegn",½,6,Rapport,Frederik Pedersen,in-review,2026-11-25
-164,Byg alle bilag som PDF og pak afleveringen,1,6,Rapport,,to-do,2026-11-25
-165,Gennemlæs kapitel 1 og hele rapporten samlet,3,6,Rapport,,to-do,2026-11-25
-166,Opdatér det deployede system og README før aflevering,2,6,Teknisk,Frederik Pedersen,in-review,2026-11-25
+152,Integrationsplan for næste ordre (FR-19) i bilag 5.2,2,6 7,Rapport,Ida Frederiksen,done,2026-11-18
+153,Opdatér integrationsplanen (bilag 5.2) med de nye endpoints og tests,2,6 7,Rapport,Ida Frederiksen,done,2026-11-25
+155,Udbyg samarbejdsaftalen og afgør Insights-profilerne (bilag 8.1 og 8.2),2,6 7,Rapport,,done,2026-11-25
+156,Skriv referatet fra mødet 4/11 (bilag 10.8),1,6 7,Rapport,Frederik Pedersen,done,2026-11-25
+157,"Tidsplan, logbog og link til kildekoden som bilag",1,6,Rapport,Frederik Pedersen,done,2026-11-25
+158,"Sprint 6-afslutning 1/12: velocity, dagsorden og referat",1,6 7,Rapport,,done,2026-11-25
+159,Ryd op i ubrugte diagramfiler i docs/assets/figures,½,6,Rapport,Alexander H,done,2026-11-25
+160,Nyt EAS-build af kunde-appen til accepttesten af NFR-06,3,6,Teknisk,Frederik Pedersen,done,2026-11-25
+162,Udfyld AI-deklarationen (bilag 8.3),1,6,Rapport,Alexander H,done,2026-11-25
+163,"Forside: forfattere, studienumre og antal tegn",½,6,Rapport,Frederik Pedersen,done,2026-11-25
+164,Byg alle bilag som PDF og pak afleveringen,1,6 7,Rapport,,done,2026-11-25
+166,Opdatér det deployede system og README før aflevering,2,6,Teknisk,Frederik Pedersen,done,2026-11-25
 167,"Afstem kravspec, domænemodel og E/R-diagram med version 1.0",2,6,Rapport,,done,2026-11-25
 168,Opdatér risikoanalysen (bilag 2.3) til version 1.1,1,6,Rapport,,done,2026-11-25
-169,Ret huller i referaterne og beslutningsloggen,2,6,Rapport,,to-do,2026-11-25
+169,Ret huller i referaterne og beslutningsloggen,2,6 7,Rapport,,done,2026-11-25
 170,Kapitel 2 og 3: kort ned og flyt tilbageblik til diskussionen,2,6,Rapport,,done,2026-11-25
-171,"Afklar åbne tekniske punkter i bilag 2.1, 3.1 og 7.3",2,6,Rapport,Frederik Pedersen,in-review,2026-11-25
+171,"Afklar åbne tekniske punkter i bilag 2.1, 3.1 og 7.3",2,6,Rapport,Frederik Pedersen,done,2026-11-25
 172,Update dependency tree,1,6,Rapport,Ida Damgren,done,2026-11-25
 173,"Ændr teksten på subscribe-knappen til ""Prep me up"" i mobilappen",1,6,Subscription,Ida Frederiksen,done,2026-11-25
-174,Integration plan dokument: Udskift import af dependency tree,½,6,Rapport,,to-do,2026-11-25
+174,Integration plan dokument: Udskift import af dependency tree,½,6,Rapport,Ida Damgren,done,2026-11-25
+175,"Nærlæsning 1/8: Forside, abstract, læsevejledning og kapitel 1 Introduction",1,6 7,Rapport,Alexander H,done,2026-12-02
+176,Nærlæsning 2/8: Kapitel 2 Method,1,6 7,Rapport,Alexander H,done,2026-12-02
+177,Nærlæsning 3/8: Kapitel 3 Requirements,1,6 7,Rapport,Marie Risom,done,2026-12-02
+178,Nærlæsning 4/8: Kapitel 4 Architecture,1,6 7,Rapport,Gruppe Malejandro,done,2026-12-02
+179,Nærlæsning 5/8: Kapitel 5 Design,1,6 7,Rapport,Frederik Pedersen,done,2026-12-02
+180,Nærlæsning 6/8: Kapitel 6 Integration Testing og kapitel 7 Acceptance Testing,1,6 7,Rapport,,done,2026-12-02
+181,Nærlæsning 7/8: Kapitel 8 Discussion,1,6 7,Rapport,Ida Frederiksen,done,2026-12-02
+182,"Nærlæsning 8/8: Kapitel 9 Conclusion, litteraturliste, bilagsliste og den røde tråd",1,6 7,Rapport,,done,2026-12-02
+183,Ret kapitel 2 efter gennemlæsning,,,Rapport,,planned,2026-12-02
+184,Ryd kodebasen op før aflevering,3,7,Teknisk,Alle,done,2026-12-02

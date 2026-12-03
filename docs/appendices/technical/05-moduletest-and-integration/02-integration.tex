@@ -376,7 +376,7 @@ Now the tests send HTTP requests, so CustomerController is T, JwtBearer is X and
   \item The first \texttt{PUT} gets 204, and a \texttt{GET} with the same token returns the details.
   \item A second \texttt{PUT} gets 204, and a \texttt{GET} returns the latest details.
   \item A blank name or address gets 400.
-  \item A name over 100 characters or an address over 200 characters gets 400.
+  \item A name or a street over 100 characters, or a city over 50 characters, gets 400.
   \item A user who has not onboarded gets 404, also when another user has. This shows that the \texttt{sub} claim reaches the service as the user id, so users cannot see each other's profiles.
 \end{itemize}
 

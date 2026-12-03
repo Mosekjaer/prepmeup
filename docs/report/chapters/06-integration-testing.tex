@@ -45,8 +45,8 @@ in the steps that are run by hand.
 
 A user story plan follows one flow from an app down to the database, for one or more of
 the user stories in Appendix 1.2. The first step tests the app with a fake API client.
-The last step runs against the whole system, locally or deployed, with a real Keycloak and SQL Server. It
-is run by hand, and the API part can be run with the Postman collections from the
+The last step runs against the whole system, with a real Keycloak and SQL Server, and
+the API part can be run with the Postman collections from the
 acceptance test (\autoref{ch:acceptance-testing}).
 
 \autoref{tab:int-plans} shows all the plans.
@@ -119,8 +119,9 @@ dispatch queue and the hook that marks an order as sent, and check that the pane
 reacts correctly to every answer the API can give. We do not test the generated API
 client itself. In step 2 the administrator logs in with a real Keycloak, sees the
 planned orders, marks one as sent and sees it leave the list. The API part of step 2
-is run with the Postman collections for FR-05 and FR-06, and the part in the panel is
-run by hand.
+is run with the Postman collections for FR-05 and FR-06, and the part in the panel with
+a script that controls a browser. We ran step 2 against the system started locally with
+Docker, not the deployed system (Appendix 5.2).
 
 \subsection{Results}
 
@@ -137,9 +138,9 @@ and the backend plan for admin orders is part of the integration tests in
         \hline
         1 & The queue shows loading, an error with a way to try again, an empty list and the orders in the order they come from the API & \cellcolor{hlgreen}Pass \\
         1 & Pressing a button sends the order in its row, the buttons are disabled while the order is sent, and the list is loaded again afterwards & \cellcolor{hlgreen}Pass \\
-        1 & On 409 the panel says that the order has already been sent, on 404 that it was not found, and both load the list again & \cellcolor{hlgreen}Pass \\
+        1 & On 409 the panel says that the order has already been shipped, on 404 that it was not found, and both load the list again & \cellcolor{hlgreen}Pass \\
         2 & The administrator logs in, sees the planned orders, marks one as sent and sees it leave the list & \cellcolor{hlgreen}Pass \\
-        2 & An order that is already sent gives the message that it has been sent & \cellcolor{hlgreen}Pass \\
+        2 & An order that is already sent gives the message that it has already been shipped & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
     \caption{Results of the integration test of sending an order.}
@@ -159,7 +160,7 @@ SQL Server, a difference that EF Core's own documentation warns about
 (\autoref{sec:design-backend}). We handled this with a query that works on both, and the
 migrations run on SQL Server every time the system starts, but a difference in another
 place would only be found by the acceptance test. Second, Keycloak is faked in most steps, so only
-the last steps, run by hand against the whole system, show that a real token from
+the last steps, against the whole system, show that a real token from
 Keycloak is accepted. Third, there are only two user story plans. The screens for the
 customer's orders and profile are covered by the unit tests of the app and by the
 acceptance test, but not by an integration plan.

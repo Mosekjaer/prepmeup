@@ -1,6 +1,6 @@
 ---
 name: student-voice
-description: Omskriver et bilag eller standalone-dokument i docs/ til almindelig studenterstemme, som bilag 2.1 blev det - kort versionshistorik, ingen \texttt i løbende tekst, prosa frem for fed-start-bullets, korte sætninger med "we". Indholdet, kilderne og labels bevares. Brug når brugeren siger "student-voice", "skriv det som en studerende", "det lyder som AI", "for teknisk", "omskriv bilaget", "gør teksten simplere" eller peger på en .tex-fil i docs/, der er skrevet tæt og teknisk.
+description: Omskriver et bilag eller standalone-dokument i docs/ til almindelig studenterstemme, som bilag 2.1 blev det - ingen \texttt i løbende tekst, prosa frem for fed-start-bullets, korte sætninger med "we". Indholdet, kilderne og labels bevares. Brug når brugeren siger "student-voice", "skriv det som en studerende", "det lyder som AI", "for teknisk", "omskriv bilaget", "gør teksten simplere" eller peger på en .tex-fil i docs/, der er skrevet tæt og teknisk.
 argument-hint: "<sti til .tex-fil i docs/>"
 ---
 
@@ -63,9 +63,9 @@ grep -oE '(FR|NFR)-[0-9]+' "$f" | sort -u > /tmp/reqs.before
 - Nummererede lister for en procedure. Punktlister for korte, sideordnede ting.
 - Alle `\cite`, `\label`, `\ref` og kravnumre (FR-xx, NFR-xx).
 
-**Versionshistorik**
+**Forside**
 
-Én kort frase pr. version: "First version", "Added client technologies". Omskrivningen får ikke sin egen prale-linje; brug "Simpler text" eller læg den sammen med dagens anden ændring. Forfatterlinjen er `SW4PRJ4 - Group 3`.
+Bilag har ingen versionshistorik. Forsiden laves af `\maketitle` i `appendices/appendix-style.sty` ud fra `\title{<nummer> <navn>}`, `\author{SW4PRJ4 -- Group 3}` og `\date{dd-mm-åååå}`. Rør ikke forsiden ved en omskrivning.
 
 **Eksempel** (fra `49a432f`)
 

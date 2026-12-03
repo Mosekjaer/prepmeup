@@ -26,15 +26,57 @@
 
 \newcommand{\drawiofig}[4][0.9\linewidth]{\begin{figure}[H]\centering\includegraphics[width=#1]{../../../assets/drawio/#2.pdf}\caption{#3}\label{#4}\end{figure}}
 
-% Version history table. Use right after \maketitle:
-%   \begin{versionhistory}
-%     1.0 & 02-09-2026 & Group 3 & Initial version \\
-%   \end{versionhistory}
-\newenvironment{versionhistory}{%
-  \noindent\textbf{Version history}\par\smallskip
-  \begin{tabular}{@{}l l l p{8cm}@{}}
-    \textbf{Version} & \textbf{Date} & \textbf{Author} & \textbf{Change} \\
-    \hline
-}{%
-  \end{tabular}\par\bigskip
+% Front page shared by every appendix, in the style of the report's title page.
+% \title{<number> <name>} is split at the first space, e.g. \title{6.1 Acceptance Test}.
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\definecolor{prepgreen}{HTML}{173330}
+\definecolor{prepmuted}{HTML}{8FA8A3}
+\definecolor{prepmint}{HTML}{E8F0EE}
+\definecolor{preppaper}{HTML}{F4F3EE}
+
+\def\pmu@splittitle#1 #2\@nil{\def\pmu@number{#1}\def\pmu@name{#2}}
+\renewcommand{\maketitle}{%
+  \expandafter\pmu@splittitle\@title\@nil
+  \iflanguage{danish}%
+    {\def\pmu@appendix{Bilag}\def\pmu@group{Gruppe 3}\def\pmu@supervisor{Vejleder}\def\pmu@dept{Institut for Elektro- og Computerteknologi}%
+     \def\pmu@name@label{Navn}\def\pmu@number@label{Studienummer}}%
+    {\def\pmu@appendix{Appendix}\def\pmu@group{Group 3}\def\pmu@supervisor{Supervisor}\def\pmu@dept{Department of Electrical and Computer Engineering}%
+     \def\pmu@name@label{Name}\def\pmu@number@label{Student number}}%
+  \begin{titlepage}
+    \fontfamily{ppl}\selectfont
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[preppaper] (current page.south west) rectangle (current page.north east);
+      \fill[prepgreen] (current page.north west) rectangle ([yshift=-10.6cm]current page.north east);
+      \node[anchor=north, text=prepmuted, font=\fontfamily{ppl}\footnotesize\selectfont] at ([yshift=-2.2cm]current page.north)
+        {\MakeUppercase{\pmu@appendix}\ \pmu@number\quad\textperiodcentered\quad SW4PRJ4 -- \MakeUppercase{\pmu@group}};
+      \node[anchor=north, font=\fontfamily{EBGaramond-LF}\fontsize{54}{54}\selectfont] at ([yshift=-3.3cm]current page.north)
+        {\textcolor{prepmuted}{\fontshape{it}\selectfont Prep}\textcolor{white}{\fontseries{sb}\selectfont MeUp}};
+      \node[anchor=north, text=white, align=center, text width=15cm, font=\fontfamily{ppl}\fontsize{26}{31}\selectfont] at ([yshift=-6.0cm]current page.north)
+        {\pmu@name};
+      \node[anchor=north, text=prepmint, font=\fontfamily{ppl}\large\itshape] at ([yshift=-8.6cm]current page.north)
+        {Automated Emergency Preparedness Subscription};
+      \node[anchor=north, text=prepgreen, align=center, font=\fontfamily{ppl}\small\selectfont] at ([yshift=-12.2cm]current page.north) {%
+        \renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
+          {\fontseries{b}\selectfont \pmu@name@label} & {\fontseries{b}\selectfont \pmu@number@label} \\[2pt] \hline\noalign{\vskip 3pt}
+          Alexander Drexel Hougaard & 202410114 \\
+          Alexander Kjærsgaard Drejer & 201902860 \\
+          Frederik Mosekjær Staal Pedersen & 202410413 \\
+          Ida Damgren Højen & 202410092 \\
+          Ida Frederiksen & 202007157 \\
+          Malthe Winther & 202308201 \\
+          Marie Risom & 202400228 \\
+          Oskar Jentzsch Seeberg & 202410110 \\
+        \end{tabular}\\[0.8cm]
+        {\fontseries{b}\selectfont \pmu@supervisor}\enspace Michel Howard\quad\textperiodcentered\quad \@date};
+      \begin{scope}[blend mode=multiply]
+        \node[anchor=south east, inner sep=0pt] at ([xshift=-0.5cm, yshift=1.9cm]current page.south)
+          {\includegraphics[height=1.9cm]{../../../assets/images/ausegl_blaa.png}};
+        \node[anchor=south west, inner sep=0pt] at ([xshift=0.5cm, yshift=1.9cm]current page.south)
+          {\includegraphics[height=1.9cm]{../../../assets/images/au-logo.png}};
+      \end{scope}
+      \node[anchor=north, text=prepgreen, font=\fontfamily{ppl}\footnotesize\selectfont] at ([yshift=1.5cm]current page.south)
+        {\pmu@dept};
+    \end{tikzpicture}
+  \end{titlepage}%
 }

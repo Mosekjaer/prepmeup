@@ -39,7 +39,7 @@
 \subsection*{9/9}
 \begin{itemize}
     \item Fred presented how the project could be shaped with AI as a development tool. Everyone agreed. The slides are in the architecture pitch.
-    \item We also dropped Notion and chose Kaneo. Kaneo is an open-source alternative to Trello. It is easy to use and has what we need, without the information overload of larger tools such as Jira. It also works with Claude Code, so Claude Code would be able to create and pick tickets and complete them.
+    \item We also dropped Notion and chose Kaneo. Kaneo is an open-source alternative to Trello. It is easy to use and has what we need, without the information overload of larger tools such as Jira.
 \end{itemize}
 
 \subsection*{15/9}
@@ -55,7 +55,6 @@
     \item Keycloak was chosen as identity provider and runs in docker compose. Coolify on our own server was chosen for deployment. The reasons are in appendix 2.1.
     \item We use GitHub instead of GitLab, which the first architecture pitch planned for. GitHub Actions builds and tests on every pull request.
     \item We chose GitHub Flow with Conventional Commits and named branches. Git hooks and a GitHub Actions check make sure the rules are followed. See appendix 7.1.
-    \item We changed our mind about Claude Code and Kaneo: Claude Code may read, comment on and create tasks, but moving, assigning and deleting tasks is done by the group. Planning the sprint is part of what we have to learn ourselves.
     \item We decided that all text in the apps is in English.
 \end{itemize}
 
@@ -73,15 +72,9 @@
     \item Tasks in the backlog have no sprint label. The label is added when a task is pulled into a sprint.
 \end{itemize}
 
-\subsection*{6/10}
-\begin{itemize}
-    \item We changed the rule for Claude Code and Kaneo again. Claude Code may now move tasks between the backlog and the board when a group member asks. Which tasks are moved, and when, is still decided by the group.
-\end{itemize}
-
 \subsection*{7/10}
 \begin{itemize}
     \item Sprint 3 was extended by one week to 27/10, because the autumn break falls in the middle of it. Sprints 4 to 6 moved one week later, so sprint 6 ends on 8/12.
-    \item Claude Code may now estimate a task and set its story point label when a group member asks. The group corrects the estimate if it disagrees.
 \end{itemize}
 
 \subsection*{28/10}

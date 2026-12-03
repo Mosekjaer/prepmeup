@@ -41,7 +41,7 @@ The backend plans start the API in memory with WebApplicationFactory, so the tes
 real HTTP requests through the controllers. The database is SQLite, because it is fast,
 needs no server and lets each test start from an empty database. Keycloak is replaced by
 tokens that the tests sign themselves. SQL Server and a real Keycloak are only used
-in the steps that are run by hand.
+in the last step of a plan.
 
 A user story plan follows one flow from an app down to the database, for one or more of
 the user stories in Appendix 1.2. The first step tests the app with a fake API client.

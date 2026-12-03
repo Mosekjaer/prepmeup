@@ -27,12 +27,12 @@ administrator can make another user an administrator. How the system and the ide
 provider fit together is shown in Appendix 3.3.
 
 There is no payment and no real grocery supplier in version 1.0
-(\autoref{sec:problem-statement}). Hardware, logistics and the actual supply of goods
+(\autoref{sec:conceptual-overview}). Hardware, logistics and the actual supply of goods
 are outside the project.
 
 \section{Functional Requirements}\label{sec:req-functional}
 
-\subsection{Elicitation and Analysis}\label{sec:req-stories}
+\subsection{Analysis}\label{sec:req-stories}
 
 PrepMeUp has no real customer we could interview, so we came up with the requirements
 ourselves, together as a group, starting from the project idea in Appendix 1.1. We
@@ -58,7 +58,13 @@ more, which is why the specification has versions. We have written the requireme
     \label{tab:epics}
 \end{table}
 
-Three user stories describe the core of the product. The first is about the customer:
+\subsubsection*{Core user stories}
+
+The product is built around three user stories. Together they describe the loop that
+keeps the stock in date: the system plans the next order, the administrator sends it,
+and the clock starts again. This loop is what the problem statement
+(\autoref{sec:problem-statement}) asks for, and without any one of the three it does
+not close. The first is about the customer:
 
 \begin{quote}
 As a customer, I want to automatically receive a new order before the old one expires,
@@ -78,9 +84,6 @@ expires.
 As an administrator, I want to mark an order as sent, so that the customer can see it is
 on its way.
 \end{quote}
-
-Together they describe the loop that keeps the stock in date. The system plans the next
-order, the administrator sends it, and the clock starts again.
 
 \autoref{fig:signup-ssd} and \autoref{fig:dispatch-ssd} show the two halves of the loop
 as sequence diagrams: what the user does, and which calls go between the app,
@@ -126,10 +129,9 @@ same way in Appendix 1.2.
 
 Each functional requirement has a number, FR-\emph{nn}, and a priority after the
 MoSCoW method: must have, should have, could have or won't have
-\cite[ch.~10, pp.~70--71]{dsdm-agile-project-framework}. A requirement keeps
-its number if it moves to another priority, so the numbers are not in order within
-each priority. The must-have requirements are the smallest system that lets a customer
-subscribe and receive a first order. They are shown in \autoref{tab:must-have}.
+\cite[ch.~10, pp.~70--71]{dsdm-agile-project-framework}. The must-have
+requirements are the smallest system that lets a customer subscribe and receive a
+first order. They are shown in \autoref{tab:must-have}.
 
 \begin{table}[H]
     \centering
@@ -186,7 +188,7 @@ The requirements changed along the way, and we discuss the largest changes in
 
 \section{Non-functional Requirements}\label{sec:req-nonfunctional}
 
-\subsection{Elicitation and Analysis}\label{sec:req-nfr-analysis}
+\subsection{Analysis}\label{sec:req-nfr-analysis}
 
 The non-functional requirements are grouped by the categories in FURPS+
 \cite[ch.~5, pp.~56--57]{larman-applying-uml-patterns}. We have written
@@ -233,11 +235,11 @@ orders. How the architecture makes sure of that is described in
 \section{Domain Model}\label{sec:req-domain-model}
 
 \autoref{fig:domain-model} shows the domain model. It shows the concepts the
-requirements talk about and how they relate, without any technology
+requirements talk about and how they relate, not how they are built in software
 \cite[ch.~9, pp.~131--133]{larman-applying-uml-patterns}. Appendix 2.2
 describes it in more detail.
 
-\drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements and how they are associated, without technology.}{fig:domain-model}
+\drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements and how they are associated.}{fig:domain-model}
 
 In one sentence, the model says that a customer's subscription turns a choice of
 package types into a new order before the previous one expires.

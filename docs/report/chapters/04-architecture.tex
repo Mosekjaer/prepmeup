@@ -228,7 +228,7 @@ server. Appendix 7.3 also shows the local setup.
 
 \drawiofig[\linewidth]{deployment-production}{Deployment diagram of the production setup. Traffic from the internet goes through Cloudflare to the Coolify proxy.}{fig:deployment-production}
 
-All containers run on one server with Coolify, from one compose file. None of our containers publishes a port. A request from an app goes to Cloudflare, then to Coolify's proxy,
+All containers run on one server with Coolify, from one compose file. None of our containers publishes a port. A request from an app goes to Cloudflare, which forwards the traffic to our server and hides the server's address \cite{cloudflare-proxy-status}, then to Coolify's proxy,
 which sends it on to the API, Keycloak or the admin panel inside the Docker network. The
 two databases have no route from outside, so only the API connects to SQL Server, and only Keycloak to its own PostgreSQL database. In that way, the users are kept apart from the application data.
 

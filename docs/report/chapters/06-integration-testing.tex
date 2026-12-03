@@ -40,8 +40,8 @@ in the plans for the apps.
 The backend plans start the API in memory with WebApplicationFactory, so the tests send
 real HTTP requests through the controllers. The database is SQLite, because it is fast,
 needs no server and lets each test start from an empty database. Keycloak is replaced by
-tokens that the tests sign themselves. One step runs against a real SQL
-Server, and one step uses a real Keycloak.
+tokens that the tests sign themselves. SQL Server and a real Keycloak are only used
+in the last step of a plan.
 
 A user story plan follows one flow from an app down to the database, for one or more of
 the user stories in Appendix 1.2. The first step tests the app with a fake API client.
@@ -59,7 +59,7 @@ acceptance test (\autoref{ch:acceptance-testing}).
         \textbf{Plan} & \textbf{Local strategy} & \textbf{What it integrates} \\
         \hline
         \multicolumn{3}{@{}l}{\textit{Backend plans}} \\
-        Database connection & Bottom-up & The repositories and the DbContext, first on SQLite, then on SQL Server \\
+        Database connection & Bottom-up & The repositories and the DbContext on SQLite, the migrations on SQL Server \\
         Authentication and authorization & Sandwich & The apps, the API client, the token check and the admin role, last step with a real Keycloak \\
         Get items & Bottom-up & ItemsController down to the database \\
         Onboarding & Bottom-up & CustomerController down to the database \\
@@ -157,9 +157,9 @@ fix, and it failed, so we know that the test hits the actual problem.
 The plans have three limits. First, the backend tests use SQLite, and production uses
 SQL Server, a difference that EF Core's own documentation warns about
 \cite{microsoft-efcore-testing-strategy}. The two behave differently, for example in how they compare dates
-(\autoref{sec:design-backend}). We handled this with one step against a real SQL Server
-and with a query that works on both, but a difference in another place would not be
-found before the system is deployed. Second, Keycloak is faked in most steps, so only
+(\autoref{sec:design-backend}). We handled this with a query that works on both, and the
+migrations run on SQL Server every time the system starts, but a difference in another
+place would only be found by the acceptance test. Second, Keycloak is faked in most steps, so only
 the last steps, against the whole system, show that a real token from
 Keycloak is accepted. Third, there are only two user story plans. The screens for the
 customer's orders and profile are covered by the unit tests of the app and by the

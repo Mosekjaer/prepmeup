@@ -34,7 +34,7 @@ The client code is written in TypeScript.
     \item An OpenAPI document with Swagger UI. We use the document as the contract between the API and the clients \cite[sec.~3.2.1]{desanctis-web-apis-aspnet-core}.
     \item CORS that only allows the admin panel and the customer app \cite[sec.~3.1.1]{desanctis-web-apis-aspnet-core}.
     \item A health check endpoint.
-    \item A background service that checks expiry dates and plans the next order (FR-04, FR-19).
+    \item A background service that checks expiry dates and plans the next order (FR-19).
     \item Configuration and secrets come from environment variables.
 \end{itemize}
 
@@ -370,7 +370,7 @@ Only Coolify's proxy can be reached from the internet. It handles HTTPS and forw
 \subsection{Login in the API}
 The API checks every token it gets: it must be signed by Keycloak, come from the right issuer, be meant for our API and not be expired \cite[sec.~9.2.5]{desanctis-web-apis-aspnet-core}\cite[secs.~4.1.1, 4.1.3, 4.1.4 and 7.2]{ietf-rfc7519-jwt}. Tokens are valid for 15 minutes, since the advice is to keep them short \cite[sec.~9.1.2]{desanctis-web-apis-aspnet-core}.
 
-In production the API talks to Keycloak over the internal network, but the tokens contain Keycloak's public address. Because the two addresses are different, we had to set the expected issuer by hand. Chapter 8 in the report describes how we found this. For the same reason the API is allowed to fetch Keycloak's settings over plain HTTP inside the network. Microsoft recommends only doing that in development \cite{microsoft-jwtbearer-requirehttpsmetadata}, so it only works because the traffic stays internal.
+In production the API talks to Keycloak over the internal network, but the tokens contain Keycloak's public address. Because the two addresses are different, we had to set the expected issuer by hand. Appendix 3.1 describes how the API checks the token. For the same reason the API is allowed to fetch Keycloak's settings over plain HTTP inside the network. Microsoft recommends only doing that in development \cite{microsoft-jwtbearer-requirehttpsmetadata}, so it only works because the traffic stays internal.
 
 The requirements NFR-09 to NFR-11 say what the API must refuse. A request without a token gets 401 (NFR-11). Customers must get 403 on admin endpoints (NFR-10), so the admin endpoints require the admin role through an authorization policy, and the integration tests check both a customer token and an admin token. A customer must only see and change their own data (NFR-09). A role cannot solve this. Today the endpoints for a customer's own details have no customer id in the URL at all: the controller takes the user id from the token and passes it to the service, so there is no other customer to ask for. If orders get their own endpoints later, a request for an order by id must also check that the order belongs to the customer in the token, and answer 403 if it does not. That check belongs in the Application layer, so it cannot be forgotten in a single controller.
 
@@ -399,7 +399,7 @@ These are things we know are not good enough yet. They are also listed under ope
     \item All text the user sees is in English, and there is no translation (NFR-01).
 \end{itemize}
 
-Three weaknesses from earlier versions are solved. The API refuses to start outside development and test without the Keycloak address or the connection string (NFR-07). It answers 503 with an English message when the database is down (NFR-04). The customer app keeps its refresh token in SecureStore, so the customer stays logged in when the app is restarted.
+Three weaknesses we found earlier are solved. The API refuses to start outside development and test without the Keycloak address or the connection string (NFR-07). It answers 503 with an English message when the database is down (NFR-04). The customer app keeps its refresh token in SecureStore, so the customer stays logged in when the app is restarted.
 
 \section{Open Decisions}
 \begin{itemize}

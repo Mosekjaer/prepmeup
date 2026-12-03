@@ -76,7 +76,7 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
         \hline
         NFR-04: if the database is down, the API answers 503 with an English message & Almost every endpoint uses the database, so almost every endpoint can fail in the same way & Only the Web API talks to the database, so one error handler in the Api project turns every database error into 503 with an English message \\[6pt]
         NFR-05: with 10 users at once, 90\% of the requests are answered in under 1 second. Risk R3: NFR-05 fails, because everything runs on one server & The API, both databases and Keycloak share one server & We measured instead of guessing. With 10 users calling GET /customer on the deployed API, 90\% of the requests were answered in about 47 ms, far under the limit of 1 second (Appendix 6.1) \\[6pt]
-        NFR-07: outside development, the API refuses to start without the address of Keycloak or the database. Risk T2: the deployed system behaves differently from the local one & A missing setting on the server is only found when a user gets an error & The API checks its settings once, when it starts, so a missing setting stops the deployment straight away instead of reaching a user. T2 still happened in another form (\autoref{sec:deployment-assumptions}) \\[6pt]
+        NFR-07: outside development and test, the API refuses to start without the address of Keycloak or the database. Risk T2: the deployed system behaves differently from the local one & A missing setting on the server is only found when a user gets an error & The API checks its settings once, when it starts, so a missing setting stops the deployment straight away instead of reaching a user. T2 still happened in another form (\autoref{sec:deployment-assumptions}) \\[6pt]
         Risk T5: the apps stop working, because the API changes and the apps are not updated & The API and the two apps share one contract & The apps use a client generated from the API (\autoref{sec:arch-interfaces}) \\
         \hline
     \end{tabular}
@@ -104,7 +104,7 @@ from the course or from the three choices above, so the reasons are short.
         Web API & ASP.NET Core on .NET 10 & The backend framework of the course. Validates the tokens with Microsoft's JWT bearer handler \\
         Data access & EF Core with code-first migrations & The schema follows the entities in code, and every change to it is a migration in Git \\
         Database & SQL Server in Docker & Works with EF Core and runs in the same compose file as the rest \\
-        API contract & OpenAPI and NSwag & The TypeScript client is generated from the C\# code, so the apps cannot drift from the API \\
+        API contract & OpenAPI and NSwag & The TypeScript client is generated from the C\# code, so the type check finds drift from the API once the client is regenerated \\
         Backend tests & NUnit, NSubstitute, WebApplicationFactory and SQLite in memory & Unit tests with fakes, and integration tests that start the whole API without a database server \\
         Client tests & Vitest & Fast tests in TypeScript for both apps from the same workspace \\
         Identity provider & Keycloak with PostgreSQL & See \autoref{tab:arch-choices} \\

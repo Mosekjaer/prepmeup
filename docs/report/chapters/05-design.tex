@@ -156,18 +156,19 @@ alternative we did not choose.
 \begin{table}[H]
     \centering
     \small
+    \renewcommand{\arraystretch}{1.1}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
         \hline
-        \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\
+        \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\[3pt]
         \hline
-        SubscriptionService and OrderService return a result value, e.g.\ not found, which the controller maps to a status code & The services throw an exception, and a middleware maps it to a status code & Application does not know HTTP. All outcomes are listed in the return type, so the controller does not have to guess which exceptions can occur \\
-        The rule for the next order is one expression & A C\# method in Domain and a separate query in the repository & The query and the unit tests use the same rule, so they cannot drift apart \\
-        A background service inside the API & A separate worker or a scheduler such as cron & Nothing extra to deploy. It only works while the API runs in one copy (\autoref{sec:disc-architecture}) \\
-        The sent date is a concurrency token & Lock the row while it is sent & Two administrators never wait for each other, and the second gets 409 \\
-        The status of an order is derived from the sent date & A status column & The status and the sent date can never disagree \\
-        Repository interfaces in Application & Services use the DbContext directly & A unit test replaces the repository with NSubstitute and runs without a database \\
-        The time comes from IClock & Read the system clock directly & A test can set the time, so the 14 days can be tested without waiting \\
-        Expiry with AddYears & Add 365 days & A leap year does not move the date \\
+        SubscriptionService and OrderService return a result value, e.g.\ not found, which the controller maps to a status code & The services throw an exception, and a middleware maps it to a status code & Application does not know HTTP. All outcomes are listed in the return type, so the controller does not have to guess which exceptions can occur \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
+        The rule for the next order is one expression & A C\# method in Domain and a separate query in the repository & The query and the unit tests use the same rule, so they cannot drift apart \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
+        A background service inside the API & A separate worker or a scheduler such as cron & Nothing extra to deploy. It only works while the API runs in one copy (\autoref{sec:disc-architecture}) \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
+        The sent date is a concurrency token & Lock the row while it is sent & Two administrators never wait for each other, and the second gets 409 \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
+        The status of an order is derived from the sent date & A status column & The status and the sent date can never disagree \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
+        Repository interfaces in Application & Services use the DbContext directly & A unit test replaces the repository with NSubstitute and runs without a database \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
+        The time comes from IClock & Read the system clock directly & A test can set the time, so the 14 days can be tested without waiting \\[2pt] \arrayrulecolor{black!15}\hline\noalign{\vskip 2pt}
+        Expiry with AddYears & Add 365 days & A leap year does not move the date \\[2pt]\arrayrulecolor{black}
         \hline
     \end{tabular}
     \caption{Design decisions in the backend.}

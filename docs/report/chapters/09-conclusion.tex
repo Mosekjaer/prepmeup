@@ -1,14 +1,14 @@
 \chapter{Conclusion}\label{ch:conclusion}
 
 We asked how a subscription service can let a customer get an emergency stock that
-follows the Danish Emergency Management Agency's three-day guideline, and keep it in
+follows the Danish authorities' three-day guideline, and keep it in
 date without the customer having to track expiry dates or remember to reorder
 (\autoref{sec:problem-statement}).
 
 Our answer is PrepMeUp. It consists of a customer app for Android, an admin panel in
 the browser and a Web API with a database, and both kinds of users log in through
 Keycloak. The customer signs up and chooses a number of adult and child packages. The
-contents of the packages are decided beforehand and follow the agency's guideline.
+contents of the packages are decided beforehand and follow the authorities' guideline.
 When the administrator marks the order as sent, it gets an expiry date one year
 later, and 14 days before that date the system plans the next order by itself. The
 customer never has to look at a date.

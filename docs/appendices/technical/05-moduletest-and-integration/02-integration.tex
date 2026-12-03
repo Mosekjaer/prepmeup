@@ -262,11 +262,9 @@ The step has two stages. Each stage adds one more real part, so an error always 
 \end{enumerate}
 
 \subsubsection*{Step 3 -- Is access to a non-admin controller correctly enforced based on the access token's validity?}
-Non-admin controllers with [authorize] should only allow access for requests with a valid access token.
-Step 3 is covered by the tests in the backend plans (Get Items, Onboarding, etc.). A request without a token gets 401 on every controller, and a valid token without roles gets 200 on /package-types. The token check itself is the same for all controllers, so it is only tested once, in step 2.
-Note: KeycloakRoleClaimsTransformation \textit{does} run automatically, since it is registered as IClaimsTransformation and runs (only) when JwtBearer has approved the access token.
-However, the result of the transformation does not make a difference in the tests.
-What matters for the request to reach the controller is if JwtBearer sets IsAuthenticated to true in the ClaimsPrincipal that it builds from the access token.
+Step 3 checks that the [Authorize] attribute actually works: It should require a valid token, but no role.
+Note that this step is completed across different endpoint files (for items, customer, subscription and package types).
+This step ensures that if someone by mistake removes [Authorize] from a controller, then a test from this step will fail.
 
 \subsubsection*{Step 4 -- When we call methods on api-client, does it attach the access token and handle a 401 response from the API correctly?}
 The API is S (stub), and the test driver writes the http response itself.

@@ -77,14 +77,14 @@ We ran the tests on the server on 29 November 2026, against the deployed system 
 
 The results of NFR-05 and NFR-06 are in their tables below. The short check went like this. A new customer registered in the app, filled in onboarding and signed up with 2 adult packages and 1 child package. The home screen then showed the subscription as active (figure~\ref{fig:acc-app}). The administrator signed in to the administrator interface, and the new order was in the list of orders to send (figure~\ref{fig:acc-admin}). A customer who signed in to the administrator interface was told that the account has no access.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.3\linewidth]{../../../assets/images/acceptance/app-onboarding-empty-name.png}\hspace{1cm}
 \includegraphics[width=0.3\linewidth]{../../../assets/images/acceptance/app-home-subscribed.png}
 \caption{The customer app on the server run. Left: onboarding refused because the name is empty. Right: the home screen after the customer signed up.}\label{fig:acc-app}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.9\linewidth]{../../../assets/images/acceptance/admin-dispatch-queue.png}
 \caption{The administrator interface on the server run, with the order from the new customer.}\label{fig:acc-admin}

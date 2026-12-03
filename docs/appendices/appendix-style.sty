@@ -33,7 +33,7 @@
 % Zero-padded requirement labels, e.g. \begin{enumerate}[label=\reqlabel{FR}, start=7]
 \protected\def\reqlabel#1{#1-\ifnum\c@enumi<10 0\fi\number\c@enumi}
 
-\newcommand{\drawiofig}[4][0.9\linewidth]{\begin{figure}[!htbp]\centering\includegraphics[width=#1]{../../../assets/drawio/#2.pdf}\caption{#3}\label{#4}\end{figure}}
+\newcommand{\drawiofig}[4][0.9\linewidth]{\begin{figure}[H]\centering\includegraphics[width=#1]{../../../assets/drawio/#2.pdf}\caption{#3}\label{#4}\end{figure}}
 
 % Front page shared by every appendix, in the style of the report's title page.
 % \title{<number> <name>} is split at the first space, e.g. \title{6.1 Acceptance Test}.

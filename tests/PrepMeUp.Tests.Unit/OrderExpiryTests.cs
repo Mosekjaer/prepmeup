@@ -71,7 +71,7 @@ public class OrderExpiryTests
     }
 
     [Description("Boundary: just before, right on and just after 14 days before expiry")]
-    [TestCase(-1, false)] // (num-seconds-after-boundary-date, to-be-planned-now)
+    [TestCase(-1, false)]
     [TestCase(0, true)]
     [TestCase(1, true)]
     public void HasReachedReorderDate_AroundFourteenDaysBeforeExpiry_ReturnsExpected(int secondsFromBoundary, bool expected)

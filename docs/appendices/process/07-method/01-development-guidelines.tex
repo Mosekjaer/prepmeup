@@ -9,22 +9,11 @@
 \lstset{basicstyle=\ttfamily\small, columns=fullflexible, breaklines=true}
 
 \title{7.1 Development Guidelines}
-\author{SW4PRJ4 - Group 3}
-\date{\today}
+\author{SW4PRJ4 -- Group 3}
+\date{11-12-2026}
 
 \begin{document}
 \maketitle
-
-\begin{versionhistory}
-  1.0 & 09-09-2026 & Group 3 & LaTeX templates \\
-  1.1 & 16-09-2026 & Group 3 & Added local setup, git workflow and group rules \\
-  1.2 & 18-09-2026 & Group 3 & Added reference to appendix 7.3 \\
-  1.3 & 23-09-2026 & Group 3 & Added sprints and the Kaneo board \\
-  1.4 & 28-10-2026 & Group 3 & Simpler text, updated AI rules and epic labels \\
-  1.5 & 05-11-2026 & Group 3 & Added the Makefile to the local setup \\
-  1.6 & 11-11-2026 & Group 3 & Building an appendix with its diagrams \\
-  1.7 & 25-11-2026 & Group 3 & The days before the hand-in are sprint 7 \\
-\end{versionhistory}
 
 This appendix collects the practical rules the group works by. The reasons behind the technology choices are in appendix 2.1.
 
@@ -155,10 +144,8 @@ A GitHub Actions workflow checks the branch name and the pull request title agai
 
 \section{AI Tools}
 \begin{itemize}
-    \item The shared rules for the AI tools are in the AGENTS.md file in the repository root. Change a rule there, not in a tool-specific file.
-    \item The AI may read the Kaneo board, create and comment on tasks, create, add and remove labels, link tasks to each other, and set the start and due date of a task to the first and last day of its sprint. New tasks from the AI go to the backlog.
-    \item When a group member asks, the AI may move tasks between the backlog and the board, and it may estimate a task and set its story point label. The group corrects the estimate if it disagrees. Which tasks are moved, and when, is decided by the group. Assigning and deleting tasks is also done by the group.
-    \item The AI cannot read .env files or key files.
+    \item We use two AI tools, Claude Code and Antigravity. Appendix 8.3 declares what we used them for.
+    \item The AI tools cannot read .env files or key files.
     \item Whoever commits code must be able to explain it, also at the exam.
 \end{itemize}
 

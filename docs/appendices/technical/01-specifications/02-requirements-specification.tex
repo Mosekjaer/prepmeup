@@ -5,27 +5,11 @@
 \usepackage{../../appendix-style}
 
 \title{1.2 Requirements Specification}
-\author{SW4PRJ4 - Group 3}
-\date{\today}
+\author{SW4PRJ4 -- Group 3}
+\date{11-12-2026}
 
 \begin{document}
 \maketitle
-
-\begin{versionhistory}
-  1.0 & 02-09-2026 & Group 3 & Initial version \\
-  1.1 & 16-09-2026 & Group 3 & Added epics and scope after review \#1 (group 4) \\
-  1.2 & 16-09-2026 & Group 3 & Decided UI language and platform \\
-  1.3 & 22-09-2026 & Group 3 & Added security NFRs and made the NFRs testable \\
-  1.4 & 30-09-2026 & Group 3 & Orders composed from package types instead of a household profile \\
-  1.5 & 28-10-2026 & Group 3 & Aligned with the system as built \\
-  1.6 & 28-10-2026 & Group 3 & Simpler text, clearer payment requirements \\
-  1.7 & 04-11-2026 & Group 3 & Expiry date set to one year after the sent date \\
-  1.8 & 04-11-2026 & Group 3 & Package types are never changed after creation and have a status \\
-  1.9 & 11-11-2026 & Group 3 & The customer chooses the contents of the first order when signing up (FR-01), and added order line to the glossary \\
-  1.10 & 18-11-2026 & Group 3 & NFR-09 matches the endpoints we have \\
-  1.11 & 18-11-2026 & Group 3 & Aligned with the system as built, and rules for the next order \\
-  1.12 & 25-11-2026 & Group 3 & Planned date in the glossary, pausing and package type maintenance marked as not in version 1.0, and payment per order \\
-\end{versionhistory}
 
 \section{Glossary}
 
@@ -45,7 +29,7 @@
 
 \textbf{Package} = One package of a given package type in an order. A package is not tied to a specific person.
 
-\textbf{Package type} = A package created by the administrator, e.g. \emph{Vegetarian -- Adult} or \emph{Vegetarian -- Child}. Adult and child versions are separate package types, and the name expresses the diet. The contents of a package type can never be changed after it has been created, whether it has been ordered or not. To change the contents, the administrator creates a new package type that replaces the old one, so past orders keep their contents. A package type is either \emph{active} or \emph{replaced}, and customers can only choose active package types.
+\textbf{Package type} = A package created by the administrator, e.g. \emph{Vegetarian -- Adult} or \emph{Vegetarian -- Child}. In version 1.0 the system creates the two default types \emph{Normal -- Adult} and \emph{Normal -- Child} (FR-03). Adult and child versions are separate package types, and the name expresses the diet. The contents of a package type can never be changed after it has been created, whether it has been ordered or not. To change the contents, the administrator creates a new package type that replaces the old one, so past orders keep their contents. A package type is either \emph{active} or \emph{replaced}, and customers can only choose active package types.
 
 \textbf{Equipment package} = A package of a package type that only contains equipment items, e.g. a flashlight.
 

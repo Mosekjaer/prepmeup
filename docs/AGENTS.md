@@ -19,11 +19,11 @@ Citation style er **numerisk** (biblatex `style=numeric, sorting=none` — numme
 
 Alle kilder samles i **én fælles fil**: `assets/references.bib`. Et bilag der har brug for kilder tilføjer `\addbibresource{../../../assets/references.bib}` (juster antal `../` efter dybde) og `\printbibliography` — opret aldrig en ny `.bib`-fil pr. bilag.
 
-**Nøglekonvention:** kebab-case, `<organisation-eller-forfatter>-<emneord>[-<årstal>]`, fx `brs-forberedt`, `keycloak-authorization-services`. Undgår konflikter når flere tilføjer kilder samtidig.
+**Nøglekonvention:** kebab-case, `<organisation-eller-forfatter>-<emneord>[-<årstal>]`, fx `samsik-forberedt-paa-kriser`, `keycloak-authorization-services`. Undgår konflikter når flere tilføjer kilder samtidig.
 
 **Kilder der ikke er bøger eller artikler** (myndighedsretningslinjer, leverandørdokumentation som Microsoft/Keycloak/Coolify-docs, GitHub-repos) citeres som `@online` (organisation som `author` i dobbelt-klammer, `{{Beredskabsstyrelsen}}`, så biblatex ikke tolker det som fornavn/efternavn) eller `@software` for et repo. Tilgangsdato skrives i `urldate`-feltet, ikke som fritekst i `note`.
 
-`assets/references.bib` har én eksempelkilde af hver type (`@online`, `@software`, `@book`, `@article`) som skabelon — brug dem som forlæg, ikke som rigtige kilder (undtagen `brs-forberedt`, `agents365-drawio-skill` og `schwaber-scrum-guide-2016`, som er reelle).
+`assets/references.bib` har én eksempelkilde af hver type (`@online`, `@software`, `@book`, `@article`) som skabelon — brug dem som forlæg, ikke som rigtige kilder (undtagen `samsik-forberedt-paa-kriser`, `agents365-drawio-skill` og `schwaber-scrum-guide-2016`, som er reelle).
 
 **Slides og Brightspace-links er ikke kilder.** Vejleder har afgjort det på mødet 6/10 (referat 10.4): rapport og bilag henviser kun til originale kilder, dvs. litteratur og dokumentation.
 

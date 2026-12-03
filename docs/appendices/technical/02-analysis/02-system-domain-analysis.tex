@@ -5,22 +5,18 @@
 \usepackage{../../appendix-style}
 
 \title{2.2 System Domain Analysis}
-\author{SW4PRJ4 - Group 3}
-\date{\today}
+\author{SW4PRJ4 -- Group 3}
+\date{11-12-2026}
 
 \begin{document}
 \maketitle
-
-\begin{versionhistory}
-  1.0 & 28-10-2026 & Group 3 & Domain model inserted and explained \\
-\end{versionhistory}
 
 \section{Domain Model}
 Figure~\ref{fig:domain-model} shows the domain model. It describes the concepts in the requirements specification (appendix 1.2) and how they relate, seen from the user's side. It says nothing about technology or how the concepts are stored.
 
 \drawiofig[\linewidth]{domain-model}{Domain model of PrepMeUp: the concepts from the requirements specification and how they are associated, without technology.}{fig:domain-model}
 
-A customer lives at one address and has at most one subscription. The subscription schedules the orders. An order contains one or more packages, and each package is described by a package type, for example an adult or a child package. The administrator maintains the package types and dispatches the orders.
+A customer lives at one address and has at most one subscription. The subscription schedules the orders. An order contains one or more packages, and each package is described by a package type, for example an adult or a child package. The administrator maintains the package types (not in version 1.0, FR-11) and dispatches the orders.
 
 A package type contains one or more package contents, and each package content refers to an item and gives its quantity. An item is either a food item or an equipment item, so equipment such as a flashlight is offered in the same way as food.
 
@@ -29,6 +25,6 @@ The customer has at most one payment method, and an order is paid by at most one
 The status of an order is derived, which is why it is marked with a slash. It follows from whether the order has a sent date. The expiry date is stored on the order. It is set to one year after the sent date, so it does not depend on the items, and the next order is created 14 days before it.
 
 \section{Changes Along the Way}
-The first domain model had a household with household members and a diet, and the system calculated a package from the household. In version 1.4 of the requirements specification we removed the household, the members and the diet. Instead, the customer composes each order from package types, and adult and child versions are separate package types. This made the model smaller, and the customer decides how many people the order covers. Delivery was renamed to order at the same time.
+The first domain model had a household with household members and a diet, and the system calculated a package from the household. On 30 September we removed the household, the members and the diet. Instead, the customer composes each order from package types, and adult and child versions are separate package types. This made the model smaller, and the customer decides how many people the order covers. Delivery was renamed to order at the same time.
 
 \end{document}

@@ -3,16 +3,15 @@
 
 \section{Background}\label{sec:background}
 
-The Danish Emergency Management Agency recommends that every household in Denmark
-should be able to manage on its own for three days during a crisis, such as a power outage, a
-failure in the water supply, severe weather or problems with supply chains
-\cite{brs-forberedt}. The household should keep 3 litres of water per person per
-day and food for three days that keeps outside the fridge \cite{brs-forberedt}.
+The Danish authorities recommend that every household in Denmark should be able to
+manage on its own for three days during a crisis, such as cyberattacks, sabotage or
+severe weather \cite[p.~3]{samsik-forberedt-paa-kriser}. The household should keep 3 litres of water per
+person per day and food for three days that keeps outside the fridge \cite[p.~4]{samsik-forberedt-paa-kriser}.
 
 Many households do not follow the advice. In two surveys from November 2024 and
 April 2025, 30\% and 34\% answered that they had followed it
-\cite{mssb-fou-question-302-2025}. The agency also asks households to use from the
-stock and fill it up again, so the goods do not get too old \cite{brs-forberedt}.
+\cite{mssb-fou-question-302-2025}. The authorities also ask households to use from the
+stock and fill it up again, so the goods do not get too old \cite[p.~6]{samsik-forberedt-paa-kriser}.
 Keeping an emergency stock is therefore an ongoing task.
 
 We think the effort is what stops most households, and we see four barriers. First,
@@ -24,11 +23,11 @@ have not asked households about them.
 
 \section{Existing Solutions}\label{sec:existing-solutions}
 
-We have looked at three kinds of existing solutions: the agency's own guidance,
+We have looked at three kinds of existing solutions: the authorities' own guidance,
 ready-made emergency boxes and online supermarkets.
 
-The agency's web page tells the household what to keep, and it has a calculator that
-works out how much the household needs \cite{brs-forberedt}. It is free and comes from
+The authorities' guidance tells the household what to keep, and points to a calculator
+on kriseinformation.dk that works out how much the household needs \cite[p.~4]{samsik-forberedt-paa-kriser}. It is free and comes from
 the authority behind the recommendation. It is still only advice. The household has to
 buy the goods, store them, and remember to use them and buy new ones.
 
@@ -53,7 +52,7 @@ the three things, but none of them keeps the stock in date.
         \hline
         \textbf{Solution} & \textbf{Decides the contents} & \textbf{Delivers} & \textbf{Replaces before expiry} \\
         \hline
-        The agency's guidance & \cellcolor{hlgreen}Yes & \cellcolor{hlred}No & \cellcolor{hlred}No \\
+        The authorities' guidance & \cellcolor{hlgreen}Yes & \cellcolor{hlred}No & \cellcolor{hlred}No \\
         Ready-made emergency box & \cellcolor{hlgreen}Yes & \cellcolor{hlgreen}Yes & \cellcolor{hlred}No \\
         Online supermarket & \cellcolor{hlred}No & \cellcolor{hlgreen}Yes & \cellcolor{hlred}No \\
         PrepMeUp & \cellcolor{hlgreen}Yes & \cellcolor{hlyellow}Simulated & \cellcolor{hlgreen}Yes \\
@@ -69,7 +68,7 @@ The customer talks to the system through the customer app, the administrator
 through the admin panel, and the supplier is simulated
 inside the project. Payment is not part of version 1.0.
 
-\drawiofig[\linewidth]{rich-picture}{Rich picture of PrepMeUp. The customer only meets the system through the app and the delivered orders. The dashed boxes are simulated within the project, and the screens are illustrative.}{fig:rich-picture}
+\drawiofig[\linewidth]{rich-picture}{Rich picture of PrepMeUp. The customer only meets the system through the app and the delivered orders. The dashed boxes are simulated within the project, payment is not built in version 1.0, and the screens are illustrative.}{fig:rich-picture}
 
 The customer creates an account, signs up for a subscription and puts together an
 order from packages for adults and children. Version 1.0 has one package type for
@@ -97,7 +96,7 @@ The project answers the following question:
 
 \begin{quote}
 How can a subscription service let a customer get an emergency stock that follows the
-Danish Emergency Management Agency's three-day guideline, and keep it in date without
+Danish authorities' three-day guideline, and keep it in date without
 the customer having to track expiry dates or remember to reorder?
 \end{quote}
 
@@ -110,7 +109,7 @@ answers:
     \item How can the rules for expiry and the next order be tested without a database,
     a server or a phone? (\autoref{sec:arch-choices}, \autoref{sec:design-backend} and \autoref{ch:integration-testing})
     \item How can customers and administrators log in, so that a customer only ever sees
-    their own data? (\autoref{sec:arch-login})
+    their own data? (\autoref{sec:arch-interfaces}, \autoref{sec:arch-login})
 \end{enumerate}
 
 We build on two assumptions. The first is that the main barrier is the effort of
@@ -125,6 +124,6 @@ be added later. The package types, for example, can hold equipment such as a
 flashlight, but no equipment packages are offered yet (FR-13).
 
 Version 1.0 covers food and water. The grocery supplier is simulated, so no real
-goods are sent. Payment is not part of version 1.0. Medicine, other regulated goods
-and packages made for allergies are out of scope. The requirements in
-chapter~\ref{ch:requirements} are based on this problem statement.
+goods are sent. Medicine, other regulated goods and packages made for allergies are
+out of scope. The requirements in chapter~\ref{ch:requirements} are based on this
+problem statement.

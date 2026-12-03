@@ -13,7 +13,6 @@ public class KeycloakRoleClaimsTransformationTests
         _sut = new KeycloakRoleClaimsTransformation();
     }
 
-    // Test that when the realm_access claim contains two roles, the transformation adds those roles as claims.
     [Test]
     public async Task TransformAsync_RealmAccessWithTwoRoles_AddsBothRoleClaims()
     {
@@ -156,7 +155,6 @@ public class KeycloakRoleClaimsTransformationTests
         Assert.That(result.IsInRole("admin"), Is.False);
     }
 
-    // Helper Function: Emulates a Bearer token with a realm_access claim containing the specified JSON string.
     private static ClaimsPrincipal PrincipalWithRealmAccess(string realmAccessJson) =>
         PrincipalWithClaim("realm_access", realmAccessJson);
 
@@ -166,7 +164,6 @@ public class KeycloakRoleClaimsTransformationTests
         return new ClaimsPrincipal(identity);
     }
 
-    // Helper Function: Fetches the users roles, as a list of strings, so they can be compared.
     private static IEnumerable<string> RoleValues(ClaimsPrincipal principal) =>
         principal.FindAll(ClaimTypes.Role).Select(claim => claim.Value);
 }

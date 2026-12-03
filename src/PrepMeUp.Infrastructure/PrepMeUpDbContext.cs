@@ -17,10 +17,8 @@ public class PrepMeUpDbContext(DbContextOptions<PrepMeUpDbContext> options) : Db
         value => value.UtcTicks,
         ticks => new DateTimeOffset(ticks, TimeSpan.Zero));
 
-    // Called exactly once by EF core to check how the database should be built
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Make this item from Domain into a table
         modelBuilder.Entity<Item>(entity =>
         {
             entity.HasKey(item => item.Id);

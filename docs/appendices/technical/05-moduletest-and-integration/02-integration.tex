@@ -6,23 +6,10 @@
 
 \title{5.2 Integration}
 \author{SW4PRJ4 -- Group 3}
-\date{\today}
+\date{11-12-2026}
 
 \begin{document}
 \maketitle
-
-\begin{versionhistory}
-  1.0 & 28-10-2026 & Group 3 & Dependency tree inserted \\
-  1.1 & 04-11-2026 & Group 3 & Integration strategy and plan added \\
-  1.2 & 09-11-2026 & Group 3 & Authentication and authorization plan added \\
-  1.3 & 11-11-2026 & Group 3 & Integration overview added \\
-  1.4 & 11-11-2026 & Group 3 & Subscription plan added \\
-  1.5 & 11-11-2026 & Group 3 & Tokens without a user ID added \\
-  1.6 & 18-11-2026 & Group 3 & Plans split into backend plans and user story plans, plans for admin orders and admin sends an order added \\
-  1.7 & 18-11-2026 & Group 3 & Plans for package types and sign up and first order added, log in and default package types covered by other plans \\
-  1.8 & 25-11-2026 & Group 3 & The onboarding endpoint is now /customer and its controller CustomerController \\
-  1.9 & 03-12-2026 & Group 3 & Ran step 2 of the plan for admin sends an order \\
-\end{versionhistory}
 
 \clearpage
 \setcounter{tocdepth}{2}
@@ -703,14 +690,14 @@ Note that some user stories have no plan of their own, because all the connectio
 \label{sec:sign-up-plan}
 
 \subsubsection{Scope}
-This plan follows the user stories of the customer in the epics Account, Household and Subscription: to create a profile, to choose the package types of the first order, and to sign up for the subscription. The backend of the stories is tested in the plans for onboarding (Section~\ref{sec:onboarding-plan}), package types (Section~\ref{sec:package-types-backend-plan}) and subscription (Section~\ref{sec:subscription-plan}), and the login in the authentication and authorization plan (Section~\ref{sec:auth-plan}). This plan tests the mobile app on top of them.
+This plan follows the user stories of the customer in the epics Account, Order contents and Subscription and orders: to create a profile, to choose the package types of the first order, and to sign up for the subscription. The backend of the stories is tested in the plans for onboarding (Section~\ref{sec:onboarding-plan}), package types (Section~\ref{sec:package-types-backend-plan}) and subscription (Section~\ref{sec:subscription-plan}), and the login in the authentication and authorization plan (Section~\ref{sec:auth-plan}). This plan tests the mobile app on top of them.
 
 \subsubsection{Local strategy}
 \textbf{Top-down}: first the screens of the mobile app with a fake api-client, then the mobile app together with the real API.
 
 \subsubsection{Rules}
 \begin{itemize}
-  \item The API part of step 2 is run with the Postman collection for FR-02, and the part in the app is run by hand.
+  \item The API part of step 2 is run with the Postman collection for FR-02, and the part in the app is run by hand. The second sign-up is checked by sending the Subscribe request of the collection again, which answers 409.
 \end{itemize}
 
 \subsubsection{Plan}

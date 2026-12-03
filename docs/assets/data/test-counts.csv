@@ -1,10 +1,10 @@
 key,value
-unit,139
+unit,137
 integration,139
-mobile,80
+mobile,82
 mobile-login,20
 mobile-home,15
-mobile-build-order,20
+mobile-build-order,22
 mobile-orders,7
 mobile-onboarding,10
 mobile-navigation,5
@@ -16,4 +16,4 @@ admin-marking,6
 admin-loading,5
 admin-router,7
 admin-config,3
-client,121
+client,123

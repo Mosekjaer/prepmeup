@@ -7,7 +7,7 @@ namespace PrepMeUp.Api.Controllers;
 
 [ApiController]
 [Route("items")]
-[Authorize] // A client must be logged in to make this request
+[Authorize]
 public class ItemsController(ItemService itemService) : ControllerBase
 {
     [HttpGet(Name = "Items_GetItems")]

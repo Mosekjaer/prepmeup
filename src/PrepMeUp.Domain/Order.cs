@@ -26,7 +26,7 @@ public class Order
         PlannedAt = plannedAt;
         _lines = lines.ToList();
     }
-    
+
     public void MarkAsSent(DateTimeOffset sentAt)
     {
         if (!IsPlanned)
@@ -38,7 +38,6 @@ public class Order
         ExpiresAt = sentAt.AddYears(1); // AddYears() is a .NET built-in function that takes leap year into account.
     }
 
-    // Method that tells whether this order has reached the point, where the next order must be made.
     public bool HasReachedReorderDate(DateTimeOffset now)
     {
         if (ExpiresAt is null)
@@ -46,8 +45,6 @@ public class Order
             return false;
         }
 
-        // 14 days or less until order expires -> return true
-        // More than 14 days until order expires -> return false
         return now >= ExpiresAt.Value.AddDays(-ReorderDaysBeforeExpiry);
     }
 }

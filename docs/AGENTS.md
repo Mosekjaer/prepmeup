@@ -68,6 +68,8 @@ Agenter tegner og retter diagrammer med skill'en `drawio-skill` (`.claude/skills
 
 Rapportens brødtekst fra `report/chapters/01-introduction.tex` til og med `09-conclusion.tex` må maks fylde **72.000 tegn med mellemrum**. Bilag, figurer og tabeller tæller ikke med. Tæl med `python3 docs/scripts/count-characters.py` eller `/report-check`, ikke med `texcount -char` alene, som udelader mellemrum.
 
+Tallene i rapporten skrives ikke i hånden. `count-characters.py --write` skriver tegnantallet til `assets/data/character-count.csv`, og `latexmkrc.example` kører det før hvert build. `make test-counts` (`docs/scripts/count-tests.py`) tæller testene med `dotnet test --list-tests` og `vitest list` og skriver `assets/data/test-counts.csv`. Rapporten læser dem med `\DocNbrCharacters` og `\testcount{<nøgle>}`. Begge CSV-filer committes, så Overleaf bygger uden Python.
+
 ## AI-deklaration
 
 Bilag 8.3 er AU's officielle skema, `appendices/process/08-team/03-ai-declaration-au-form.docx`. Det udfyldes **i hånden** i Word før aflevering og **skal** med som bilag, når AI er brugt i projektet. Claude skriver det ikke. Der er ingen `.tex`-version.

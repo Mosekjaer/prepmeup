@@ -93,11 +93,11 @@ tests run in CI on every pull request, while the acceptance test is run by hand.
             bar width=12pt, enlarge y limits=0.2,
         ]
             \addplot[fill=black!15, draw=black!60] coordinates {
-                (18,Acceptance test) (123,Client tests) (139,Integration tests) (139,Unit tests)
+                (18,Acceptance test) (\testcount{client},Client tests) (\testcount{integration},Integration tests) (\testcount{unit},Unit tests)
             };
         \end{axis}
     \end{tikzpicture}
-    \caption[The tests at each level]{The tests at each level. The acceptance test counts one test per requirement. \beforehandin{update the numbers, 2 December}}
+    \caption[The tests at each level]{The tests at each level. The acceptance test counts one test per requirement.}
     \label{fig:test-levels}
 \end{figure}
 
@@ -135,11 +135,10 @@ and two screens only said that the data could not be loaded. We rewrote the mess
 and ran both tests again on the server, where they passed. The flows themselves did
 not fail. A customer could sign up, and an order could be sent, from the first run.
 
-The tests were run over three weeks, from 11 November to 2 December, and not on the
-same commit. Some results are from before we renamed an endpoint in the API. We did not run all of them again by hand. The automated tests run on every change to the
-main branch and cover the same endpoints (NFR-08), so we judge that the results still
-hold. It still means that no single version of the system has been through the whole
-acceptance test. \beforehandin{run the whole acceptance test once on the commit we hand in, and write the commit in Appendix 6.1}
+The tests were first run over three weeks, from 11 November to 2 December, and not on
+the same commit. Some results are from before we renamed an endpoint in the API. On
+3 December we therefore ran the whole acceptance test again on commit 7a80766, the
+latest commit on the main branch, and all tests passed (Appendix 6.1).
 
 Three tests were not run exactly as they were written. For NFR-01 we did not change
 the language of a phone in the local run. We read every text in the code of the two
@@ -169,5 +168,4 @@ have only been run locally, because they need test data in the database or a sto
 container. Among them are sending an order (FR-06) and planning the next one (FR-19). The loop from
 \autoref{sec:req-stories} works in version 1.0: a customer signs up, the
 administrator sends the order, and the system plans the next one 14 days before the
-first expires. What the test does not cover is real users, a larger load and one
-single version of the system tested from start to end.
+first expires. What the test does not cover is real users and a larger load.

@@ -21,6 +21,7 @@
   1.6 & 18-11-2026 & Group 3 & Plans split into backend plans and user story plans, plans for admin orders and admin sends an order added \\
   1.7 & 18-11-2026 & Group 3 & Plans for package types and sign up and first order added, log in and default package types covered by other plans \\
   1.8 & 25-11-2026 & Group 3 & The onboarding endpoint is now /customer and its controller CustomerController \\
+  1.9 & 03-12-2026 & Group 3 & Ran step 2 of the plan for admin sends an order \\
 \end{versionhistory}
 
 \clearpage
@@ -801,5 +802,7 @@ The tests render the dispatch queue and the hook that marks an order as sent, an
 
 \subsubsection*{Step 2 -- Can the administrator see and send an order in the real system?}
 The administrator logs in at the admin panel with a real Keycloak, sees the planned orders, presses the button to mark one as sent, and sees it leave the list. The step also checks the answers the panel must handle: an order that is already sent gives the message that it has been shipped, and the list is loaded again. The API part of the same cases is run with the Postman collections for FR-05 and FR-06.
+
+\paragraph{Result.} The step was run on 3 December 2026 against the system started locally with Docker (make up) on commit ef7d347, with the admin panel started with Vite and the real Keycloak from the same compose file. A customer signed up in the customer app on an Android emulator with 2 adult packages and 1 child package, so there was one planned order. A script then controlled Chromium with Playwright and opened the admin panel in two tabs. In the first tab the administrator logged in through the Keycloak login page, and the second tab was logged in by the Keycloak session. Both tabs showed the order with the customer, the address and the contents. In the first tab the administrator pressed Mark as shipped, and the list was loaded again and said: There are no planned orders to send right now. In the second tab, which still showed the order, the administrator pressed the same button. The panel said: This order has already been shipped. It has been removed from the list. The list was loaded again and was empty. Both checks passed.
 
 \end{document}

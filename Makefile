@@ -84,6 +84,9 @@ api-client: install ## Regenerate api-client from the OpenAPI document
 report: ## Build the report with latexmk (needs docs/latexmkrc)
 	cd docs && latexmk
 
+test-counts: install ## Count the tests and write docs/assets/data/test-counts.csv for the report
+	python3 docs/scripts/count-tests.py
+
 hand-in: ## Build report and all appendices into docs/build/hand-in
 	bash docs/scripts/hand-in.sh
 

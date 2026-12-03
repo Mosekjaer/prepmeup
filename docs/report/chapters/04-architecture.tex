@@ -305,13 +305,9 @@ The API takes it from the token when the customer saves their details (Appendix 
 Administrators have
 no row in our database. They are only users with the admin role in Keycloak.
 
-Two rules are kept by the database and not only by the code. An order holds its
-packages as order lines with a package type and a quantity, and a unique index on the
-order and the package type means an order can never get two lines with the same package
-type. The other rule is that an order is only sent once. Two administrators could mark
-the same order as sent at the same time, so the sent date is a concurrency token in EF
-Core. The second save fails because the row has changed, and the API answers 409
-instead of sending the order twice.
+Some rules are kept by the database as well as by the code, for example that an order
+has at most one line for each package type and is only sent once. They are described
+in \autoref{sec:design-backend}.
 
 The diagram shows the whole design, and version 1.0 only builds part of it. Payments
 and notifications are drawn but not built, because they are not must-haves (FR-10,

@@ -34,6 +34,12 @@ request into the types the services expect, and choose the status code. The back
 service NextOrderPlanner is also in the Api project, because it is started by the
 ASP.NET Core host, but it only calls Application like a controller does.
 
+The admin endpoints are protected with the admin role in the normal ASP.NET Core way.
+Keycloak puts the roles in the token inside a claim called realm\_access, which ASP.NET
+Core does not read. A claims transformation in the Api project therefore copies each
+role into an ordinary role claim on every request, so the controllers do not need to
+know Keycloak's token format (Appendix 4.1).
+
 Each method on a service is one use case. A service only knows the repository
 interfaces, and the interfaces are defined in Application, so Application has no
 reference to EF Core. The services also get the time from IClock instead of reading the
@@ -45,7 +51,8 @@ a package type and has a quantity of at least one. All changes to the orders go 
 Subscription or Order. An order can only be made by Subscription, with Start for the first order and
 PlanNextOrder for the next ones, so
 the rule that a subscription can only have one order waiting to be sent is checked in
-one place.
+one place. An order has no status column. It is planned while it has no sent date and
+sent when it has one, so the status and the sent date can never disagree.
 
 \subsection{Interaction Between Components}
 
@@ -58,7 +65,11 @@ ASP.NET Core checks the token before the controller runs, and a request without 
 valid token gets 401. The controller takes the customer's id and e-mail from the token,
 not from the request body, so a customer can only change their own data (NFR-09). The
 service looks the customer up by the id. If none exists, it creates a new customer, and
-otherwise it updates the old one. The rules for the name, phone number and address are
+otherwise it updates the old one. Only onboarding calls the endpoint, but the save can
+go through while the answer is lost on the way back, and the customer then taps Save
+again. Because the service updates the customer it finds, the request is idempotent:
+sending it twice gives the same result as once, as HTTP expects of a PUT
+\cite[sec.~9.2.2]{ietf-rfc9110-http-semantics}. The rules for the name, phone number and address are
 in the Customer and Address classes, so they apply no matter which use case changes a
 customer.
 
@@ -68,7 +79,7 @@ not planned. The controller turns it into 204, 404 or 409.
 
 \drawiofig[\linewidth]{mark-as-sent-sequence}{Sequence diagram of marking an order as sent. The inner alt fragment is the case where two administrators send the same order at the same time.}{fig:mark-as-sent-sequence}
 
- We chose a result value over exceptions, because Application must not know
+We chose a result value over exceptions, because Application must not know
 HTTP, and the controller should not have to guess what an exception means.
 
 \subsection{Design of the Order Cycle}
@@ -89,7 +100,7 @@ SubscriptionService to plan the next orders, as \autoref{fig:next-order-planner-
 shows.
 
 \drawiofig[\linewidth]{next-order-planner-sequence}{Sequence diagram of the background service that plans the next orders. The rule from Subscription becomes the WHERE clause of the query.}{fig:next-order-planner-sequence}
- The rule for when a subscription is ready
+The rule for when a subscription is ready
 is written once, as an expression in Subscription (\autoref{lst:next-order-rule}).
 
 \begin{code}[H]
@@ -226,7 +237,7 @@ tabs. \autoref{fig:customer-app-navigation} shows how the customer moves between
 
 \drawiofig[\linewidth]{customer-app-navigation}{Navigation in the customer app. The dashed box is Keycloak's page, and the dashed arrow goes back.}{fig:customer-app-navigation}
 
- Two modules are shared by all screens. One sets up the clients generated from the
+Two modules are shared by all screens. One sets up the clients generated from the
 OpenAPI document, and the other handles the login with Keycloak. It keeps the access
 token in memory and the refresh token in the phone's secure storage.
 
@@ -237,6 +248,13 @@ When the customer opens the app, the home screen asks for the customer with GET
 the name and address are saved, the customer builds the first order from the package
 types from GET /package-types, confirms it, and the app sends it with POST
 /subscription.
+
+A user who registers at Keycloak but stops before saving a name and address has an
+account in Keycloak and no customer in our database. We call this a zombie user. The
+API answers 404 as for any new user, so the app opens onboarding again, and the user
+cannot see anybody else's data. We have not built a cleanup of these accounts, because
+each of the options needs something new, such as an e-mail server or a job that deletes
+accounts in Keycloak (Appendix 4.1).
 
 \subsection{Design and Implementation}
 
@@ -305,7 +323,11 @@ marks them as sent (FR-05, FR-06).
 
 The admin panel uses React Router. A login gate surrounds all pages. It logs the user
 in with Keycloak and calls GET /admin/ping to check that the user has the admin role.
-The dispatch queue is the main page. Its calls to the API are in two hooks, one that
+The panel does not read the roles in the token itself, so the rule for who is an
+administrator only exists in the API. The tokens are kept in memory only, so a script
+injected into the page cannot read them from the browser's storage. A reload loses them,
+and the panel gets new ones from Keycloak without a password while the Keycloak session
+is alive. The dispatch queue is the main page. Its calls to the API are in two hooks, one that
 loads the planned orders and one that marks an order as sent.
 \autoref{fig:admin-panel-navigation} shows the login gate and the pages behind it.
 

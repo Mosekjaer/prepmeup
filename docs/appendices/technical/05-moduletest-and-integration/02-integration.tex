@@ -263,9 +263,8 @@ The step has two stages. Each stage adds one more real part, so an error always 
 
 \subsubsection*{Step 3 -- Is access to a non-admin controller correctly enforced based on the access token's validity?}
 Non-admin controllers with [authorize] should only allow access for requests with a valid access token.
-So the tests in this step should focus on the \textit{mechanism} behind the enforcement of this rule.
-Note 1: The [authorize] functionality should still be tested for each individual controller in the different feature integration plans.
-Note 2: KeycloakRoleClaimsTransformation \textit{does} run automatically, since it is registered as IClaimsTransformation and runs (only) when JwtBearer has approved the access token.
+Step 3 is covered by the tests in the backend plans (Get Items, Onboarding, etc.). A request without a token gets 401 on every controller, and a valid token without roles gets 200 on /package-types. The token check itself is the same for all controllers, so it is only tested once, in step 2.
+Note: KeycloakRoleClaimsTransformation \textit{does} run automatically, since it is registered as IClaimsTransformation and runs (only) when JwtBearer has approved the access token.
 However, the result of the transformation does not make a difference in the tests.
 What matters for the request to reach the controller is if JwtBearer sets IsAuthenticated to true in the ClaimsPrincipal that it builds from the access token.
 

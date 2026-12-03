@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 DOCS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(DOCS)
@@ -44,17 +45,22 @@ def count_dotnet(project):
 
 
 def count_vitest(app, areas):
-    tests = json.loads(run(["npx", "vitest", "list", "--json"], os.path.join(ROOT, "clients", "apps", app)))
+    with tempfile.TemporaryDirectory() as folder:
+        report = os.path.join(folder, "vitest.json")
+        run(["npx", "vitest", "run", "--reporter=json", f"--outputFile={report}"], os.path.join(ROOT, "clients", "apps", app))
+        with open(report, encoding="utf-8") as handle:
+            results = json.load(handle)["testResults"]
     per_file = {}
-    for test in tests:
-        name = os.path.basename(test["file"])
-        per_file[name] = per_file.get(name, 0) + 1
+    for result in results:
+        name = os.path.basename(result["name"].replace("\\", "/"))
+        per_file[name] = per_file.get(name, 0) + len(result["assertionResults"])
+    tests = sum(per_file.values())
     mapped = {name for files in areas.values() for name in files}
     unmapped = sorted(set(per_file) - mapped)
     if unmapped:
         sys.exit(f"Test files in {app} without an area in count-tests.py: {', '.join(unmapped)}")
     rows = [(f"{app}-{area}", sum(per_file.get(name, 0) for name in files)) for area, files in areas.items()]
-    return len(tests), rows
+    return tests, rows
 
 
 def main():

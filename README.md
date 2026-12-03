@@ -56,6 +56,12 @@ make android
 make mobile
 ```
 
+If the login page says "Invalid parameter: redirect_uri", start the app with localhost as the address instead. Run this in `clients/apps/mobile`, and open `exp://localhost:8081` in Expo Go on the emulator:
+
+```
+REACT_NATIVE_PACKAGER_HOSTNAME=localhost npx expo start
+```
+
 To stop everything again:
 
 ```

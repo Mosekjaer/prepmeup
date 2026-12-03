@@ -123,8 +123,6 @@ so the second save finds that the row has changed and fails. The repository turn
 own exception, which the service turns into the result not planned, and the second administrator
 gets 409.
 
-
-
 \subsection{Database}
 
 The mapping is in the DbContext, so Domain does not know about
@@ -170,7 +168,7 @@ The design also decides what is easy to change. A new package type is data and n
 no code, because the order lines refer to package types and not to fixed products. A
 new endpoint touches all four projects, but follows the same pattern every time. A
 notification before the next order (FR-20) can be sent from the use case that plans
-the next orders, without changing Domain. 
+the next orders, without changing Domain.
 
 \subsection{Tests and Results}
 

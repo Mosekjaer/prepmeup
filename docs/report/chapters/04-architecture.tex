@@ -27,6 +27,8 @@ sums them up, and Appendix 2.1 compares each of them with the alternatives.
 
 \begin{table}[H]
     \centering
+    \caption{The three choices that shape the architecture most.}
+    \label{tab:arch-choices}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
         \hline
         \textbf{Choice} & \textbf{What we chose} & \textbf{Main reason} \\
@@ -36,8 +38,6 @@ sums them up, and Appendix 2.1 compares each of them with the alternatives.
         Deployment & Coolify on our own server & Free, deploys straight from docker compose and handles HTTPS \\
         \hline
     \end{tabular}
-    \caption{The three choices that shape the architecture most.}
-    \label{tab:arch-choices}
 \end{table}
 
 The layers are the most important of the three. The usual layered design puts the
@@ -70,6 +70,8 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
 
 \begin{table}[H]
     \centering
+    \caption{Requirements and risks that shaped the architecture.}
+    \label{tab:arch-risks}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{6.6cm}@{}}
         \hline
         \textbf{Requirement or risk} & \textbf{Why it matters for the architecture} & \textbf{What the architecture does} \\
@@ -80,8 +82,6 @@ the architecture. \autoref{tab:arch-risks} shows them and what we did about each
         Risk T5: the apps stop working, because the API changes and the apps are not updated & The API and the two apps share one contract & The apps use a client generated from the API (\autoref{sec:arch-interfaces}) \\
         \hline
     \end{tabular}
-    \caption{Requirements and risks that shaped the architecture.}
-    \label{tab:arch-risks}
 \end{table}
 
 So the risks are handled in the structure and not in each endpoint. Because the Web API
@@ -94,6 +94,8 @@ from the course or from the three choices above, so the reasons are short.
 \begin{table}[H]
     \centering
     \small
+    \caption{The technology stack of PrepMeUp.}
+    \label{tab:tech-stack}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{7.4cm}@{}}
         \hline
         \textbf{Area} & \textbf{Technology} & \textbf{Reason} \\
@@ -112,8 +114,6 @@ from the course or from the three choices above, so the reasons are short.
         CI & GitHub Actions & Builds and tests every pull request and deploys the main branch \\
         \hline
     \end{tabular}
-    \caption{The technology stack of PrepMeUp.}
-    \label{tab:tech-stack}
 \end{table}
 
 \section{System Structure and Interfaces}\label{sec:arch-structure}
@@ -172,6 +172,8 @@ Each app gives the generated client a function that returns the current token, s
 
 \begin{table}[H]
     \centering
+    \caption{The endpoints of the Web API and who may call them. Admin endpoints answer 403 to users without the admin role (NFR-10).}
+    \label{tab:endpoints}
     \begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{5.8cm} l@{}}
         \hline
         \textbf{Method} & \textbf{Path} & \textbf{Purpose} & \textbf{Who} \\
@@ -185,8 +187,6 @@ Each app gives the generated client a function that returns the current token, s
         POST & /admin/orders/\{orderId\}/shipment & Mark an order as sent (FR-06) & Admin \\
         \hline
     \end{tabular}
-    \caption{The endpoints of the Web API and who may call them. Admin endpoints answer 403 to users without the admin role (NFR-10).}
-    \label{tab:endpoints}
 \end{table}
 
 No customer endpoint takes an id. The API finds the customer from the token, so a

@@ -156,6 +156,8 @@ alternative we did not choose.
 \begin{table}[H]
     \centering
     \small
+    \caption{Design decisions in the backend.}
+    \label{tab:design-decisions}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
         \hline
         \textbf{Decision} & \textbf{Alternative} & \textbf{Why we chose it} \\
@@ -170,8 +172,6 @@ alternative we did not choose.
         Expiry with AddYears & Add 365 days & A leap year does not move the date \\
         \hline
     \end{tabular}
-    \caption{Design decisions in the backend.}
-    \label{tab:design-decisions}
 \end{table}
 
 The design also decides what is easy to change. A package type, such as the adult
@@ -190,6 +190,8 @@ branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. A
 \begin{table}[H]
     \centering
     \small
+    \caption{Tests of the order cycle in the backend.}
+    \label{tab:design-backend-tests}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm} >{\raggedright\arraybackslash}p{6.6cm} l}
         \hline
         \textbf{Test class} & \textbf{What it checks} & \textbf{Result} \\
@@ -203,8 +205,6 @@ branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. A
         AdminMarkOrderShippedEndpointTests & The endpoint answers 204, 401, 403, 404 and 409 & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
-    \caption{Tests of the order cycle in the backend.}
-    \label{tab:design-backend-tests}
 \end{table}
 
 Several decisions in \autoref{tab:design-decisions} were made so the code can be tested.
@@ -283,6 +283,8 @@ states. The login and the navigation are tested in the same way.
 
 \begin{table}[H]
     \centering
+    \caption[Tests of the customer app]{Tests of the customer app.}
+    \label{tab:design-app-tests}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.6cm} r l}
         \hline
         \textbf{Area} & \textbf{What the tests check} & \textbf{Tests} & \textbf{Result} \\
@@ -296,8 +298,6 @@ states. The login and the navigation are tested in the same way.
         API setup & The address of the API and a new token after a 401 & \testcount{mobile-api} & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
-    \caption[Tests of the customer app]{Tests of the customer app.}
-    \label{tab:design-app-tests}
 \end{table}
 
 \section{Admin Panel}\label{sec:design-admin-panel}
@@ -356,6 +356,8 @@ that show them.
 \begin{table}[H]
     \centering
     \small
+    \caption[Tests of the admin panel]{Design decisions in the admin panel and the tests that show them.}
+    \label{tab:design-admin-tests}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{7.8cm}@{}}
         \hline
         \textbf{Design decision} & \textbf{Test that shows it} \\
@@ -366,8 +368,6 @@ that show them.
         Every page has four states, so it is never blank & The dispatch queue shows loading, an error with Try again, an empty list and the orders \\
         \hline
     \end{tabular}
-    \caption[Tests of the admin panel]{Design decisions in the admin panel and the tests that show them.}
-    \label{tab:design-admin-tests}
 \end{table}
 
 \section{Summary}\label{sec:design-summary}

@@ -89,6 +89,8 @@ A column shows the parts that are included at the \textit{last} step of the feat
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \rowcolors{2}{gray!15}{white}
 \setlength{\tabcolsep}{4pt}
+\caption{Part 1: The backend plans.}
+\label{tab:backend-overview}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l C{1.9cm} C{2.6cm} C{1.6cm} C{1.9cm} C{1.9cm} C{1.9cm} C{1.7cm} C{1.7cm}@{}}
 \textbf{Component} & \textbf{Database connection} & \textbf{Authentication and authorization} & \textbf{Get items} & \textbf{Onboarding} & \textbf{Subscription} & \textbf{Package types} & \textbf{Admin orders} & \textbf{Next order} \\
@@ -109,8 +111,6 @@ Database                         & X &   & X & X & X & X & X & X \\
 Keycloak                         &   & X & S & S & S & S & S &   \\
 \end{tabular}%
 }
-\caption{Part 1: The backend plans.}
-\label{tab:backend-overview}
 \end{table}
 
 
@@ -135,6 +135,8 @@ We use a real SQL Server only when SQLite cannot show what we need, for example 
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for the database connection.}
+\label{tab:db-integration-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -142,8 +144,6 @@ Repositories & T & T \\
 DbContext    & X & X \\
 Database     & X (SQLite) & X (SQL Server) \\
 \end{tabular}
-\caption{Integration plan for the database connection.}
-\label{tab:db-integration-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -203,6 +203,8 @@ Table~\ref{tab:auth-integration-plan} shows the steps. T is the top module, X is
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for authentication and authorization.}
+\label{tab:auth-integration-plan}
 \begin{tabular}{@{}l c c c c c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} & \textbf{Step 3} & \textbf{Step 4} & \textbf{Step 5} & \textbf{Step 6} \\
 \hline
@@ -215,8 +217,6 @@ KeycloakRoleClaimsTransformation & T & X &   &   &   & X \\
 JwtBearer                        & S & X & X &   &   & X \\
 Keycloak                         &   & S & S &   & S & X \\
 \end{tabular}
-\caption{Integration plan for authentication and authorization.}
-\label{tab:auth-integration-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -275,6 +275,8 @@ Keycloak is no longer stubbed, nor is any other component. This is the final ste
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for get items.}
+\label{tab:items-integration-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -286,8 +288,6 @@ DbContext       & X & X \\
 Database        & X (SQLite) & X (SQLite) \\
 Keycloak        &   & S \\
 \end{tabular}
-\caption{Integration plan for get items.}
-\label{tab:items-integration-plan}
 \end{table}
 
 ItemService only passes the call on to ItemRepository, so it is integrated together with the controller. ItemRepository against the database is covered by the database connection plan (Section~\ref{sec:db-plan}).
@@ -329,6 +329,8 @@ Table~\ref{tab:onboarding-integration-plan} shows the steps. T is the top module
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for onboarding.}
+\label{tab:onboarding-integration-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -340,8 +342,6 @@ DbContext          & X & X \\
 Database           & X (SQLite) & X (SQLite) \\
 Keycloak           &   & S \\
 \end{tabular}
-\caption{Integration plan for onboarding.}
-\label{tab:onboarding-integration-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -389,6 +389,8 @@ Table~\ref{tab:subscription-integration-plan} shows the steps. T is the top modu
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for subscription.}
+\label{tab:subscription-integration-plan}
 \begin{tabular}{@{}l c c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} & \textbf{Step 3} \\
 \hline
@@ -403,8 +405,6 @@ DbContext              & T & X & X \\
 Database               & X (SQLite) & X (SQLite) & X (SQLite) \\
 Keycloak               &   &   & S \\
 \end{tabular}
-\caption{Integration plan for subscription.}
-\label{tab:subscription-integration-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -459,6 +459,8 @@ Table~\ref{tab:package-types-integration-plan} shows the steps. T is the top mod
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for package types.}
+\label{tab:package-types-integration-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -470,8 +472,6 @@ DbContext              & X & X \\
 Database               & X (SQLite) & X (SQLite) \\
 Keycloak               &   & S \\
 \end{tabular}
-\caption{Integration plan for package types.}
-\label{tab:package-types-integration-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -521,6 +521,8 @@ Table~\ref{tab:admin-orders-plan} shows the steps. T is the top module, X is a r
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for admin orders.}
+\label{tab:admin-orders-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -535,8 +537,6 @@ DbContext                        & X & X \\
 Database                         & X (SQLite) & X (SQLite) \\
 Keycloak                         &   & S \\
 \end{tabular}
-\caption{Integration plan for admin orders.}
-\label{tab:admin-orders-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -587,6 +587,8 @@ Table~\ref{tab:next-order-plan} shows the steps. T is the top module, X is a rea
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for next order.}
+\label{tab:next-order-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -597,8 +599,6 @@ System clock           &   & X \\
 DbContext              & X & X \\
 Database               & X (SQLite) & X (SQLite) \\
 \end{tabular}
-\caption{Integration plan for next order.}
-\label{tab:next-order-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -656,6 +656,8 @@ Each column in Table~\ref{tab:use-case-overview} shows the components in the sys
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \rowcolors{3}{gray!15}{white}
 \setlength{\tabcolsep}{4pt}
+\caption{Part 2: The User story plans.}
+\label{tab:use-case-overview}
 \begin{tabular}{@{}l C{0.9cm} C{0.9cm} C{1.5cm} C{2.1cm} C{0.9cm} C{0.9cm} C{0.9cm}@{}}
  & \multicolumn{2}{c}{\textbf{Account}} & \textbf{Order contents} & \textbf{Subscription and orders} & \multicolumn{3}{c}{\textbf{Dispatch}} \\
 \textbf{Component} & \textbf{1.1} & \textbf{1.2} & \textbf{2.1} & \textbf{3.1} & \textbf{4.1} & \textbf{4.2} & \textbf{4.3} \\
@@ -675,8 +677,6 @@ DbContext                        & X &   & X & X &   & X & X \\
 Database                         & X &   & X & X &   & X & X \\
 Keycloak                         & X & X & X &   & X & X & X \\
 \end{tabular}
-\caption{Part 2: The User story plans.}
-\label{tab:use-case-overview}
 \end{table}
 
 Note that some user stories have no plan of their own, because all the connections they need are already tested in other plans, and a plan here would only repeat them:
@@ -707,6 +707,8 @@ Table~\ref{tab:sign-up-plan} shows the steps. T is the top module, X is a real p
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for sign up and first order.}
+\label{tab:sign-up-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -725,8 +727,6 @@ DbContext              &   & X \\
 Database               &   & X (SQL Server) \\
 Keycloak               &   & X \\
 \end{tabular}
-\caption{Integration plan for sign up and first order.}
-\label{tab:sign-up-plan}
 \end{table}
 
 \subsubsection{Steps}
@@ -769,6 +769,8 @@ Table~\ref{tab:admin-sends-order-plan} shows the steps. T is the top module, X i
 \centering
 \small
 \rowcolors{2}{gray!15}{white}
+\caption{Integration plan for admin sends an order.}
+\label{tab:admin-sends-order-plan}
 \begin{tabular}{@{}l c c@{}}
 \textbf{Component} & \textbf{Step 1} & \textbf{Step 2} \\
 \hline
@@ -785,8 +787,6 @@ DbContext                        &   & X \\
 Database                         &   & X (SQL Server) \\
 Keycloak                         &   & X \\
 \end{tabular}
-\caption{Integration plan for admin sends an order.}
-\label{tab:admin-sends-order-plan}
 \end{table}
 
 \subsubsection{Steps}

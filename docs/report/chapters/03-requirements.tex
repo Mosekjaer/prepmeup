@@ -44,6 +44,8 @@ also covers parts that are not in version 1.0.
 
 \begin{table}[H]
     \centering
+    \caption{The epics in the requirements specification and the requirements that realise them.}
+    \label{tab:epics}
     \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{7.4cm} l@{}}
         \hline
         \textbf{Epic} & \textbf{What it covers} & \textbf{Requirements} \\
@@ -56,8 +58,6 @@ also covers parts that are not in version 1.0.
         Dispatch & Seeing which orders to send and marking them as sent & FR-05, FR-06, NFR-10 \\
         \hline
     \end{tabular}
-    \caption{The epics in the requirements specification and the requirements that realise them.}
-    \label{tab:epics}
 \end{table}
 
 \subsubsection*{Core user stories}
@@ -101,6 +101,8 @@ fully dressed use case \cite[ch.~6, p.~66]{larman-applying-uml-patterns} in \aut
 \begin{table}[H]
     \centering
     \small
+    \caption{Fully dressed use case written from the user story ``mark an order as sent''.}
+    \label{tab:fully-dressed-send}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{11.4cm}@{}}
         \hline
         \textbf{Name} & Mark an order as sent \\ \rowsep
@@ -121,8 +123,6 @@ fully dressed use case \cite[ch.~6, p.~66]{larman-applying-uml-patterns} in \aut
         \textbf{Postcondition} & The order is sent and has an expiry date. The system plans the next order 14 days before that date (FR-19). \\
         \hline
     \end{tabular}
-    \caption{Fully dressed use case written from the user story ``mark an order as sent''.}
-    \label{tab:fully-dressed-send}
 \end{table}
 
 \subsection{Specification}\label{sec:req-fr-specification}
@@ -135,6 +135,8 @@ first order. They are shown in \autoref{tab:must-have}.
 
 \begin{table}[H]
     \centering
+    \caption{The must-have functional requirements and the epic each belongs to (\autoref{tab:epics}).}
+    \label{tab:must-have}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{10.2cm} >{\raggedright\arraybackslash}p{2.6cm}@{}}
         \hline
         \textbf{Number} & \textbf{Requirement} & \textbf{Epic} \\
@@ -148,8 +150,6 @@ first order. They are shown in \autoref{tab:must-have}.
         FR-19 & 14 days before an order's expiry date, the system creates the next order for a customer with an active subscription. It has the same package types and quantities as the previous order. & Subscription and orders \\
         \hline
     \end{tabular}
-    \caption{The must-have functional requirements and the epic each belongs to (\autoref{tab:epics}).}
-    \label{tab:must-have}
 \end{table}
 
 The should-have requirements include letting the customer see the status of the orders and change a planned order (FR-07), change
@@ -163,6 +163,8 @@ the customer app (FR-16).
 
 \begin{table}[H]
     \centering
+    \caption{The won't-have requirements.}
+    \label{tab:wont-have}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{7.4cm}@{}}
         \hline
         \textbf{Number} & \textbf{Requirement} & \textbf{Why it is left out} \\
@@ -173,8 +175,6 @@ the customer app (FR-16).
         FR-21 & Deleting the account & Not needed to show the core flow of the product \\
         \hline
     \end{tabular}
-    \caption{The won't-have requirements.}
-    \label{tab:wont-have}
 \end{table}
 
 \autoref{fig:scope-overview} sums up all the functional requirements by priority, and
@@ -203,6 +203,8 @@ goes wrong. The platform in NFR-06 was decided with the supervisor at the first 
 
 \begin{table}[H]
     \centering
+    \caption{The non-functional requirements in short. The full wording is in Appendix 1.2.}
+    \label{tab:nfr}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{10cm}@{}}
         \hline
         \textbf{Category} & \textbf{Number} & \textbf{Requirement in short} \\
@@ -220,8 +222,6 @@ goes wrong. The platform in NFR-06 was decided with the supervisor at the first 
                  & NFR-11 & Endpoints that need a logged-in user reject requests without a valid login. \\
         \hline
     \end{tabular}
-    \caption{The non-functional requirements in short. The full wording is in Appendix 1.2.}
-    \label{tab:nfr}
 \end{table}
 
 The security requirements matter most for the customer, because the system stores

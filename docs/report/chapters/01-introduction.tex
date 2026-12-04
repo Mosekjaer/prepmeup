@@ -9,7 +9,7 @@ severe weather \cite[p.~3]{samsik-forberedt-paa-kriser}. The household should ke
 person per day and food for three days that keeps outside the fridge \cite[p.~4]{samsik-forberedt-paa-kriser}.
 
 Many households do not follow the advice. In two surveys from November 2024 and
-April 2025, 30\% and 34\% answered that they had followed it
+April 2025, only 30\% and 34\% answered that they had followed it
 \cite{mssb-fou-question-302-2025}. The authorities also ask households to use from the
 stock and fill it up again, so the goods do not get too old \cite[p.~6]{samsik-forberedt-paa-kriser}.
 Keeping an emergency stock is therefore an ongoing task.
@@ -28,15 +28,15 @@ ready-made emergency boxes and online supermarkets.
 
 The authorities' guidance tells the household what to keep, and points to a calculator
 on kriseinformation.dk that works out how much the household needs \cite[p.~4]{samsik-forberedt-paa-kriser}. It is free and comes from
-the authority behind the recommendation. It is still only advice. The household has to
-buy the goods, store them, and remember to use them and buy new ones.
+the authority behind the recommendation. It is still only advice. The household itself has to
+actually buy the goods, store them, and remember to use them and buy new ones.
 
-Ready-made emergency boxes solve the first barrier. Mad til 3 dage, for example, sells
+Ready-made emergency boxes solve the first barrier. 'Mad til 3 dage' (a danish webshop), for example, sells
 boxes with long-life meals for three days, including a family box for four people
-\cite{madtil3dage-shop}. The customer gets a complete stock in one purchase without
+\cite{madtil3dage-shop}. The customer gets a complete stock in óne purchase without
 having to work out the contents. The box has a fixed size, though, and we found nothing
-on the shop's page about replacing it before it expires. When it does, the customer has
-to notice and buy a new one.
+on the shop's page about \textit{replacing} it before it expires. When it does, it falls on the customer
+to notice and buy a new box.
 
 Online supermarkets such as nemlig.com deliver groceries to the door
 \cite{nemlig-online-supermarket}. That removes the trip to the shop, but the customer
@@ -64,19 +64,18 @@ the three things, but none of them keeps the stock in date.
 
 \section{Conceptual Overview}\label{sec:conceptual-overview}
 \autoref{fig:rich-picture} shows who uses PrepMeUp and what moves between them.
-The customer talks to the system through the customer app, the administrator
+The customer talks to the PrepMeUp system through the customer app, the administrator
 through the admin panel, and the supplier is simulated
 inside the project. Payment is not part of version 1.0.
 
-\drawiofig[\linewidth]{rich-picture}{Rich picture of PrepMeUp. The customer only meets the system through the app and the delivered orders. The dashed boxes are simulated within the project, payment is not built in version 1.0, and the screens are illustrative.}{fig:rich-picture}
+\drawiofig[\linewidth]{rich-picture}{Rich picture of PrepMeUp. The customer (top left) only meets the system through the app and the delivered orders. The dashed boxes are simulated within the project, payment is not built in version 1.0, and the screens are illustrative.}{fig:rich-picture}
 
 The customer creates an account, signs up for a subscription and puts together an
 order from packages for adults and children. Version 1.0 has one package type for
-each, Normal -- Adult and Normal -- Child. 
-The administrator sends the order, and the system records when it expires. Before
-that date, the system plans the next order as a copy of the previous one. Telling the
-customer about the next order, changing it before it is sent, and pausing or
-cancelling the subscription are part of the idea, but not of version 1.0.
+each: Normal -- Adult and Normal -- Child. 
+The administrator sends the order, and the PrepMeUp system records when it expires. Before
+that date, the system plans the next order, by default as a copy of the previous one. Then the system notifies the customer about the next order, so the customer has a chance to either make a change before the order is sent (e.g. add a household member), pause the subscription or
+cancel the subscription. This is the idea for an ideal version of this system, but in Version 1.0, the customer does not have the option to change, pause or cancel the subscription.
 
 \autoref{fig:user-flow} sketches the same flow step by step. The customer only
 takes part at the start. After that, the administrator and the system keep the
@@ -92,7 +91,7 @@ send the new stock before the old one gets too old.
 
 \section{Problem Statement}\label{sec:problem-statement}
 
-The project answers the following question:
+This project answers the following question:
 
 \begin{quote}
 How can a subscription service let a customer get an emergency stock that follows the
@@ -112,7 +111,7 @@ answers:
     their own data? (\autoref{sec:arch-interfaces}, \autoref{sec:arch-login})
 \end{enumerate}
 
-We build on two assumptions. The first is that the main barrier is the effort of
+We build on two assumptions: The first is that the main barrier is the effort of
 keeping the stock, not the cost. The second is that a fixed package per adult and per
 child is precise enough to meet the guideline.
 

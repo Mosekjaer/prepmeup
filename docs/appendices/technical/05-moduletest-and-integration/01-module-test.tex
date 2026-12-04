@@ -23,6 +23,7 @@ The entities in Domain are tested directly, without fakes, because they have no 
 \begin{table}[H]
 \centering
 \small
+\caption{Module tests of Domain.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
 \hline
 \textbf{Test class} & \textbf{What it checks} \\
@@ -36,7 +37,6 @@ SubscriptionNextOrderShouldBePlannedTests & The next order is only due for an ac
 SubscriptionPlanNextOrderTests & The next order copies the package types and quantities of the previous one \\
 \hline
 \end{tabular}
-\caption{Module tests of Domain.}
 \end{table}
 
 \subsection{Application}
@@ -45,6 +45,7 @@ The services in Application are tested with fake repositories made with NSubstit
 \begin{table}[H]
 \centering
 \small
+\caption{Module tests of Application.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{7.1cm}@{}}
 \hline
 \textbf{Test class} & \textbf{What it checks} \\
@@ -56,7 +57,6 @@ OrderServiceTests & Marking an order as sent uses the time from the clock, and a
 PackageTypeServiceTests, ItemServiceTests & The services return what the repository finds \\
 \hline
 \end{tabular}
-\caption{Module tests of Application.}
 \end{table}
 
 \section{Clients}

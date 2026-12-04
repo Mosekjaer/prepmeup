@@ -51,6 +51,8 @@ changed the code.
 \begin{table}[H]
     \centering
     \small
+    \caption[Results of the acceptance test]{Results of the acceptance test. Green means that the test passed in the first run. Yellow and a star mean that the test failed in the first run and passed after a change. The last column says whether the test was also run on the deployed system. NFR-08 is checked in CI. The steps are in Appendix 6.1.}
+    \label{tab:acceptance-results}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{5.1cm} >{\raggedright\arraybackslash}p{5.2cm} l l@{}}
         \hline
         \textbf{Req.} & \textbf{Test} & \textbf{Result} & \textbf{Verdict} & \textbf{Server} \\
@@ -75,8 +77,6 @@ changed the code.
         NFR-11 & The API is called without a token, with an invalid token and with an expired token & The API answered 401 each time & \cellcolor{hlgreen}Pass & Yes \\
         \hline
     \end{tabular}
-    \caption[Results of the acceptance test]{Results of the acceptance test. Green means that the test passed in the first run. Yellow and a star mean that the test failed in the first run and passed after a change. The last column says whether the test was also run on the deployed system. NFR-08 is checked in CI. The steps are in Appendix 6.1.}
-    \label{tab:acceptance-results}
 \end{table}
 
 \autoref{fig:test-levels} shows how many tests there are at each level. The automated
@@ -109,6 +109,8 @@ time.
 \begin{table}[H]
     \centering
     \small
+    \caption{Traceability from the must-have requirements to the endpoints, the automated tests and the acceptance test.}
+    \label{tab:traceability}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}p{1.3cm}@{}}
         \hline
         \textbf{Req.} & \textbf{Endpoint} & \textbf{Automated tests} & \textbf{Accept.} \\
@@ -122,8 +124,6 @@ time.
         FR-19 & None, a background service & SubscriptionNextOrder\allowbreak ShouldBePlannedTests, SubscriptionPlanNextOrderTests, SubscriptionReadyForNextOrderTests, SubscriptionServicePlanNextOrdersTests, NextOrderPlannerTests & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
-    \caption{Traceability from the must-have requirements to the endpoints, the automated tests and the acceptance test.}
-    \label{tab:traceability}
 \end{table}
 
 \section{Discussion}\label{sec:acc-discussion}

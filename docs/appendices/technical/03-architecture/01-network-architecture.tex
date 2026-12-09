@@ -12,6 +12,11 @@
 \begin{document}
 \maketitle
 
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
 \section{Overview}
 PrepMeUp runs as a set of Docker containers started with docker compose. How the containers are set up locally and in production is described in appendix 7.3. This appendix is about how the clients, Keycloak and the API talk to each other, how a user logs in, and how the API checks the token. Why we chose Keycloak is described in appendix 2.1.
 

@@ -6,7 +6,7 @@ The unit tests in \autoref{ch:design} show that each class works on its own, but
 that the parts work together.
 This chapter describes how we integrated the parts of PrepMeUp and tested the
 interfaces between them. We start with the dependency tree, then the strategy and the
-integration plans, and then go through óne plan in detail: the administrator sending
+integration plans, and then go through \emph{one} plan in detail: the administrator sending
 an order, which is the last step of the loop. Appendix 5.2 has all the plans.
 
 \autoref{fig:dependency-tree} shows the parts of the system and which parts depend on
@@ -31,14 +31,12 @@ In PrepMeUp the backend is integrated bottom-up, from the database to the contro
 top-down, from the screens to the API. The halves meet at the controllers. We chose it
 because the apps could be tested with a fake API client before the endpoints they need
 were finished, so the backend and the apps could be built in the same sprint.
-    \item \textbf{Collaboration integration} is used inside each half of the sandwich (Back-end and front-end). The parts are not integrated one
+    \item \textbf{Collaboration integration} is used inside each half of the sandwich (backend and frontend). The parts are not integrated one
 layer at a time for the whole system, but grouped by the feature they work on together,
 for example onboarding or the next order. Each group gets its own integration plan with
 its own local strategy, which is bottom-up in most of the backend plans and top-down
 in the plans for the apps.
 \end{enumerate}
-
-Note that each integration plan has its own \textit{local strategy}.
 
 The backend plans start the API in memory with WebApplicationFactory, so the tests send
 real HTTP requests through the controllers. The database is mostly SQLite, because it is fast,
@@ -46,7 +44,7 @@ needs no server and lets each test start from an empty database. Keycloak is rep
 tokens that the tests sign themselves. SQL Server and a real Keycloak are only used
 in the last step of a plan.
 
-The user story plans follows one flow from an app down to the database, for one or more of
+The user story plans follow one flow from an app down to the database, for one or more of
 the user stories in Appendix 1.2. The first step tests the app with a fake API client.
 The last step runs against the whole system with a real Keycloak and SQL Server,
 built from the same Dockerfiles as the deployed system. It is run by hand, and the API
@@ -159,7 +157,7 @@ We fixed it, so the API now answers 401 (invalid token). We ran the test before 
 fix, and it failed, so we know that the test hits the actual problem.
 
 The plans have three limits. First, backend tests mostly use SQLite because it is fast and each test gets an empty database.
-This is despite production using a real SQL Server \cite{microsoft-efcore-testing-strategy}.
+This is despite production using SQL Server, a difference EF Core's documentation warns about \cite{microsoft-efcore-testing-strategy}.
 We have handled this by testing the \textit{known} differences between SQLite and SQL Server on a real SQL Server, for example in how they compare dates (\autoref{sec:design-backend}).
 However, there is still a risk of unknown differences which would not be caught until the system is deployed. Second, Keycloak is faked in most steps, so only
 the last steps, run by hand against the whole system, show that a real token from

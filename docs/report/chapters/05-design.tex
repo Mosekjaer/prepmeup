@@ -209,7 +209,7 @@ branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. A
 
 Several decisions in \autoref{tab:design-decisions} were made so the code can be tested.
 Domain refers to nothing and the repositories are interfaces, so the unit tests fake them
-with NSubstitute and run without a database. IClock lets a test set the time, and the query is tested with the same expression as the domain rule. The
+with NSubstitute and run without a database. IClock lets a test set the time, and the query is tested with the same expression as the domain rule. Most of the
 integration tests use SQLite and tokens they sign themselves, and
 \autoref{ch:integration-testing} explains why.
 

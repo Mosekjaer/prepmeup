@@ -142,7 +142,7 @@ Both are unique indexes. If code ever goes around Domain, the database still ref
 the data.
 
 Every 5 minutes the planner searches the orders by subscription and expiry date, so an
-index on these two columns lets the database find them without reading the whole table. The integration tests use SQLite, which
+index on these two columns lets the database find them without reading the whole table. Most of the integration tests use SQLite, which
 cannot compare dates with a time zone. The DbContext therefore stores the expiry date as
 a number (UTC ticks) when the provider is SQLite, and the same query works on both databases.
 The standard package types follow the guidelines from the Danish authorities

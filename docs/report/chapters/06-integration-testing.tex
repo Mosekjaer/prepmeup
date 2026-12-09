@@ -23,27 +23,30 @@ token that the API trusts.
 
 \section{Test Strategy}\label{sec:int-strategy}
 
-We combine three of the integration strategies from the course. The main one is
-sandwich integration, where the system is put together from the bottom and the top at
-the same time, and the two halves meet in the middle. It combines bottom-up and top-down integration
-\cite[pp.~181--182]{spu-struktureret-programudvikling}. In PrepMeUp the backend is integrated bottom-up, from the database to the controllers, and the apps are integrated
+We combine two integration strategies in the following hierarchy.
+
+\begin{enumerate}
+    \item \textbf{Sandwich integration} is the primary strategy for the system overall. It combines bottom-up and top-down integration \cite[pp.~181--182]{spu-struktureret-programudvikling}.
+In PrepMeUp the backend is integrated bottom-up, from the database to the controllers, and the apps are integrated
 top-down, from the screens to the API. The halves meet at the controllers. We chose it
 because the apps could be tested with a fake API client before the endpoints they need
 were finished, so the backend and the apps could be built in the same sprint.
-
-Inside each half we use collaboration integration. The parts are not integrated one
+    \item \textbf{Collaboration integration} is used inside each half of the sandwich (Back-end and front-end). The parts are not integrated one
 layer at a time for the whole system, but grouped by the feature they work on together,
 for example onboarding or the next order. Each group gets its own integration plan with
 its own local strategy, which is bottom-up in most of the backend plans and top-down
 in the plans for the apps.
+\end{enumerate}
+
+Note that each integration plan has its own \textit{local strategy}.
 
 The backend plans start the API in memory with WebApplicationFactory, so the tests send
-real HTTP requests through the controllers. The database is SQLite, because it is fast,
+real HTTP requests through the controllers. The database is mostly SQLite, because it is fast,
 needs no server and lets each test start from an empty database. Keycloak is replaced by
 tokens that the tests sign themselves. SQL Server and a real Keycloak are only used
 in the last step of a plan.
 
-A user story plan follows one flow from an app down to the database, for one or more of
+The user story plans follows one flow from an app down to the database, for one or more of
 the user stories in Appendix 1.2. The first step tests the app with a fake API client.
 The last step runs against the whole system with a real Keycloak and SQL Server,
 built from the same Dockerfiles as the deployed system. It is run by hand, and the API
@@ -86,9 +89,9 @@ whole flow. The login is covered by the authentication and authorization plan.
 The user story is that the administrator sees the planned orders, sorted by which
 should be sent first, and marks one of them as sent (FR-05, FR-06). The flow goes
 through the admin panel, the API client, AdminController with the AdminOnly policy,
-OrderService, the repository and the database. The backend part is tested by the
+OrderService, the repository and the database. The backend part is already tested by the
 backend plan for admin orders, and the login by the authentication and authorization
-plan. This plan therefore tests the admin panel on top of them.
+plan. This plan therefore only tests the admin panel on top of them.
 
 \subsection{Setup}
 
@@ -155,6 +158,14 @@ was valid but had no user id gave the answers 404 (not found) and 500 (server er
 We fixed it, so the API now answers 401 (invalid token). We ran the test before the
 fix, and it failed, so we know that the test hits the actual problem.
 
+The plans have three limits. First, backend tests mostly use SQLite because it is fast and each test gets an empty database.
+This is despite production using a real SQL Server \cite{microsoft-efcore-testing-strategy}.
+We have handled this by testing the \textit{known} differences between SQLite and SQL Server on a real SQL Server, for example in how they compare dates (\autoref{sec:design-backend}).
+However, there is still a risk of unknown differences which would not be caught until the system is deployed. Second, Keycloak is faked in most steps, so only
+the last steps, run by hand against the whole system, show that a real token from
+Keycloak is accepted. Third, there are only two user story plans. The screens for the
+customer's orders and profile are covered by the unit tests of the app and by the acceptance test, but not by an integration plan.
+
 The plans have three limits. First, the backend tests use SQLite, and production uses
 SQL Server, a difference that EF Core's own documentation warns about
 \cite{microsoft-efcore-testing-strategy}. The two behave differently, for example in how they compare dates
@@ -163,8 +174,7 @@ and with a query that works on both, but a difference in another place would not
 found before the system is deployed. Second, Keycloak is faked in most steps, so only
 the last steps, run by hand against the whole system, show that a real token from
 Keycloak is accepted. Third, there are only two user story plans. The screens for the
-customer's orders and profile are covered by the unit tests of the app and by the
-acceptance test, but not by an integration plan.
+customer's orders and profile are covered by the unit tests of the app and by the acceptance test, but not by an integration plan.
 
 \section{Summary}\label{sec:int-summary}
 

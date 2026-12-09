@@ -20,6 +20,7 @@ We test on four levels. The lower levels run on every push in GitHub Actions. Th
 \begin{table}[H]
 \centering
 \small
+\caption{The four test levels.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
 \hline
 \textbf{Level} & \textbf{What it tests} & \textbf{Tools} & \textbf{Where} \\
@@ -30,7 +31,6 @@ Integration test & The API with its layers put together, from HTTP request to da
 Acceptance test & The requirements, on the running system & The apps, Postman, k6 & Appendix 6.1, by hand \\
 \hline
 \end{tabular}
-\caption{The four test levels.}
 \end{table}
 
 \section{Module Test}

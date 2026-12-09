@@ -55,6 +55,8 @@ part can be run with the Postman collections from the acceptance test
 \begin{table}[H]
     \centering
     \small
+    \caption{The integration plans. Most backend plans are integrated bottom-up and the user story plans top-down.}
+    \label{tab:int-plans}
     \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm} l >{\raggedright\arraybackslash}p{7.2cm}@{}}
         \hline
         \textbf{Plan} & \textbf{Local strategy} & \textbf{What it integrates} \\
@@ -73,8 +75,6 @@ part can be run with the Postman collections from the acceptance test
         Admin sends an order & Top-down & The admin panel on top of the admin orders plan \\
         \hline
     \end{tabular}
-    \caption{The integration plans. Most backend plans are integrated bottom-up and the user story plans top-down.}
-    \label{tab:int-plans}
 \end{table}
 
 Not every user story has a plan of its own. The next order is created by the background
@@ -98,6 +98,8 @@ is the top module in both steps.
 
 \begin{table}[H]
     \centering
+    \caption{Integration plan for sending an order. T is the top module, X is a real part and S is a stub.}
+    \label{tab:int-send-order-plan}
     \begin{tabular}{@{}l c c@{}}
         \hline
         \textbf{Part} & \textbf{Step 1} & \textbf{Step 2} \\
@@ -111,8 +113,6 @@ is the top module in both steps.
         Keycloak & & X \\
         \hline
     \end{tabular}
-    \caption{Integration plan for sending an order. T is the top module, X is a real part and S is a stub.}
-    \label{tab:int-send-order-plan}
 \end{table}
 
 In step 1 the API client is faked, so the tests run without the API. They render the
@@ -133,6 +133,8 @@ and the backend plan for admin orders is part of the integration tests in
 
 \begin{table}[H]
     \centering
+    \caption{Results of the integration test of sending an order.}
+    \label{tab:int-send-order-results}
     \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{10.2cm} l@{}}
         \hline
         \textbf{Step} & \textbf{What it checks} & \textbf{Result} \\
@@ -144,8 +146,6 @@ and the backend plan for admin orders is part of the integration tests in
         2 & An order that is already sent gives the message that it has already been shipped & \cellcolor{hlgreen}Pass \\
         \hline
     \end{tabular}
-    \caption{Results of the integration test of sending an order.}
-    \label{tab:int-send-order-results}
 \end{table}
 
 \section{Discussion}\label{sec:int-discussion}

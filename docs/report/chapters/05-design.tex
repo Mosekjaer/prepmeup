@@ -142,7 +142,7 @@ Both are unique indexes. If code ever goes around Domain, the database still ref
 the data.
 
 Every 5 minutes the planner searches the orders by subscription and expiry date, so an
-index on these two columns lets the database find them without reading the whole table. The integration tests use SQLite, which
+index on these two columns lets the database find them without reading the whole table. Most of the integration tests use SQLite, which
 cannot compare dates with a time zone. The DbContext therefore stores the expiry date as
 a number (UTC ticks) when the provider is SQLite, and the same query works on both databases.
 The standard package types follow the guidelines from the Danish authorities
@@ -209,7 +209,7 @@ branch. \autoref{tab:design-backend-tests} shows the tests of the order cycle. A
 
 Several decisions in \autoref{tab:design-decisions} were made so the code can be tested.
 Domain refers to nothing and the repositories are interfaces, so the unit tests fake them
-with NSubstitute and run without a database. IClock lets a test set the time, and the query is tested with the same expression as the domain rule. The
+with NSubstitute and run without a database. IClock lets a test set the time, and the query is tested with the same expression as the domain rule. Most of the
 integration tests use SQLite and tokens they sign themselves, and
 \autoref{ch:integration-testing} explains why.
 

@@ -119,12 +119,12 @@ priority, but it means that the screens the customer actually sees are what the
 automated tests know least about.
 
 The results are also weaker than they look. We have not measured code coverage, and
-most integration tests use SQLite while production uses SQL Server. Only one step
-runs against a real SQL Server (\autoref{sec:int-discussion}).
+most integration tests use SQLite while production uses SQL Server
+(\autoref{sec:int-discussion}).
 
 \section{Architecture and Design}\label{sec:disc-architecture}
 
-The four layers held through the project. When the orders changed from a household to
+The four layers of the Web API held through the project. When the orders changed from a household to
 package types, the entities and tables changed, but the layers and the direction of the
 dependencies did not. They also let us test the rules for the next order without a
 database, which was the main reason for choosing them (\autoref{tab:arch-choices}).

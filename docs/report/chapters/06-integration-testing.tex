@@ -166,16 +166,6 @@ the last steps, run by hand against the whole system, show that a real token fro
 Keycloak is accepted. Third, there are only two user story plans. The screens for the
 customer's orders and profile are covered by the unit tests of the app and by the acceptance test, but not by an integration plan.
 
-The plans have three limits. First, the backend tests use SQLite, and production uses
-SQL Server, a difference that EF Core's own documentation warns about
-\cite{microsoft-efcore-testing-strategy}. The two behave differently, for example in how they compare dates
-(\autoref{sec:design-backend}). We handled this with one step against a real SQL Server
-and with a query that works on both, but a difference in another place would not be
-found before the system is deployed. Second, Keycloak is faked in most steps, so only
-the last steps, run by hand against the whole system, show that a real token from
-Keycloak is accepted. Third, there are only two user story plans. The screens for the
-customer's orders and profile are covered by the unit tests of the app and by the acceptance test, but not by an integration plan.
-
 \section{Summary}\label{sec:int-summary}
 
 We integrated the system as a sandwich, with the backend bottom-up and the apps

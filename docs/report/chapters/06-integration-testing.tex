@@ -168,9 +168,8 @@ customer's orders and profile are covered by the unit tests of the app and by th
 
 \section{Summary}\label{sec:int-summary}
 
-We integrated the system as a sandwich, with the backend bottom-up and the apps
-top-down, and grouped the parts by feature into ten plans. The backend plans run the
-whole API in memory with SQLite and test tokens, and the user story plans end in a step
-against the whole system. The integration test of sending an order passed in both
-steps. The main risks left are the difference between SQLite and SQL Server, and that
-most tests use a fake Keycloak.
+We integrated the system as a sandwich, the backend bottom-up and the apps top-down,
+in ten plans grouped by feature.
+Most backend tests use SQLite and test tokens, and the user story plans end with a test of the whole system.
+The risks left are unknown differences between SQLite and SQL Server and the fake
+Keycloak in most tests.
